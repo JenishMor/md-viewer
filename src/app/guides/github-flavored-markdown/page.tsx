@@ -3,11 +3,12 @@ import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
+import { ExampleLink } from "@/components/example-link";
 
 export const metadata: Metadata = pageMetadata({
   title: "GitHub Flavored Markdown (GFM): Complete Guide",
   description:
-    "Everything GitHub Flavored Markdown adds to standard Markdown: tables, task lists, strikethrough, autolinks, footnotes, syntax highlighting and allowed HTML.",
+    "Learn GitHub Flavored Markdown tables, task lists, strikethrough and autolinks, plus GitHub-specific rendering features and portability limits.",
   path: "/guides/github-flavored-markdown",
   type: "article",
 });
@@ -20,7 +21,7 @@ export default function GFMGuide() {
         "@type": "Article",
         headline: "The Complete Guide to GitHub Flavored Markdown (GFM)",
         description:
-          "Master GitHub Flavored Markdown with our comprehensive guide. Learn tables, task lists, autolinks, strikethrough, syntax highlighting, and all GFM extensions used on GitHub.",
+          "Learn GFM tables, task lists, autolinks and strikethrough, alongside GitHub rendering features and portability limits.",
         author: {
           "@type": "Person",
           name: "Jenish Mor",
@@ -72,7 +73,7 @@ export default function GFMGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle relatedSlugs={["markdown-footnotes-task-lists-callouts", "troubleshooting-markdown-rendering-differences", "export-markdown-to-pdf-and-html"]} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -96,9 +97,6 @@ export default function GFMGuide() {
               GFM
             </span>
 
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              Updated Feb 2026
-            </span>
           </div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
@@ -106,11 +104,16 @@ export default function GFMGuide() {
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
             GitHub Flavored Markdown (GFM) extends standard Markdown with
-            powerful features like tables, task lists, and syntax highlighting.
-            This comprehensive guide covers everything you need to master GFM
-            for your GitHub projects.
+            features like tables, task lists and strikethrough. This guide
+            separates those extensions from additional GitHub rendering features
+            and explains what to check when moving between Markdown tools.
           </p>
         </header>
+        <div className="rounded-xl border p-5 space-y-3">
+          <ExampleLink example="gfm-basics">Open the GFM example in MDViewer</ExampleLink>
+          <p className="text-muted-foreground">Try task lists, strikethrough and a table in a new local document. Existing documents stay unchanged. MDViewer previews common syntax; GitHub may apply different styling and additional processing.</p>
+          <p className="text-sm text-muted-foreground">The <a href="https://github.github.com/gfm/" className="text-primary underline">formal GFM specification</a> defines its extensions. Features such as footnotes and math depend on the destination renderer and are not all part of that specification.</p>
+        </div>
 
         {/* Table of Contents */}
 

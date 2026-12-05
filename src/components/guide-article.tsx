@@ -13,7 +13,7 @@ function textOf(node: ReactNode): string {
 }
 
 /** Adds server-rendered navigation to the existing hand-authored guides. */
-export function GuideArticle({ children, ...props }: HTMLAttributes<HTMLElement>) {
+export function GuideArticle({ children, relatedSlugs = ["export-markdown-to-pdf-and-html", "troubleshooting-markdown-rendering-differences", "technical-rfcs-engineering-docs-markdown"], ...props }: HTMLAttributes<HTMLElement> & { relatedSlugs?: string[] }) {
   const headings: { id: string; title: string }[] = [];
   function annotate(nodes: ReactNode): ReactNode {
     return Children.map(nodes, node => {
@@ -35,6 +35,6 @@ export function GuideArticle({ children, ...props }: HTMLAttributes<HTMLElement>
   </div>;
   return <article {...props}>
     {Children.map(content, node => isValidElement(node) && node.type === "header" ? <>{node}{navigation}</> : node)}
-    <section className="border-t pt-6 space-y-3" aria-label="Related guides"><h2 className="text-2xl font-bold">Practical follow-up guides</h2><ul className="space-y-2">{getGuides().filter(g => ["export-markdown-to-pdf-and-html", "troubleshooting-markdown-rendering-differences", "technical-rfcs-engineering-docs-markdown"].includes(g.slug)).map(g => <li key={g.slug}><Link className="text-primary hover:underline" href={`/guides/${g.slug}`}>{g.title}</Link></li>)}</ul></section>
+    <section className="border-t pt-6 space-y-3" aria-label="Related guides"><h2 className="text-2xl font-bold">Practical follow-up guides</h2><ul className="space-y-2">{getGuides().filter(g => relatedSlugs.includes(g.slug)).map(g => <li key={g.slug}><Link className="text-primary hover:underline" href={`/guides/${g.slug}`}>{g.title}</Link></li>)}</ul></section>
   </article>;
 }

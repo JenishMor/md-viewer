@@ -54,6 +54,7 @@ import { safeGet, safeRemove, safeSet } from "@/lib/storage";
 import { AI_ACTIONS, AI_ENABLED, type AiActionId } from "@/lib/ai/actions";
 import { sourceTarget, type AiTarget } from "@/lib/ai/target";
 import LZString from "lz-string";
+import { getMarkdownExample } from "@/lib/examples";
 
 const PREFS_KEY = "md-viewer-prefs";
 const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
@@ -251,12 +252,31 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
     resetHistory();
   }, [createDocument, resetHistory]);
 
-  // Shared links open as an additional document; existing documents are never replaced.
+  // Examples and shared links add a document; existing documents are never replaced.
   // Links are handled on load and when pasted into a tab that already has MDViewer open.
   useEffect(() => {
     if (!isInitialized) return;
     const openSharedLink = () => {
       const hash = window.location.hash;
+      if (hash.startsWith("#example=")) {
+        const example = getMarkdownExample(hash.slice("#example=".length));
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        if (!example) {
+          toast("This example is unavailable. Your documents are unchanged.", { kind: "error" });
+          return;
+        }
+        createDocument(example.name, example.markdown);
+        resetHistory();
+        setEditorMode("markdown");
+        setViewMode("split");
+        setZenMode(false);
+        requestAnimationFrame(() => {
+          document.getElementById("markdown-workspace")?.scrollIntoView({ block: "start" });
+          editorTextareaRef.current?.focus({ preventScroll: true });
+        });
+        toast("Opened the example as a new local document. Your other documents are unchanged.", { kind: "info" });
+        return;
+      }
       if (!hash.startsWith("#lz=") && !hash.startsWith("#md=")) return;
       let sharedContent: string | null = null;
       if (hash.startsWith("#lz=")) {
@@ -691,11 +711,15 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
           editing and autosave. Optional AI assist sends text to Google Gemini;
           share links contain your document.
         </p>
+        <a href="#try-markdown-examples" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">
+          Try a checklist, table or diagram
+        </a>
       </section>
 
       {/* Tool Section */}
       <section
-        className="w-full mb-6"
+        className="w-full mb-6 scroll-mt-20"
+        id="markdown-workspace"
         aria-label="Markdown Editor and Preview"
       >
         <input

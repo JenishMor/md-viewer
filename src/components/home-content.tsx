@@ -113,7 +113,7 @@ const faqs = [
   },
   {
     q: "Does it render Markdown the same way as GitHub?",
-    a: "MDViewer supports GitHub Flavored Markdown, including tables, task lists, footnotes and autolinks, and sanitizes inline HTML using GitHub's allow-list, so READMEs look very close to how GitHub displays them.",
+    a: "MDViewer previews common GitHub Flavored Markdown syntax and additional features such as footnotes. Styling, supported extensions and HTML handling can differ, so check the final result on GitHub before publishing.",
   },
   {
     q: "Can I convert Markdown to PDF or HTML?",
@@ -131,9 +131,9 @@ export function HomeContent() {
             View and edit Markdown files online
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            MDViewer opens Markdown files in your browser and shows them the way
-            they&apos;ll look on GitHub, a docs site or a blog — no install, no
-            sign-up.
+            Preview common GitHub Flavored Markdown syntax in your browser —
+            no install, no sign-up. Rendering and styles can differ on GitHub
+            and other publishing sites.
           </p>
         </div>
         <ol className="grid gap-4 md:grid-cols-3">
