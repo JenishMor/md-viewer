@@ -27,6 +27,7 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const formConfigured = Boolean(process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID && process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID && process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -86,6 +87,7 @@ export default function Contact() {
                 Send Us a Message
               </h2>
 
+              {!formConfigured && <p className="mb-5 rounded-xl border p-4 text-muted-foreground">The contact form is currently unavailable. Email <a href="mailto:support@mdviewer.in" className="text-primary underline">support@mdviewer.in</a> or use the GitHub link below.</p>}
               {status === "success" ? (
                 <div className="text-center py-12 space-y-4">
                   <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto">
@@ -209,7 +211,7 @@ export default function Contact() {
 
                   <button
                     type="submit"
-                    disabled={status === "loading"}
+                    disabled={status === "loading" || !formConfigured}
                     className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-primary text-primary-foreground font-medium text-lg shadow-lg hover:bg-primary/90 hover:shadow-xl transition-all disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {status === "loading" ? (

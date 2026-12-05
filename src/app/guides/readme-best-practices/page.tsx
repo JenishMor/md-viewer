@@ -1,7 +1,7 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
-import { EditorialNote } from "@/components/editorial-note";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,11 +28,6 @@ export default function ReadmeBestPracticesGuide() {
           url: "https://www.mdviewer.in/about",
           sameAs: ["https://github.com/JenishMor"],
         },
-        editor: {
-          "@type": "Organization",
-          name: "MDViewer Editorial Team",
-          url: "https://www.mdviewer.in/about",
-        },
         publisher: {
           "@type": "Organization",
           name: "MDViewer",
@@ -42,8 +37,7 @@ export default function ReadmeBestPracticesGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        datePublished: "2025-01-15",
-        dateModified: "2026-03-22",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/readme-best-practices",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -79,7 +73,7 @@ export default function ReadmeBestPracticesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -102,27 +96,12 @@ export default function ReadmeBestPracticesGuide() {
             <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
               Documentation
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              12 min read
-            </span>
+
             <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
               Updated Feb 2026
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span>
-              By <strong className="text-foreground">Jenish Mor</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Reviewed by{" "}
-              <strong className="text-foreground">
-                MDViewer Editorial Team
-              </strong>
-            </span>
-            <span>·</span>
-            <time dateTime="2025-01-15">Published Jan 15, 2025</time>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             How to Write Perfect README Files: A Developer's Complete Guide
           </h1>
@@ -135,70 +114,7 @@ export default function ReadmeBestPracticesGuide() {
         </header>
 
         {/* Table of Contents */}
-        <nav className="bg-muted/50 rounded-2xl p-6 border">
-          <h2 className="text-lg font-bold mb-4">📑 In This Guide</h2>
-          <ul className="grid md:grid-cols-2 gap-2 text-sm">
-            <li>
-              <a
-                href="#why-readme-matters"
-                className="text-primary hover:underline"
-              >
-                Why Your README Matters
-              </a>
-            </li>
-            <li>
-              <a
-                href="#essential-sections"
-                className="text-primary hover:underline"
-              >
-                Essential Sections
-              </a>
-            </li>
-            <li>
-              <a href="#project-title" className="text-primary hover:underline">
-                Project Title & Description
-              </a>
-            </li>
-            <li>
-              <a href="#badges" className="text-primary hover:underline">
-                Adding Badges
-              </a>
-            </li>
-            <li>
-              <a href="#installation" className="text-primary hover:underline">
-                Installation Instructions
-              </a>
-            </li>
-            <li>
-              <a href="#usage" className="text-primary hover:underline">
-                Usage Examples
-              </a>
-            </li>
-            <li>
-              <a href="#screenshots" className="text-primary hover:underline">
-                Screenshots & GIFs
-              </a>
-            </li>
-            <li>
-              <a href="#contributing" className="text-primary hover:underline">
-                Contributing Guidelines
-              </a>
-            </li>
-            <li>
-              <a href="#license" className="text-primary hover:underline">
-                License Information
-              </a>
-            </li>
-            <li>
-              <a
-                href="#complete-template"
-                className="text-primary hover:underline"
-              >
-                Complete Template
-              </a>
-            </li>
-          </ul>
-        </nav>
+
 
         {/* Why README Matters */}
         <section id="why-readme-matters" className="space-y-6 scroll-mt-20">
@@ -847,9 +763,7 @@ Project Link: [https://github.com/username/project-name](https://github.com/user
             </Link>
           </div>
         </section>
-
-        <EditorialNote reviewedDate="March 2026" />
-      </article>
+      </GuideArticle>
     </Layout>
   );
 }

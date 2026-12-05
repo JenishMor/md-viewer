@@ -23,7 +23,102 @@ A free, open-source, and online tool to view and edit Markdown files with a real
 - **Sanitized HTML**: Inline HTML is rendered through GitHub's allow-list; scripts and event handlers are removed.
 - **Resizable, responsive layout** with editor-only, split and preview-only views, plus light and dark themes.
 
-See [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) for the editor architecture, limitations and QA checklist, and [docs/SEO-UX-AUDIT.md](docs/SEO-UX-AUDIT.md) for the SEO and UX audit.
+See the [editor guide](https://www.mdviewer.in/guides/editor-features) for supported syntax and limitations, and the [guide collection](https://www.mdviewer.in/guides) for practical workflows.
+
+## Editorial content and review readiness
+
+The collection contains 8 existing guides and 12 detailed workflow guides. New
+articles live in `src/content/guides/*.md`: a JSON metadata object, a `---`
+separator, then Markdown. `src/lib/guides.ts` reads repository-owned files at
+build time. The dynamic guide route uses `generateStaticParams` with unknown
+slugs disabled, so articles ship as complete static HTML. The index and sitemap
+discover these files automatically.
+
+Update the author profile in `src/lib/editorial.ts`. New articles use their own
+publication and update dates; existing guides show a truthful update date rather
+than preserving unsupported pre-launch publication dates. Reading time comes
+from content length. Keep dates tied to real changes. The shared guide wrapper
+adds server-rendered bylines, section navigation, and related links to legacy
+pages. Homepage and converter walkthroughs also render without JavaScript.
+
+### Audit findings (December 5, 2026)
+
+- The public apex domain returned HTTP 308 to `https://www.mdviewer.in/`, which
+  returned HTTP 200. Keep the existing www canonical host, as confirmed by the
+  site owner. Do not publish apex sitemap URLs while this redirect is active.
+- The deployed sitemap contained 16 URLs. `ads.txt` already contained the correct
+  publisher entry and did not need replacement. Homepage explanatory content,
+  privacy disclosures, legal pages, and author notes already existed.
+- History shows guide creation in February 2026, privacy and editorial changes
+  in March, mobile text fixes in April, and advanced editor/converter/AI work in
+  October and November. Earlier content work did not itself establish approval.
+- Five existing guides had fewer than 800 words of article text in this audit.
+  They now include concrete workflows, pitfalls, and links to deeper tutorials.
+- Some marketing copy overstated local-only behavior despite optional remote
+  AI processing. Copy now distinguishes ordinary local editing, AI, remote
+  assets, and content-bearing share links. The existing AI privacy disclosure is
+  preserved. Sanitized HTML is no longer described as universally safe to embed.
+- Gmail access subsequently confirmed eight rejection/action-needed notices.
+  The latest was received November 22, 2026 in India and includes a general
+  content-quality tip. That tip does not establish an account-specific
+  low-value-content finding. The supplied AdSense screenshot shows a general
+  programme-policy rejection without a detailed category. Search Console
+  metrics remain owner-reported; its private dashboard is not connected.
+  These findings are improvement targets, not a verified list of Google's
+  internal reasons for rejection.
+- Google publishes no fixed 22–25-page approval threshold in its eligibility
+  guidance. Word counts are editorial scope checks here, not approval criteria.
+  Approval and first-page search rankings cannot be guaranteed.
+
+### Validation
+
+Run `npm run build` and `npm run lint`. With the production server running on
+port 3100, run `node scripts/audit-editorial.mjs` to inspect article text in raw
+HTML. Set `AUDIT_BASE_URL` to audit another deployment. The Playwright editorial
+tests check all 20 guides with JavaScript disabled, contents links, and mobile
+overflow. SEO tests discover all new routes; example tests exercise the published
+Mermaid, Chart.js, and KaTeX samples in the real editor.
+
+### Deployment and AdSense checklist
+
+1. Deploy the reviewed changes through the repository's production process.
+   `vercel.json` currently enables production builds from `main`; local edits
+   are not a deployment. Review the new editorial content before publishing.
+2. Check the live homepage, converter, all guide URLs, `robots.txt`, `ads.txt`,
+   and `https://www.mdviewer.in/sitemap.xml`. Expect 28 canonical sitemap URLs
+   and 20 guides, with no guide text dependent on JavaScript.
+3. Verify `support@mdviewer.in` receives mail and the deployed EmailJS form works.
+   The UI now exposes an email fallback when EmailJS configuration is absent;
+   a local build cannot prove delivery to the support mailbox.
+4. Inspect AdSense's current site issue details and Privacy & messaging settings.
+   Confirm the appropriate certified consent-management configuration before
+   personalized ads are served in the EEA, UK, or Switzerland. A privacy-policy
+   paragraph is not a consent implementation. This account setting was not
+   inspectable from the repository.
+5. Submit or refresh the canonical sitemap in Search Console and use URL
+   Inspection to check representative new guides and changed tool pages.
+   Request indexing where appropriate; submission does not guarantee indexing,
+   and indexing every new URL is not an AdSense approval prerequisite.
+6. Once the updated production site is verified and the stated issue is addressed,
+   use the site's Request review control in AdSense if it is available. Record
+   the submission date and exact status. Do not resubmit an unchanged deployment.
+7. For subsequent SEO work, compare non-branded queries by landing page in Search
+   Console over comparable periods. Track “markdown viewer”, “md viewer”, and
+   related task queries separately from the brand. Improve demonstrated query
+   gaps rather than creating duplicate keyword pages or claiming unearned rank.
+
+Primary guidance: [AdSense eligibility](https://support.google.com/adsense/answer/9724),
+[advertising privacy disclosures](https://support.google.com/adsense/answer/1348695),
+[Google consent requirements](https://support.google.com/adsense/answer/13554116),
+and [helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+
+Local validation on December 5: production build and ESLint passed; the initial
+desktop/mobile validation completed with 107 passed and 33 intentionally skipped
+duplicate metadata checks. All 20 articles passed the raw-HTML length audit.
+The five shortened legacy articles were expanded to at least 800 article words.
+The connected GitHub account has READ permission on this repository, and no
+authenticated AdSense browser session is connected. Production deployment and
+AdSense resubmission have therefore not been performed.
 
 ## Tech Stack
 

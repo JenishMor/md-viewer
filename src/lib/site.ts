@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { CONTENT_UPDATED } from "@/lib/editorial";
 
 /** Canonical origin. The apex domain redirects here, so every absolute URL must use it. */
 export const SITE_URL = "https://www.mdviewer.in";
 export const SITE_NAME = "MDViewer";
 
 /** Indexable routes, used by the sitemap. Keep in sync with src/app. */
-export const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
+const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly"; lastModified: string }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-11-01" },
   { path: "/markdown-to-html", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-01" },
   { path: "/markdown-tutorial", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-01" },
@@ -23,6 +24,11 @@ export const ROUTES: { path: string; priority: number; changeFrequency: "weekly"
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-10-31" },
   { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-03-22" },
 ];
+
+export const ROUTES = STATIC_ROUTES.map(route => ({
+  ...route,
+  lastModified: ["/markdown-tutorial", "/terms-of-service"].includes(route.path) ? route.lastModified : CONTENT_UPDATED,
+}));
 
 interface PageMetadataInput {
   /** Page title without the brand; the root layout appends " | MDViewer". */

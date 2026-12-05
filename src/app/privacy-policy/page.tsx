@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
         <header className="space-y-4 border-b pb-6">
           <h1 className="text-4xl font-bold">Privacy Policy</h1>
           <p className="text-muted-foreground">
-            Last updated: November 1, 2026
+            Last updated: December 5, 2026
           </p>
           <p className="text-muted-foreground text-sm">
             This policy applies to the website{" "}
@@ -511,17 +511,17 @@ export default function PrivacyPolicy() {
               </a>
             </div>
             <p>
-              We use Google AdSense to display advertisements on our website.
-              This service allows us to keep MDViewer free for all users. Google
-              AdSense may use cookies and web beacons to serve ads based on your
-              prior visits to our website or other websites on the internet.
+              When advertising is served, third-party vendors, including Google,
+              use cookies to serve ads based on your prior visits to MDViewer
+              or other websites. Google AdSense advertising cookies (including
+              cookies associated with DoubleClick) may be used for this purpose.
               Google&apos;s use of advertising cookies enables it and its
               partners to serve ads based on your browsing history.
             </p>
             <p>
               You may opt out of personalised advertising by visiting{" "}
               <a
-                href="https://www.google.com/settings/ads"
+                href="https://myadcenter.google.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
@@ -531,12 +531,12 @@ export default function PrivacyPolicy() {
               . You can also opt out of third-party vendor cookies by visiting
               the{" "}
               <a
-                href="https://optout.networkadvertising.org/"
+                href="https://www.aboutads.info/choices/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
               >
-                Network Advertising Initiative opt-out page
+                Digital Advertising Alliance opt-out page
               </a>
               .
             </p>

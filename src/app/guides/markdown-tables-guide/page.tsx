@@ -1,7 +1,7 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
-import { EditorialNote } from "@/components/editorial-note";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,11 +27,6 @@ export default function MarkdownTablesGuide() {
           url: "https://www.mdviewer.in/about",
           sameAs: ["https://github.com/JenishMor"],
         },
-        editor: {
-          "@type": "Organization",
-          name: "MDViewer Editorial Team",
-          url: "https://www.mdviewer.in/about",
-        },
         publisher: {
           "@type": "Organization",
           name: "MDViewer",
@@ -41,8 +36,7 @@ export default function MarkdownTablesGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        datePublished: "2025-03-01",
-        dateModified: "2026-03-22",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/markdown-tables-guide",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -78,7 +72,7 @@ export default function MarkdownTablesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -101,24 +95,9 @@ export default function MarkdownTablesGuide() {
             <span className="px-3 py-1 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 rounded-full text-sm font-medium">
               GFM
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              9 min read
-            </span>
+
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span>
-              By <strong className="text-foreground">Jenish Mor</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Reviewed by{" "}
-              <strong className="text-foreground">
-                MDViewer Editorial Team
-              </strong>
-            </span>
-            <span>·</span>
-            <time dateTime="2025-03-01">Published Mar 1, 2025</time>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             Markdown Tables: From Basic to Advanced Styling
           </h1>
@@ -422,9 +401,17 @@ export default function MarkdownTablesGuide() {
             </Link>
           </div>
         </section>
-
-        <EditorialNote reviewedDate="March 2026" />
-      </article>
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Work through a table with code, units, and missing values</h2>
+          <p className="text-muted-foreground leading-relaxed">A useful table makes both values and their interpretation clear. Put units in the header when every cell uses the same unit, align numerical columns consistently, and distinguish a missing measurement from a measured zero. These choices matter more than decorative styling because they determine what a reader can conclude from the data.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4"><code>{"| Case | Example time (ms) | Result |\n| --- | ---: | --- |\n| Small input | 12 | Complete |\n| Medium input | 0 | Below timer resolution |\n| Large input | Not measured | Pending |\n\nThese values are illustrative, not a benchmark."}</code></pre>
+          <p className="text-muted-foreground leading-relaxed">The preview should show three columns and right-aligned time values. The zero and the missing measurement are deliberately different. If you replace both with a dash, readers cannot tell whether a test ran. Explain unusual values in prose beneath the table rather than forcing a long qualification into a narrow cell.</p>
+          <p className="text-muted-foreground leading-relaxed">Literal pipe characters need attention because a pipe normally separates cells. Escape a pipe that belongs to the content, then check the result in your destination renderer. Inline code formatting does not make every parser ignore table separators. If a cell contains a complicated shell pipeline, move the full command into a fenced code block below the table and give the row a short descriptive label.</p>
+          <p className="text-muted-foreground leading-relaxed">Portable GFM tables do not provide merged cells or a general layout system. When a comparison needs long paragraphs, nested lists, or several headings per cell, use ordinary sections instead. A table that technically renders but requires repeated horizontal scrolling is often the wrong structure for the information. Split independent comparisons into smaller tables with explicit titles.</p>
+          <p className="text-muted-foreground leading-relaxed">Check the exported artifact at the intended reading width. Browser preview, raw HTML, a CMS theme, and PDF print layout can each apply different sizing. For a PDF, inspect the widest table and the final column; for a website, test a narrow screen. Shorten labels or move explanations outside cells before resorting to tiny text that makes every value harder to read.</p>
+          <p className="text-muted-foreground leading-relaxed">When a chart accompanies a table, maintain both from the same reviewed values. A mismatch can survive visual inspection because each representation looks plausible alone. The <Link href="/guides/chartjs-data-visualizations-markdown" className="text-primary underline">Chart.js tutorial</Link> explains how to pair a chart with a readable data table. The <Link href="/guides/troubleshooting-markdown-rendering-differences" className="text-primary underline">rendering guide</Link> helps distinguish malformed table syntax from missing GFM support or destination styling.</p>
+        </section>
+      </GuideArticle>
     </Layout>
   );
 }

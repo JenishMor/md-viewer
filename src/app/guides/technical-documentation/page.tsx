@@ -1,7 +1,7 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
-import { EditorialNote } from "@/components/editorial-note";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,11 +27,6 @@ export default function TechnicalDocumentationGuide() {
           url: "https://www.mdviewer.in/about",
           sameAs: ["https://github.com/JenishMor"],
         },
-        editor: {
-          "@type": "Organization",
-          name: "MDViewer Editorial Team",
-          url: "https://www.mdviewer.in/about",
-        },
         publisher: {
           "@type": "Organization",
           name: "MDViewer",
@@ -41,8 +36,7 @@ export default function TechnicalDocumentationGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        datePublished: "2025-02-10",
-        dateModified: "2026-03-22",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/technical-documentation",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -78,7 +72,7 @@ export default function TechnicalDocumentationGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -101,24 +95,9 @@ export default function TechnicalDocumentationGuide() {
             <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm font-medium">
               Documentation
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              14 min read
-            </span>
+
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span>
-              By <strong className="text-foreground">Jenish Mor</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Reviewed by{" "}
-              <strong className="text-foreground">
-                MDViewer Editorial Team
-              </strong>
-            </span>
-            <span>·</span>
-            <time dateTime="2025-02-10">Published Feb 10, 2025</time>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             Creating Technical Documentation with Markdown
           </h1>
@@ -490,9 +469,15 @@ export default function TechnicalDocumentationGuide() {
             </Link>
           </div>
         </section>
-
-        <EditorialNote reviewedDate="March 2026" />
-      </article>
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Turn a design explanation into a reviewable document</h2>
+          <p className="text-muted-foreground leading-relaxed">Start with the decision or task the document supports. A setup guide needs prerequisites and a working path to success; an engineering proposal needs alternatives and decision criteria. If the first page does not tell the reader which kind of document this is, split the material or add an explicit purpose statement before expanding the details.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4"><code>{"## Verification\n\n- [ ] Run the example in the supported environment.\n- [ ] Compare the observed result with the documented output.\n- [ ] Check links from the final publishing location.\n- [ ] Record unresolved assumptions and an owner."}</code></pre>
+          <p className="text-muted-foreground leading-relaxed">Each task should lead to evidence. A checked box can link to a test result, a reviewed change, or a runbook. Keep illustrative measurements labelled as examples, and describe the collection method for real performance data. Readers need to distinguish a planned target from an observed result before relying on a design conclusion.</p>
+          <p className="text-muted-foreground leading-relaxed">Use diagrams for relationships and sequences, tables for compact comparisons, and prose for reasoning and exceptions. A diagram of an asynchronous flow should explain what happens when a request is retried or a worker fails. A table of alternatives should state the constraints that make one option preferable. Neither visual structure removes the need to explain assumptions.</p>
+          <p className="text-muted-foreground leading-relaxed">The <Link href="/guides/technical-rfcs-engineering-docs-markdown" className="text-primary underline">RFC walkthrough</Link> provides a complete decision-oriented example, and the <Link href="/guides/open-source-documentation-changelog-guide" className="text-primary underline">documentation maintenance guide</Link> covers ownership and release updates. Export the reviewed Markdown into your project's version-control workflow so a local browser copy is not the only record of the decision.</p>
+        </section>
+      </GuideArticle>
     </Layout>
   );
 }

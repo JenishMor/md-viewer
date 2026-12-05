@@ -12,9 +12,9 @@ export function EditorialNote({ reviewedDate }: EditorialNoteProps) {
     >
       <h2 className="text-base font-semibold">Editorial transparency</h2>
       <p className="text-sm text-muted-foreground">
-        Written by Jenish Mor and reviewed by the MDViewer Editorial Team. We
-        test examples in the MDViewer editor before publishing and update this
-        page when workflows change.
+        Maintained with the open-source MDViewer project. Examples describe
+        supported workflows and their limitations. Please report errors through
+        the Contact page or the project repository.
       </p>
       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
         <span>Last reviewed: {reviewedDate}</span>
