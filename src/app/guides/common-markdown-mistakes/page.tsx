@@ -1,7 +1,7 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
-import { EditorialNote } from "@/components/editorial-note";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,11 +27,6 @@ export default function CommonMarkdownMistakesGuide() {
           url: "https://www.mdviewer.in/about",
           sameAs: ["https://github.com/JenishMor"],
         },
-        editor: {
-          "@type": "Organization",
-          name: "MDViewer Editorial Team",
-          url: "https://www.mdviewer.in/about",
-        },
         publisher: {
           "@type": "Organization",
           name: "MDViewer",
@@ -41,8 +36,7 @@ export default function CommonMarkdownMistakesGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        datePublished: "2025-03-10",
-        dateModified: "2026-03-22",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/common-markdown-mistakes",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -78,7 +72,7 @@ export default function CommonMarkdownMistakesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -101,24 +95,9 @@ export default function CommonMarkdownMistakesGuide() {
             <span className="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-full text-sm font-medium">
               Troubleshooting
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              7 min read
-            </span>
+
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span>
-              By <strong className="text-foreground">Jenish Mor</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Reviewed by{" "}
-              <strong className="text-foreground">
-                MDViewer Editorial Team
-              </strong>
-            </span>
-            <span>·</span>
-            <time dateTime="2025-03-10">Published Mar 10, 2025</time>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             Common Markdown Mistakes and How to Avoid Them
           </h1>
@@ -535,9 +514,16 @@ export default function CommonMarkdownMistakesGuide() {
             </Link>
           </div>
         </section>
-
-        <EditorialNote reviewedDate="March 2026" />
-      </article>
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Debug a broken document without losing the source</h2>
+          <p className="text-muted-foreground leading-relaxed">When several sections suddenly look like code, inspect the opening fence above the first broken section. A missing closing fence can consume everything that follows. Duplicate the document before experimenting, then reduce the failing section to a heading, a paragraph, and the smallest structure that still fails. Restore surrounding lines gradually so you can identify which change alters the parse.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4"><code>{"1. Open the document.\n\n   Keep this paragraph inside the first item.\n\n2. Inspect the preview.\n\n```js\nconsole.log('The fence closes below');\n```\n\n## The next section"}</code></pre>
+          <p className="text-muted-foreground leading-relaxed">This sample tests two boundaries: an indented continuation paragraph belongs to the first list item, while the final heading belongs outside the code block. If your result differs, look for tabs, nonbreaking spaces copied from a word processor, or an earlier unclosed construct. Retyping only the suspicious whitespace is often more informative than rewriting the whole document.</p>
+          <p className="text-muted-foreground leading-relaxed">Separate syntax problems from unsupported extensions. A chartjs fence shown as code on another platform may be valid Markdown with no chart renderer available. A styled HTML warning that loses its colors may have passed through a sanitizer. Neither problem is fixed by adding more blank lines. Compare the generated structure and the destination's supported features before changing the source.</p>
+          <p className="text-muted-foreground leading-relaxed">For a useful bug report, include a minimal public sample, the expected output, the observed result, and the destination platform. Remove private content while keeping the syntax that reproduces the failure. State whether the problem occurs in the main preview, raw HTML converter, or downloaded export, because those workflows intentionally handle specialized blocks differently.</p>
+          <p className="text-muted-foreground leading-relaxed">Finish by testing the corrected sample in the actual publishing destination. Keep the original Markdown as an independent backup and avoid clearing browser storage during ordinary rendering troubleshooting. The <Link href="/guides/troubleshooting-markdown-rendering-differences" className="text-primary underline">cross-platform troubleshooting guide</Link> explains parser, sanitizer, and stylesheet differences; the <Link href="/guides/markdown-security-xss-html-sanitization" className="text-primary underline">security guide</Link> explains why some raw HTML is deliberately removed.</p>
+        </section>
+      </GuideArticle>
     </Layout>
   );
 }

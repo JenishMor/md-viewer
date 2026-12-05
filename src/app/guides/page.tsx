@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
+import { getGuides } from "@/lib/guides";
+import { readingMinutes } from "@/lib/editorial";
 import {
   FileText,
   BookOpen,
@@ -152,6 +154,8 @@ const colorClasses: Record<
 };
 
 export default function GuidesPage() {
+  const practicalGuides = getGuides();
+  const categories = [...new Set(practicalGuides.map(g => g.category))];
   const featuredGuides = guides.filter((g) => g.featured);
   const moreGuides = guides.filter((g) => !g.featured);
 
@@ -164,9 +168,9 @@ export default function GuidesPage() {
             Markdown Guides & Tutorials
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            In-depth guides written by developers, for developers. Master
-            Markdown, improve your documentation, and level up your technical
-            writing skills.
+            Practical Markdown tutorials, worked examples, and honest rendering
+            limits. Explore {guides.length + practicalGuides.length} guides for
+            writing, debugging, and sharing technical documents.
           </p>
         </header>
 
@@ -190,12 +194,26 @@ export default function GuidesPage() {
           </div>
         </div>
 
+        <section className="space-y-8" aria-label="Practical developer tutorials">
+          <h2 className="text-2xl font-bold">Developer workflows and rendering tutorials</h2>
+          {categories.map(category => <section key={category} className="space-y-4">
+            <h3 className="text-xl font-semibold">{category}</h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {practicalGuides.filter(g => g.category === category).map(guide => <Link key={guide.slug} href={`/guides/${guide.slug}`} className="rounded-xl border bg-card p-6 space-y-3 hover:border-primary">
+                <h4 className="font-semibold text-lg">{guide.title}</h4>
+                <p className="text-muted-foreground">{guide.description}</p>
+                <p className="text-sm text-muted-foreground">{readingMinutes(guide.body)} min read</p>
+              </Link>)}
+            </div>
+          </section>)}
+        </section>
+
         {/* Featured Guides */}
         <section className="space-y-8">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">Featured Guides</h2>
             <span className="text-sm text-muted-foreground">
-              {guides.length} guides available
+              {guides.length + practicalGuides.length} guides available
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -391,10 +409,10 @@ export default function GuidesPage() {
         <section className="rounded-2xl border bg-muted/40 p-6 space-y-3">
           <h2 className="text-xl font-bold">How these guides are created</h2>
           <p className="text-muted-foreground">
-            Guides are drafted by Jenish Mor and reviewed by the MDViewer
-            editorial team. We test examples in MDViewer before publishing,
-            remove unsupported claims, and revise pages when Markdown tooling or
-            platform behavior changes.
+            The guide collection is maintained with the open-source MDViewer
+            project. Examples distinguish supported editor behavior from
+            platform-specific extensions and illustrative data from measurements.
+            Report an incorrect example through the Contact page or GitHub.
           </p>
           <p className="text-sm text-muted-foreground">
             For author details and contact information, see the About and

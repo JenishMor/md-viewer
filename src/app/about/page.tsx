@@ -43,14 +43,12 @@ export default function About() {
               send your data to external servers.
             </p>
             <p className="text-lg leading-relaxed">
-              In 2024, I decided to build the Markdown editor I always wanted to
-              use. One that's instant, respects your privacy, supports GitHub
-              Flavored Markdown, and just works. No accounts and no paywalls —
-              just a tool focused on helping you write better.
+              MDViewer has been hosted since December 2025. Its purpose is a
+              browser workspace for opening Markdown, checking its rendering,
+              and exporting a useful document without creating an account.
             </p>
             <p className="text-lg leading-relaxed">
-              Today, MDViewer is maintained by me with support from a small
-              editorial and engineering team. Whether you're drafting a README
+              MDViewer is an open-source project led by Jenish Mor. Whether you're drafting a README
               for your open-source project, writing documentation for your team,
               or simply taking notes in Markdown, MDViewer is designed to make
               your workflow smoother and more enjoyable.
@@ -114,10 +112,10 @@ export default function About() {
               </div>
               <h3 className="text-xl font-bold">Privacy First</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Your content stays on your device. Documents are saved in your
-                browser&apos;s local storage, so your Markdown is not uploaded to
-                our servers. No accounts, no cloud sync that we control — your
-                data is yours alone.
+                Ordinary editing and document storage happen in your browser.
+                Optional AI sends chosen text to Google Gemini, share links
+                contain document content, and remote images can make network
+                requests. Export backups of important work.
               </p>
             </div>
             <div className="p-8 rounded-2xl border bg-card hover:shadow-lg transition-shadow space-y-4">
@@ -291,6 +289,14 @@ export default function About() {
             <Github className="w-5 h-5" />
             View on GitHub
           </a>
+        </section>
+
+        <section className="space-y-5" id="editorial-standards">
+          <h2 className="text-3xl font-bold">Architecture and editorial standards</h2>
+          <p className="text-muted-foreground leading-relaxed">The application uses Next.js and React. Public guides and explanatory tool content are rendered on the server; the interactive workspace runs in the browser. The Markdown pipeline uses remark and rehype with HTML sanitization. Mermaid, KaTeX, and Chart.js provide specialized rendering, while local storage holds ordinary working documents.</p>
+          <p className="text-muted-foreground leading-relaxed">The MDViewer Editorial Team byline identifies product documentation maintained in this repository. It does not imply an independent review panel. Guides explain supported behavior, show reproducible examples, label invented data as illustrative, and link to primary documentation for platform-specific details. Update dates reflect substantive content changes rather than an automatic refresh.</p>
+          <p className="text-muted-foreground leading-relaxed">Examples should be checked against the relevant editor or converter workflow before release. If an example fails, send its source, the expected output, and the observed result through the <Link href="/contact" className="text-primary underline">Contact page</Link> or repository issue tracker. Avoid sending private document content when a smaller public sample reproduces the issue.</p>
+          <p className="text-muted-foreground leading-relaxed">The editor has no cloud document recovery account. Local autosave, remote AI processing, and sharing have distinct privacy boundaries, described in the <Link href="/privacy-policy" className="text-primary underline">Privacy Policy</Link>. The guide collection documents those limitations alongside the features.</p>
         </section>
 
         {/* CTA Section */}

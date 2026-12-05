@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolWalkthrough } from "@/components/tool-walkthrough";
 import { Layout } from "@/components/layout";
 import { MarkdownToHtmlConverter } from "@/components/markdown-to-html-converter";
 import { pageMetadata, SITE_URL } from "@/lib/site";
@@ -96,7 +97,8 @@ export default function MarkdownToHtmlPage() {
             <code>&lt;details&gt;</code>, <code>&lt;kbd&gt;</code> and <code>&lt;sup&gt;</code>, and
             removes scripts, styles, iframes, event handlers like <code>onclick</code> and{" "}
             <code>javascript:</code> links, using GitHub&apos;s sanitization allow-list. The result is
-            safe to embed even if the Markdown came from someone else.
+            intended for an HTML body. Review links and remote images, and apply
+            the destination application's security policy before publishing.
           </p>
         </section>
 
@@ -115,7 +117,8 @@ export default function MarkdownToHtmlPage() {
             <p className="leading-relaxed text-muted-foreground">
               Fenced code keeps its <code>language-…</code> class. Turn on syntax-highlighting classes
               to add highlight.js markup, then include any highlight.js theme on your page. Mermaid
-              diagrams and math are left as code for a client-side renderer to process.
+              and Chart.js blocks remain code. Dollar-delimited math remains text;
+              this converter does not typeset it. Use the main editor's export for rendered output.
             </p>
           </div>
           <div className="space-y-2">
@@ -137,6 +140,7 @@ export default function MarkdownToHtmlPage() {
           </div>
         </section>
 
+        <ToolWalkthrough converter />
         <p className="text-muted-foreground">
           New to the syntax? Start with the{" "}
           <Link href="/markdown-tutorial" className="text-primary hover:underline">Markdown tutorial</Link>{" "}

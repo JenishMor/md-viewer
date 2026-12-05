@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToolWalkthrough } from "@/components/tool-walkthrough";
 import {
   ArrowRight,
   BookOpen,
@@ -15,7 +16,7 @@ import {
 const steps = [
   {
     title: "Open or paste your Markdown",
-    body: "Choose Open file, drag a .md file onto the editor, or paste text. Files are read in your browser — nothing is uploaded.",
+    body: "Choose Open file, drag a .md file onto the editor, or paste text. Opening and ordinary editing happen locally in your browser.",
   },
   {
     title: "Edit with a live preview",
@@ -59,7 +60,7 @@ const features = [
   {
     icon: Lock,
     title: "Private by design",
-    body: "No account. Documents are saved in your browser's local storage, not on our servers. Clear them any time.",
+    body: "No account. Ordinary documents are saved locally. Optional AI sends chosen text for processing; share links disclose their included content.",
     href: "/privacy-policy",
     link: "Privacy policy",
   },
@@ -104,11 +105,11 @@ const faqs = [
   },
   {
     q: "Is MDViewer free?",
-    a: "Yes. There's no account, subscription or usage limit. The site is supported by advertising.",
+    a: "The core editor is free and requires no account. Optional AI has usage limits and availability restrictions. Advertising may support the site.",
   },
   {
     q: "Where are my documents stored?",
-    a: "In your browser's local storage on this device. They aren't uploaded to our servers, backed up or synced between devices, so export anything important. You can delete everything from Documents → Clear all local data.",
+    a: "Ordinary documents are saved in this browser profile, without cloud backup or device sync. Optional AI sends chosen text for processing. Export important work before using Documents → Clear all local data.",
   },
   {
     q: "Does it render Markdown the same way as GitHub?",
@@ -193,6 +194,7 @@ export function HomeContent() {
         </p>
       </section>
 
+      <ToolWalkthrough />
       <section aria-labelledby="faq" className="mx-auto max-w-3xl space-y-6">
         <h2 id="faq" className="text-center text-3xl font-bold tracking-tight">
           Frequently asked questions

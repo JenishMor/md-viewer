@@ -1,3 +1,4 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
@@ -10,19 +11,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/guides/editor-features",
   type: "article",
 });
-
-const sections = [
-  ["modes", "Markdown and Visual modes"],
-  ["mermaid", "Mermaid diagrams"],
-  ["charts", "Charts (Chart.js)"],
-  ["math", "Math (KaTeX)"],
-  ["paste", "Pasting from Word and Google Docs"],
-  ["documents", "Local documents and autosave"],
-  ["import-export", "Import and export"],
-  ["sharing", "Sharing and publishing"],
-  ["html", "Raw HTML and remote content"],
-  ["shortcuts", "Keyboard shortcuts"],
-] as const;
 
 function Code({ children }: { children: string }) {
   return (
@@ -44,8 +32,7 @@ export default function EditorFeaturesGuide() {
         "@type": "TechArticle",
         headline: "MDViewer Editor Guide: Mermaid Diagrams, Charts, Math, Visual Editing & Export",
         publisher: { "@type": "Organization", name: "MDViewer", url: "https://www.mdviewer.in" },
-        datePublished: "2026-10-31",
-        dateModified: "2026-10-31",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/editor-features",
       },
       {
@@ -65,7 +52,7 @@ export default function EditorFeaturesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         <nav className="flex items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
           <span>/</span>
@@ -79,8 +66,8 @@ export default function EditorFeaturesGuide() {
             <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
               Using MDViewer
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">10 min read</span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">Updated Oct 2026</span>
+
+
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             Editor Guide: Diagrams, Charts, Math, Visual Editing &amp; Export
@@ -88,20 +75,11 @@ export default function EditorFeaturesGuide() {
           <p className="text-xl text-muted-foreground leading-relaxed">
             Everything the MDViewer editor can do beyond standard Markdown —
             how each feature works, the exact syntax, and what it can&apos;t do yet.
-            All of it runs in your browser.
+            The features described here run in your browser. Optional AI assistance sends the text you choose to a remote service.
           </p>
         </header>
 
-        <nav className="bg-muted/50 rounded-2xl p-6 border" aria-label="In this guide">
-          <h2 className="text-lg font-bold mb-4">In this guide</h2>
-          <ul className="grid md:grid-cols-2 gap-2 text-sm">
-            {sections.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`} className="text-primary hover:underline">{label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+
 
         <section id="modes" className="space-y-4 scroll-mt-20">
           <h2 className={h2}>Markdown and Visual modes</h2>
@@ -443,7 +421,7 @@ $$`}</Code>
             Open the editor
           </Link>
         </section>
-      </article>
+      </GuideArticle>
     </Layout>
   );
 }

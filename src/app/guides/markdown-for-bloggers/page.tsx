@@ -1,7 +1,7 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
-import { EditorialNote } from "@/components/editorial-note";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,11 +27,6 @@ export default function MarkdownForBloggersGuide() {
           url: "https://www.mdviewer.in/about",
           sameAs: ["https://github.com/JenishMor"],
         },
-        editor: {
-          "@type": "Organization",
-          name: "MDViewer Editorial Team",
-          url: "https://www.mdviewer.in/about",
-        },
         publisher: {
           "@type": "Organization",
           name: "MDViewer",
@@ -41,8 +36,7 @@ export default function MarkdownForBloggersGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        datePublished: "2025-02-15",
-        dateModified: "2026-03-22",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/markdown-for-bloggers",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -78,7 +72,7 @@ export default function MarkdownForBloggersGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -101,24 +95,9 @@ export default function MarkdownForBloggersGuide() {
             <span className="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 rounded-full text-sm font-medium">
               Writing
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              10 min read
-            </span>
+
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span>
-              By <strong className="text-foreground">Jenish Mor</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Reviewed by{" "}
-              <strong className="text-foreground">
-                MDViewer Editorial Team
-              </strong>
-            </span>
-            <span>·</span>
-            <time dateTime="2025-02-15">Published Feb 15, 2025</time>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             Markdown for Bloggers: From Draft to Published Post
           </h1>
@@ -440,9 +419,16 @@ draft: false
             </Link>
           </div>
         </section>
-
-        <EditorialNote reviewedDate="March 2026" />
-      </article>
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Run a small publishing rehearsal before moving the full draft</h2>
+          <p className="text-muted-foreground leading-relaxed">A local preview cannot predict every publishing platform's behavior. Before moving a long article, create a short sample with one heading, a link, an image, a list, and any specialized block the article needs. Publish it as a private draft in the destination and inspect the result there. This reveals whether the platform expects Markdown, rich clipboard content, or HTML source.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4"><code>{"## A reproducible example\n\nExplain what the reader will accomplish.\n\n1. State the prerequisite.\n2. Show the smallest working action.\n3. Describe the expected result.\n\n> **Note:** Examples use illustrative data.\n\n[Supporting documentation](https://example.com/docs)"}</code></pre>
+          <p className="text-muted-foreground leading-relaxed">The preview should show a clear section and a three-step list. In the destination, check the heading hierarchy and whether the note remains understandable without special coloring. Replace the illustrative link before publishing. If your CMS expects HTML, use the converter for semantic source or the editor's rich-copy workflow where supported, then inspect the resulting draft rather than assuming clipboard formatting survived.</p>
+          <p className="text-muted-foreground leading-relaxed">Review images separately. A remote image URL may require authentication, expire, or load from a host that receives reader requests. Use assets you have permission to publish, write alternative text that describes their purpose, and check how wide images behave on a phone. A screenshot of code should have a corresponding text example so readers can copy and search it.</p>
+          <p className="text-muted-foreground leading-relaxed">Keep the editable Markdown after publication and record which version produced the published article. If you fix a command directly in the CMS but leave the source unchanged, the next import can restore the error. Decide which copy is authoritative and make corrections there first. Browser autosave is convenient for drafting but does not replace version history or a backup.</p>
+          <p className="text-muted-foreground leading-relaxed">For imported word-processor drafts, follow the <Link href="/guides/convert-word-google-docs-to-markdown" className="text-primary underline">clipboard conversion workflow</Link>. For reports containing diagrams or equations, review <Link href="/guides/export-markdown-to-pdf-and-html" className="text-primary underline">export limitations</Link> before offering a downloadable version. The goal is a consistent article that readers can use, not merely a preview that looks attractive in one editor.</p>
+        </section>
+      </GuideArticle>
     </Layout>
   );
 }

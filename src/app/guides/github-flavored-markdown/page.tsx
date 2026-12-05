@@ -1,7 +1,7 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
-import { EditorialNote } from "@/components/editorial-note";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,11 +27,6 @@ export default function GFMGuide() {
           url: "https://www.mdviewer.in/about",
           sameAs: ["https://github.com/JenishMor"],
         },
-        editor: {
-          "@type": "Organization",
-          name: "MDViewer Editorial Team",
-          url: "https://www.mdviewer.in/about",
-        },
         publisher: {
           "@type": "Organization",
           name: "MDViewer",
@@ -41,8 +36,7 @@ export default function GFMGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        datePublished: "2025-01-20",
-        dateModified: "2026-03-22",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/github-flavored-markdown",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -78,7 +72,7 @@ export default function GFMGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -101,27 +95,12 @@ export default function GFMGuide() {
             <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium">
               GFM
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              15 min read
-            </span>
+
             <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
               Updated Feb 2026
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span>
-              By <strong className="text-foreground">Jenish Mor</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Reviewed by{" "}
-              <strong className="text-foreground">
-                MDViewer Editorial Team
-              </strong>
-            </span>
-            <span>·</span>
-            <time dateTime="2025-01-20">Published Jan 20, 2025</time>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             The Complete Guide to GitHub Flavored Markdown (GFM)
           </h1>
@@ -134,67 +113,7 @@ export default function GFMGuide() {
         </header>
 
         {/* Table of Contents */}
-        <nav className="bg-muted/50 rounded-2xl p-6 border">
-          <h2 className="text-lg font-bold mb-4">📑 In This Guide</h2>
-          <ul className="grid md:grid-cols-2 gap-2 text-sm">
-            <li>
-              <a href="#what-is-gfm" className="text-primary hover:underline">
-                What is GitHub Flavored Markdown?
-              </a>
-            </li>
-            <li>
-              <a href="#tables" className="text-primary hover:underline">
-                Tables
-              </a>
-            </li>
-            <li>
-              <a href="#task-lists" className="text-primary hover:underline">
-                Task Lists (Checkboxes)
-              </a>
-            </li>
-            <li>
-              <a href="#strikethrough" className="text-primary hover:underline">
-                Strikethrough
-              </a>
-            </li>
-            <li>
-              <a href="#autolinks" className="text-primary hover:underline">
-                Autolinks
-              </a>
-            </li>
-            <li>
-              <a
-                href="#syntax-highlighting"
-                className="text-primary hover:underline"
-              >
-                Syntax Highlighting
-              </a>
-            </li>
-            <li>
-              <a href="#footnotes" className="text-primary hover:underline">
-                Footnotes
-              </a>
-            </li>
-            <li>
-              <a href="#emoji" className="text-primary hover:underline">
-                Emoji Support
-              </a>
-            </li>
-            <li>
-              <a href="#mentions" className="text-primary hover:underline">
-                @mentions and #references
-              </a>
-            </li>
-            <li>
-              <a
-                href="#disallowed-html"
-                className="text-primary hover:underline"
-              >
-                Disallowed HTML
-              </a>
-            </li>
-          </ul>
-        </nav>
+
 
         {/* What is GFM */}
         <section id="what-is-gfm" className="space-y-6 scroll-mt-20">
@@ -764,9 +683,7 @@ export default function GFMGuide() {
             </Link>
           </div>
         </section>
-
-        <EditorialNote reviewedDate="March 2026" />
-      </article>
+      </GuideArticle>
     </Layout>
   );
 }

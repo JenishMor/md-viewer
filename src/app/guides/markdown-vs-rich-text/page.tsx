@@ -1,7 +1,7 @@
+import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
-import { EditorialNote } from "@/components/editorial-note";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,11 +27,6 @@ export default function MarkdownVsRichTextGuide() {
           url: "https://www.mdviewer.in/about",
           sameAs: ["https://github.com/JenishMor"],
         },
-        editor: {
-          "@type": "Organization",
-          name: "MDViewer Editorial Team",
-          url: "https://www.mdviewer.in/about",
-        },
         publisher: {
           "@type": "Organization",
           name: "MDViewer",
@@ -41,8 +36,7 @@ export default function MarkdownVsRichTextGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        datePublished: "2025-02-01",
-        dateModified: "2026-03-22",
+        dateModified: "2026-12-05",
         mainEntityOfPage: "https://www.mdviewer.in/guides/markdown-vs-rich-text",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -78,7 +72,7 @@ export default function MarkdownVsRichTextGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -101,24 +95,9 @@ export default function MarkdownVsRichTextGuide() {
             <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium">
               Fundamentals
             </span>
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              8 min read
-            </span>
+
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span>
-              By <strong className="text-foreground">Jenish Mor</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Reviewed by{" "}
-              <strong className="text-foreground">
-                MDViewer Editorial Team
-              </strong>
-            </span>
-            <span>·</span>
-            <time dateTime="2025-02-01">Published Feb 1, 2025</time>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
             Markdown vs. Rich Text: When to Use What
           </h1>
@@ -479,9 +458,14 @@ export default function MarkdownVsRichTextGuide() {
             </Link>
           </div>
         </section>
-
-        <EditorialNote reviewedDate="March 2026" />
-      </article>
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Test the round trip with your actual document</h2>
+          <p className="text-muted-foreground leading-relaxed">Before choosing a format for a team, test a representative document rather than a paragraph with bold text. Include a nested list, a table, an image, a code sample, and any equation or diagram your work needs. Copy it into MDViewer, inspect the Markdown source, and export it to the destination where readers will consume it.</p>
+          <p className="text-muted-foreground leading-relaxed">Record which structures survive and which need deliberate redesign. A merged table cell may become a simpler table; a colored sidebar may become a labelled blockquote; a page-number reference may become a section link. These are editorial decisions, not merely formatting defects. If exact print layout is essential, preserving a word-processor source may be more practical than reconstructing it from Markdown.</p>
+          <p className="text-muted-foreground leading-relaxed">MDViewer's Visual mode offers a convenient editing interface, but no visual editor should be assumed to preserve every extension during repeated conversion. Keep a downloaded source before experimenting with diagram-heavy documents. Choose one authoritative source for future edits so corrections do not diverge between a rich-text copy, Markdown file, and published page.</p>
+          <p className="text-muted-foreground leading-relaxed">Use the <Link href="/guides/convert-word-google-docs-to-markdown" className="text-primary underline">Word and Google Docs conversion guide</Link> for a structured migration. If your needs include large manuals and extensive references, compare <Link href="/guides/markdown-vs-asciidoc-vs-restructuredtext" className="text-primary underline">Markdown, AsciiDoc, and reStructuredText</Link> using the same sample and publishing requirements.</p>
+        </section>
+      </GuideArticle>
     </Layout>
   );
 }

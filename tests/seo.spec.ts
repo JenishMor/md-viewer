@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readdirSync } from "node:fs";
 
 const ORIGIN = "https://www.mdviewer.in";
 
@@ -20,6 +21,7 @@ const ROUTES = [
   "/contact",
   "/privacy-policy",
   "/terms-of-service",
+  ...readdirSync("src/content/guides").filter(name => name.endsWith(".md")).map(name => `/guides/${name.slice(0, -3)}`),
 ];
 
 // Metadata is static HTML, so fetch it rather than driving a browser per page.
