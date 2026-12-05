@@ -7,7 +7,7 @@ import { Github, Mail, Heart, Zap, Shield, Users } from "lucide-react";
 export const metadata: Metadata = pageMetadata({
   title: "About MDViewer",
   description:
-    "Why MDViewer exists, who builds it, and the principles behind it: a free, open-source Markdown editor that keeps your documents in your browser.",
+    "Meet the developer behind MDViewer, a free, open-source Markdown editor with local autosave, live preview, export tools and optional Google Gemini AI assist.",
   path: "/about",
   absoluteTitle: true,
 });
@@ -124,9 +124,9 @@ export default function About() {
               </div>
               <h3 className="text-xl font-bold">Performance Obsessed</h3>
               <p className="text-muted-foreground leading-relaxed">
-                We obsess over milliseconds. MDViewer is built with modern web
-                technologies to ensure instant preview updates, even with large
-                documents. No lag, no waiting — just fluid writing.
+                MDViewer updates the preview as you write. Large documents,
+                diagrams and complex formatting can take longer to render;
+                speed depends on your device and document.
               </p>
             </div>
             <div className="p-8 rounded-2xl border bg-card hover:shadow-lg transition-shadow space-y-4">
@@ -164,7 +164,8 @@ export default function About() {
           <div className="space-y-6 text-lg">
             <p className="leading-relaxed">
               Unlike many Markdown editors that require installation or
-              registration, MDViewer runs entirely in your browser. Here's what
+              registration, MDViewer handles ordinary editing in your browser.
+              Optional AI assist sends text to Google Gemini. Here's what
               sets us apart:
             </p>
             <ul className="space-y-4">
@@ -172,16 +173,16 @@ export default function About() {
                 <span className="text-green-500 font-bold mt-1">✓</span>
                 <span>
                   <strong>Real-time Preview:</strong> See your formatted
-                  Markdown instantly as you type, with zero delay between
-                  keystrokes and rendered output.
+                  Markdown as you type, with a short delay to keep editing
+                  responsive while the preview updates.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="text-green-500 font-bold mt-1">✓</span>
                 <span>
-                  <strong>Full GFM Support:</strong> Tables, task lists,
-                  strikethrough, syntax-highlighted code blocks — everything
-                  GitHub supports, we support.
+                  <strong>GitHub Flavored Markdown:</strong> Preview tables,
+                  task lists, strikethrough and syntax-highlighted code blocks.
+                  Styling and some rendering details differ from GitHub.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -196,8 +197,8 @@ export default function About() {
                 <span className="text-green-500 font-bold mt-1">✓</span>
                 <span>
                   <strong>Local Storage:</strong> Your work is automatically
-                  saved to your browser. Come back anytime and pick up where you
-                  left off.
+                  saved to this browser. Export backups: clearing browser data
+                  removes local documents, and they do not sync across devices.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -232,8 +233,9 @@ export default function About() {
               </h3>
               <p className="text-muted-foreground leading-relaxed">
                 Writing README files, API documentation, or contributing to
-                open-source projects. MDViewer makes it easy to preview exactly
-                how your Markdown will render on GitHub before you commit.
+                open-source projects. MDViewer helps you check common GitHub
+                Flavored Markdown syntax before you commit. Verify the final
+                rendering on GitHub when platform-specific details matter.
               </p>
             </div>
             <div className="space-y-4">

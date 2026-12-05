@@ -134,10 +134,9 @@ export default function PrivacyPolicy() {
             .
           </p>
           <p>
-            By using our website, you agree to the collection and use of
-            information in accordance with this policy. If you do not agree with
-            any part of this policy, please discontinue use of our website
-            immediately.
+            This policy describes how the service handles data. Reading it or
+            continuing to browse does not constitute consent to advertising
+            cookies. Ad serving is currently paused.
           </p>
         </section>
 
@@ -226,7 +225,11 @@ export default function PrivacyPolicy() {
                 transmitted to our servers, except text you choose to send with
                 AI assist (see 2.5)
               </li>
-              <li>Is not accessible to us or any third party</li>
+              <li>
+                Is not encrypted by MDViewer. People with access to your browser,
+                browser extensions and scripts running on this site may be able
+                to access it. Local storage is not a secure vault.
+              </li>
               <li>
                 Can be cleared at any time by clearing your browser data or
                 using <strong>Documents → Clear all local data</strong> in the
@@ -338,9 +341,9 @@ export default function PrivacyPolicy() {
               you contact us through our contact form or email
             </li>
             <li>
-              <strong>Advertising:</strong> Serving relevant advertisements
-              through Google AdSense to support the free availability of our
-              service
+              <strong>Advertising:</strong> Ad serving is currently paused.
+              Before enabling Google AdSense, we will configure the required
+              consent controls and update these disclosures to match the setup.
             </li>
             <li>
               <strong>Legal compliance:</strong> Complying with applicable laws,
@@ -372,10 +375,11 @@ export default function PrivacyPolicy() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xl font-medium">4.2 Cookies We Use</h3>
+            <h3 className="text-xl font-medium">4.2 Storage and Measurement</h3>
             <p>
-              MDViewer and its third-party partners may use the following types
-              of cookies:
+              Browser local storage and cookie-free measurement are different
+              from cookies. Our current setup is described below; ad scripts
+              and advertising cookies are not enabled by MDViewer in this release.
             </p>
 
             <div className="overflow-x-auto">
@@ -385,15 +389,15 @@ export default function PrivacyPolicy() {
                     <th className="text-left p-3 font-medium">Type</th>
                     <th className="text-left p-3 font-medium">Purpose</th>
                     <th className="text-left p-3 font-medium">Provider</th>
-                    <th className="text-left p-3 font-medium">Duration</th>
+                    <th className="text-left p-3 font-medium">Browser storage</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b">
-                    <td className="p-3 font-medium">Essential</td>
-                    <td className="p-3">Theme preference (light/dark mode)</td>
+                    <td className="p-3 font-medium">Local storage</td>
+                    <td className="p-3">Documents, theme and editor preferences</td>
                     <td className="p-3">MDViewer</td>
-                    <td className="p-3">Persistent</td>
+                    <td className="p-3">localStorage; persists until cleared or removed by the browser (see 2.3)</td>
                   </tr>
                   <tr className="border-b">
                     <td className="p-3 font-medium">Analytics</td>
@@ -402,7 +406,7 @@ export default function PrivacyPolicy() {
                       sources
                     </td>
                     <td className="p-3">Vercel Analytics</td>
-                    <td className="p-3">Session</td>
+                    <td className="p-3">No analytics cookies</td>
                   </tr>
                   <tr className="border-b">
                     <td className="p-3 font-medium">Performance</td>
@@ -410,15 +414,15 @@ export default function PrivacyPolicy() {
                       Measuring page load times and web vitals
                     </td>
                     <td className="p-3">Vercel Speed Insights</td>
-                    <td className="p-3">Session</td>
+                    <td className="p-3">No performance cookies</td>
                   </tr>
                   <tr className="border-b">
-                    <td className="p-3 font-medium">Advertising</td>
+                    <td className="p-3 font-medium">Traffic measurement</td>
                     <td className="p-3">
-                      Serving and personalising advertisements
+                      Page performance and traffic measurement at the CDN
                     </td>
-                    <td className="p-3">Google AdSense</td>
-                    <td className="p-3">Up to 2 years</td>
+                    <td className="p-3">Cloudflare Web Analytics</td>
+                    <td className="p-3">No analytics cookies</td>
                   </tr>
                 </tbody>
               </table>
@@ -495,10 +499,12 @@ export default function PrivacyPolicy() {
                 How Google Uses Your Data
               </h4>
               <p className="text-blue-800 dark:text-blue-200 mb-3">
-                We use Google AdSense to display advertisements. Google may use
-                cookies and web beacons to serve ads based on your prior visits.
-                To learn how Google collects and uses data when you use our
-                site, please visit:
+                Ad serving is currently paused. We retain an account verification
+                meta tag and ads.txt entry; these do not run ad scripts. Before
+                enabling ads we will configure and verify consent controls,
+                including a Google-certified CMP for personalized advertising
+                in the EEA, UK and Switzerland. If enabled, Google may use cookies
+                and web beacons to serve ads based on prior visits. Learn more:
               </p>
               <a
                 href="https://www.google.com/policies/privacy/partners/"
@@ -574,9 +580,8 @@ export default function PrivacyPolicy() {
               interact with MDViewer and identify areas for improvement.
             </p>
             <p>
-              Vercel Analytics is privacy-friendly and does not use cookies for
-              tracking. It collects only aggregate, non-personally identifiable
-              data. For more information, please refer to{" "}
+              Vercel Analytics and Speed Insights do not use cookies for
+              tracking. For details about measurement and data handling, see{" "}
               <a
                 href="https://vercel.com/docs/analytics/privacy-policy"
                 target="_blank"
@@ -584,6 +589,15 @@ export default function PrivacyPolicy() {
                 className="text-primary hover:underline"
               >
                 Vercel&apos;s Analytics Privacy Policy
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://vercel.com/docs/speed-insights/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                Speed Insights Privacy Policy
               </a>
               .
             </p>
@@ -642,6 +656,37 @@ export default function PrivacyPolicy() {
           </div>
         </section>
 
+        <section id="cloudflare" className="space-y-4 scroll-mt-20" aria-labelledby="cloudflare-title">
+          <h2 id="cloudflare-title" className="text-2xl font-semibold">5.5 Cloudflare</h2>
+          <p>
+            Cloudflare provides CDN and security services for our domain and
+            receives connection information such as your IP address and request
+            details to deliver and protect the site. Cloudflare Web Analytics
+            also measures page visits and performance using a browser beacon;
+            it does not use analytics cookies or local storage to track visitors.
+            Security features may use cookies when needed to handle challenges.
+            See{" "}
+            <a
+              href="https://developers.cloudflare.com/web-analytics/about/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              Cloudflare Web Analytics
+            </a>{" "}
+            and the{" "}
+            <a
+              href="https://www.cloudflare.com/privacypolicy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              Cloudflare Privacy Policy
+            </a>
+            .
+          </p>
+        </section>
+
         {/* Data Storage and Security */}
         <section
           id="data-storage-and-security"
@@ -661,10 +706,10 @@ export default function PrivacyPolicy() {
               your browser and our servers is encrypted using TLS/SSL
             </li>
             <li>
-              <strong>Local-first architecture:</strong> Your Markdown content
-              is stored only in your browser&apos;s localStorage. It is
-              transmitted only when you use AI assist, and is not stored on our
-              servers
+              <strong>Local-first architecture:</strong> Ordinary editing and
+              autosave use browser localStorage. Optional AI sends text through
+              our server to Gemini without saving it on our server. Sharing,
+              export and external image requests are described in section 2.4.
             </li>
             <li>
               <strong>Content Security:</strong> We implement security headers
@@ -767,7 +812,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>
                 Clear your locally stored Markdown content at any time using the
-                &quot;Clear&quot; button in the editor or by clearing your
+                Documents → Clear all local data control or by clearing your
                 browser&apos;s storage
               </li>
               <li>

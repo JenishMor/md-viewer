@@ -6,7 +6,7 @@ import { HomeContent } from "@/components/home-content";
 export const metadata: Metadata = pageMetadata({
   title: "Online Markdown Viewer & Editor with Live Preview | MDViewer",
   description:
-    "View, edit and preview Markdown (.md) files online for free, with GitHub Flavored Markdown, Mermaid diagrams, math and HTML/PDF export. Your files stay in your browser.",
+    "View, edit and preview Markdown online for free, with GFM, Mermaid diagrams, math, local autosave and HTML/PDF export. Optional AI sends text to Google Gemini.",
   path: "/",
   absoluteTitle: true,
 });

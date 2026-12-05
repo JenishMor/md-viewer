@@ -4,7 +4,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/theme-provider";
-import Script from "next/script";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | MDViewer",
   },
   description:
-    "View, edit and preview Markdown (.md) files online for free, with GitHub Flavored Markdown, Mermaid diagrams, math and HTML/PDF export. Your files stay in your browser.",
+    "View, edit and preview Markdown online for free, with GFM, Mermaid diagrams, math, local autosave and HTML/PDF export. Optional AI sends text to Google Gemini.",
   applicationName: SITE_NAME,
   authors: [{ name: "Jenish Mor", url: `${SITE_URL}/about` }],
   creator: SITE_NAME,
@@ -103,13 +102,8 @@ export default function RootLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
           />
-          <Script
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8617635656002994"
-            crossOrigin="anonymous"
-            // Ads must never compete with the editor for the main thread.
-            strategy="lazyOnload"
-          />
+          {/* Ad serving is paused until certified consent is integrated and verified.
+              The account verification meta tag above does not load ad code. */}
           {children}
           <Analytics />
           <SpeedInsights />
