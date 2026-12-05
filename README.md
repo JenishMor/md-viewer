@@ -62,8 +62,10 @@ pages. Homepage and converter walkthroughs also render without JavaScript.
   The latest was received November 22, 2026 in India and includes a general
   content-quality tip. That tip does not establish an account-specific
   low-value-content finding. The supplied AdSense screenshot shows a general
-  programme-policy rejection without a detailed category. Search Console
-  metrics remain owner-reported; its private dashboard is not connected.
+  programme-policy rejection without a detailed category. Authenticated browser
+  inspection subsequently confirmed the same general rejection. Both Sites
+  and Privacy & messaging routes redirect to onboarding in this account, so
+  those settings are not currently accessible there.
   These findings are improvement targets, not a verified list of Google's
   internal reasons for rejection.
 - Google publishes no fixed 22–25-page approval threshold in its eligibility
@@ -116,9 +118,45 @@ Local validation on December 5: production build and ESLint passed; the initial
 desktop/mobile validation completed with 107 passed and 33 intentionally skipped
 duplicate metadata checks. All 20 articles passed the raw-HTML length audit.
 The five shortened legacy articles were expanded to at least 800 article words.
-The connected GitHub account has READ permission on this repository, and no
-authenticated AdSense browser session is connected. Production deployment and
-AdSense resubmission have therefore not been performed.
+The initial validation preceded authenticated dashboard access. The follow-up
+below records the subsequently verified access, findings, and deployment state.
+
+### Authenticated follow-up audit (December 5, 2026)
+
+Chrome DevTools access is now connected with the owner's explicit permission.
+The GitHub CLI account has READ permission, but the browser and repository SSH
+identity authenticate as the owner. PR #24 is open; its Playwright, Vercel, and
+Vercel Preview Comments checks passed. Production merge was blocked by automatic
+approval review pending explicit authorization to merge and deploy; it has not
+been performed. AdSense has not been resubmitted.
+
+Search Console's three-month report (September 4–December 3) shows approximately
+2.74k clicks, 163k impressions, 1.7% CTR, and average position 8.6. These are
+site-wide aggregates, not rankings for a specific keyword. Query examples:
+
+| Query | Clicks | Impressions |
+| --- | ---: | ---: |
+| mdviewer | 2,527 | 7,021 |
+| md viewer | 46 | 4,777 |
+| markdown viewer | 6 | 99 |
+| md viewer online | 5 | 985 |
+| online markdown viewer | 2 | 145 |
+
+The November 30 indexing report shows 15 indexed URLs and 8 excluded URLs:
+5 redirects, one 404, one crawled but unindexed, and one discovered but
+unindexed. The 404 example is `/cdn-cgi/l/email-protection`; Cloudflare's email
+obfuscation setting is enabled. The crawled but unindexed example is
+`/opengraph-image`, an image endpoint rather than a missing article. The
+discovered but unindexed article is `/guides/technical-documentation`, with
+validation already started on November 1. Do not treat all exclusions as lost
+editorial pages or request indexing for an image endpoint.
+
+The existing canonical sitemap reports Success, was last read December 2, and
+contains 16 discovered pages. Search Console reports no manual actions and no
+security issues. Cloudflare Bot Fight Mode and AI Labyrinth are disabled;
+Rocket Loader was also disabled on inspection. No Cloudflare settings were
+changed during this follow-up. There is no evidence here establishing that a
+Cloudflare block caused the AdSense rejection.
 
 ## Tech Stack
 
