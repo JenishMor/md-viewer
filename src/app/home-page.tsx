@@ -687,8 +687,9 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         </h1>
         <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
           Open, edit and preview Markdown files instantly — with GitHub
-          Flavored Markdown, diagrams and math. Free, no sign-up, and your
-          documents stay in your browser.
+          Flavored Markdown, diagrams and math. Free, no sign-up, with local
+          editing and autosave. Optional AI assist sends text to Google Gemini;
+          share links contain your document.
         </p>
       </section>
 

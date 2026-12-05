@@ -27,7 +27,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly"
 
 export const ROUTES = STATIC_ROUTES.map(route => ({
   ...route,
-  lastModified: ["/markdown-tutorial", "/terms-of-service"].includes(route.path) ? route.lastModified : CONTENT_UPDATED,
+  lastModified: route.path === "/markdown-tutorial" ? route.lastModified : CONTENT_UPDATED,
 }));
 
 interface PageMetadataInput {

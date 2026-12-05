@@ -17,7 +17,7 @@ export default function TermsOfService() {
         <header className="space-y-4 border-b pb-6">
           <h1 className="text-4xl font-bold">Terms of Service</h1>
           <p className="text-muted-foreground">
-            Last updated: November 1, 2026
+            Last updated: December 5, 2026
           </p>
           <p className="text-muted-foreground text-sm">
             These terms apply to the website{" "}
@@ -174,8 +174,8 @@ export default function TermsOfService() {
             </li>
           </ul>
           <p>
-            The service is provided free of charge and is supported by
-            advertising through Google AdSense. MDViewer does not require user
+            The service is provided free of charge. Ad serving is currently
+            paused pending consent configuration. MDViewer does not require user
             registration or account creation to use the editor.
           </p>
         </section>
@@ -301,8 +301,10 @@ export default function TermsOfService() {
               <strong>
                 Your content is never stored on our servers.
               </strong>{" "}
-              It leaves your browser only when you choose an AI assist action,
-              which sends the selected text to Google Gemini as described in our{" "}
+              An AI assist action sends selected text, or the whole document
+              when nothing is selected, through our server to Google Gemini.
+              Share links contain the document and can be read by recipients;
+              external images contact their hosts. These features are described in our{" "}
               <Link href="/privacy-policy#ai-features" className="text-primary hover:underline">
                 Privacy Policy
               </Link>
@@ -329,9 +331,10 @@ export default function TermsOfService() {
             7. Third-Party Links and Advertising
           </h2>
           <p>
-            MDViewer displays advertisements provided by Google AdSense. These
-            advertisements may contain links to third-party websites that are
-            not owned or controlled by MDViewer.
+            Ad serving is currently paused. If Google AdSense advertising is
+            enabled in a future release, advertisements may link to third-party
+            websites. The editor and guides also contain links to websites that
+            are not owned or controlled by MDViewer.
           </p>
           <p>
             We have no control over, and assume no responsibility for, the

@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { AdBanner } from "@/components/ad-banner"
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -70,12 +69,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </nav>
           </div>
           <div className="flex items-center gap-4">
-            <div className="hidden lg:flex w-[300px] h-[40px] items-center justify-center overflow-hidden">
-              <AdBanner
-                dataAdSlot={process.env.NEXT_PUBLIC_HEADER_AD_SLOT_ID ?? ""}
-                dataFullWidthResponsive={false}
-              />
-            </div>
             <ThemeToggle />
             <button
               className="md:hidden p-2 rounded-lg hover:bg-accent transition-colors"
@@ -160,7 +153,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               />
               <p className="text-sm text-muted-foreground max-w-xs">
                 A free online Markdown viewer and editor with live preview.
-                Your documents stay in your browser.
+                Local editing and autosave, with optional AI assist.
               </p>
             </div>
             <div>
@@ -309,14 +302,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t border-border pt-8">
-            <div className="flex items-center gap-4">
-              <div className="flex w-[200px] h-[30px] items-center justify-center overflow-hidden">
-                <AdBanner
-                  dataAdSlot={process.env.NEXT_PUBLIC_FOOTER_AD_SLOT_ID ?? ""}
-                  dataFullWidthResponsive={false}
-                />
-              </div>
-            </div>
             <p
               className="text-xs text-muted-foreground"
               suppressHydrationWarning

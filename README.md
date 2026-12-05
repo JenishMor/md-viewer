@@ -90,11 +90,17 @@ Mermaid, Chart.js, and KaTeX samples in the real editor.
 3. Verify `support@mdviewer.in` receives mail and the deployed EmailJS form works.
    The UI now exposes an email fallback when EmailJS configuration is absent;
    a local build cannot prove delivery to the support mailbox.
-4. Inspect AdSense's current site issue details and Privacy & messaging settings.
-   Confirm the appropriate certified consent-management configuration before
-   personalized ads are served in the EEA, UK, or Switzerland. A privacy-policy
-   paragraph is not a consent implementation. This account setting was not
-   inspectable from the repository.
+4. Ad serving is paused in the application: the global AdSense loader and manual
+   slots have been removed, including the sticky-header slot. There is no flag
+   that silently re-enables them. The publisher verification meta tag and
+   `ads.txt` remain so verification does not depend on running advertisements
+   ([Google's verification methods](https://support.google.com/adsense/answer/7584263)).
+   Before reintroducing ad code, configure a Google-certified CMP for personalized
+   ads in the EEA, UK and Switzerland, verify consent accept/reject/withdrawal
+   behavior from those regions, and limit placements to eligible public content.
+   Error pages and private editor content must not request ads, including after
+   client navigation. Update the privacy policy and regression tests with that
+   integration. This release does not install or certify a CMP.
 5. Submit or refresh the canonical sitemap in Search Console and use URL
    Inspection to check representative new guides and changed tool pages.
    Request indexing where appropriate; submission does not guarantee indexing,
@@ -116,9 +122,13 @@ Local validation on December 5: production build and ESLint passed; the initial
 desktop/mobile validation completed with 107 passed and 33 intentionally skipped
 duplicate metadata checks. All 20 articles passed the raw-HTML length audit.
 The five shortened legacy articles were expanded to at least 800 article words.
-The connected GitHub account has READ permission on this repository, and no
-authenticated AdSense browser session is connected. Production deployment and
-AdSense resubmission have therefore not been performed.
+PR #24 was subsequently merged and its production deployment was verified on
+December 5. The authenticated follow-up audit found ad requests on the 404 page,
+unverified regional consent, and inaccurate feature/storage disclosures. This
+follow-up removes runtime ad serving while consent setup remains pending and
+corrects those disclosures, including Cloudflare's active measurement service.
+After deploying it, recheck the live site and the account's issue details before
+the owner requests another review. These changes cannot guarantee AdSense approval.
 
 ## Tech Stack
 
