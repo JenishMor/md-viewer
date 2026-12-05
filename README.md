@@ -20,6 +20,7 @@ A free, open-source, and online tool to view and edit Markdown files with a real
 - **Local documents**: Multiple documents with autosave, rename, duplicate, delete with 30-day recovery, and "clear all local data". Stored in `localStorage` only — not synced or backed up.
 - **Import / export**: Open `.md`/`.txt` files, download Markdown or standalone HTML, print to PDF via the browser, copy Markdown or rich HTML.
 - **Share**: Opt-in share links that carry the document in the URL fragment, and copy-ready output for blog platforms.
+- **Try examples**: Homepage and guide examples open as new local documents, preserving existing work. Public links such as `/#example=table-alignment` select bundled samples; they do not include user document content.
 - **Sanitized HTML**: Inline HTML is rendered through GitHub's allow-list; scripts and event handlers are removed.
 - **Resizable, responsive layout** with editor-only, split and preview-only views, plus light and dark themes.
 

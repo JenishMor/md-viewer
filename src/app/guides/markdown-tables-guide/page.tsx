@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
+import { ExampleLink } from "@/components/example-link";
 
 export const metadata: Metadata = pageMetadata({
   title: "Markdown Tables: Syntax, Alignment & Tips",
@@ -72,7 +73,7 @@ export default function MarkdownTablesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle relatedSlugs={["chartjs-data-visualizations-markdown", "troubleshooting-markdown-rendering-differences", "export-markdown-to-pdf-and-html"]} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -108,6 +109,11 @@ export default function MarkdownTablesGuide() {
             table layouts.
           </p>
         </header>
+        <div className="rounded-xl border p-5 space-y-3">
+          <ExampleLink example="table-alignment">Open the table example in MDViewer</ExampleLink>
+          <p className="text-muted-foreground">Open a new local document with left-aligned labels, centered status and right-aligned counts. Your existing documents stay unchanged. Compare the source with the preview and check styling in your destination renderer.</p>
+          <p className="text-sm text-muted-foreground">Need HTML source? Use the <Link href="/markdown-to-html" className="text-primary underline">Markdown to HTML converter</Link>. Use the main editor&apos;s export for a styled reading copy.</p>
+        </div>
 
         {/* Basic Syntax */}
         <section className="space-y-6">

@@ -8,6 +8,7 @@ import { AuthorByline } from "@/components/author-byline";
 import { getGuides, headingId, guideHeadings } from "@/lib/guides";
 import { DEFAULT_AUTHOR } from "@/lib/editorial";
 import { pageMetadata, SITE_URL } from "@/lib/site";
+import { ExampleLink } from "@/components/example-link";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return getGuides().map(({ slug }) => ({ slug })); }
@@ -37,6 +38,10 @@ export default async function GuidePage({ params }: Props) {
     <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><Link href="/">Home</Link> / <Link href="/guides">Guides</Link> / {guide.category}</nav>
     <header className="space-y-4"><p className="text-primary">{guide.category}</p><h1 className="text-3xl md:text-4xl font-bold">{guide.title}</h1><p className="text-lg text-muted-foreground">{guide.description}</p></header>
     <AuthorByline text={guide.body} published={guide.published} updated={guide.updated} />
+    {slug === "mermaid-diagrams-in-markdown" && <div className="rounded-xl border p-5 space-y-3">
+      <ExampleLink example="mermaid-math">Open a Mermaid example in MDViewer</ExampleLink>
+      <p className="text-muted-foreground">Start with a Browser → API → Worker flowchart in a new local document. Existing work stays in its own tab. The main viewer renders the diagram; the raw HTML converter keeps its source as code.</p>
+    </div>}
     <nav aria-label="Table of contents" className="rounded-xl border p-5"><h2 className="font-semibold mb-3">In this guide</h2><ol className="list-decimal pl-5 space-y-2">{headings.map(h => <li key={h.id}><a className="text-primary hover:underline" href={`#${h.id}`}>{h.title}</a></li>)}</ol></nav>
     <div className="prose dark:prose-invert max-w-none prose-pre:overflow-x-auto prose-headings:scroll-mt-24 prose-a:text-primary">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ h2: ({ children }) => <h2 id={headingId(String(children))}>{children}</h2> }}>{guide.body}</ReactMarkdown>

@@ -97,9 +97,6 @@ export default function ReadmeBestPracticesGuide() {
               Documentation
             </span>
 
-            <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm">
-              Updated Feb 2026
-            </span>
           </div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
