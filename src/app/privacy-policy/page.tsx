@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
         <header className="space-y-4 border-b pb-6">
           <h1 className="text-4xl font-bold">Privacy Policy</h1>
           <p className="text-muted-foreground">
-            Last updated: December 5, 2026
+            Last updated: December 10, 2026
           </p>
           <p className="text-muted-foreground text-sm">
             This policy applies to the website{" "}
@@ -245,6 +245,7 @@ export default function PrivacyPolicy() {
                 documents for up to 30 days so you can restore them, and your
                 editor preferences (Markdown or Visual mode, layout)
               </li>
+              <li>Local version history keeps earlier drafts with your documents, within storage limits. It is removed with the document when permanently deleted, or by clearing local data. It is not uploaded or synced. The table and PDF tools keep their working text in the current page; Open in editor briefly uses session storage to transfer it into a new local document.</li>
             </ul>
           </div>
 

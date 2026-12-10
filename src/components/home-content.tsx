@@ -67,13 +67,15 @@ const features = [
   {
     icon: FolderOpen,
     title: "Multiple documents",
-    body: "Keep several documents in tabs with autosave, rename and duplicate them, and restore anything deleted in the last 30 days.",
+    body: "Keep documents in tabs with autosave and local version history. Compare drafts, restore a version, or recover recently deleted documents.",
     href: "/guides/editor-features#documents",
     link: "Local documents",
   },
 ];
 
 const resources = [
+  { icon: FileDown, title: "Markdown to PDF", body: "Preview a document, choose paper settings, and save using your browser’s print dialog.", href: "/markdown-to-pdf" },
+  { icon: Code2, title: "Markdown table generator", body: "Paste spreadsheet cells, set alignment, and copy a ready-to-use Markdown table.", href: "/markdown-table-generator" },
   {
     icon: BookOpen,
     title: "Markdown tutorial",

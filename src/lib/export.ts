@@ -83,6 +83,7 @@ export function exportableFragment(article: HTMLElement): { html: string; notes:
 
   clone.querySelectorAll("[data-export-ignore], button, [data-chart-table]").forEach((el) => el.remove());
   clone.querySelectorAll("[tabindex]").forEach((el) => el.removeAttribute("tabindex"));
+  clone.querySelectorAll("img").forEach(el => el.setAttribute("loading", "eager"));
   clone.querySelectorAll("[data-mermaid-svg]").forEach((el) => el.removeAttribute("style"));
   clone.querySelectorAll('input[type="checkbox"]').forEach((el) => el.setAttribute("disabled", ""));
   clone.querySelectorAll("[data-block-error]").forEach(() =>
@@ -124,7 +125,9 @@ figure { text-align: center; break-inside: avoid; }
 @media print { body { padding: 0; max-width: none; } a { color: inherit; } pre { border: 1px solid #e4e4e7; } }
 `;
 
-export function buildStandaloneHtml(title: string, bodyHtml: string): string {
+export interface PrintOptions { paper: "A4" | "Letter"; orientation: "portrait" | "landscape"; margin: "normal" | "narrow" }
+export function buildStandaloneHtml(title: string, bodyHtml: string, print?: PrintOptions): string {
+  const printCss = print ? `@page { size: ${print.paper === "Letter" ? "letter" : "A4"} ${print.orientation === "landscape" ? "landscape" : "portrait"}; margin: ${print.margin === "narrow" ? "10mm" : "20mm"}; } @media print { table { display: table; table-layout: fixed; } th, td { overflow-wrap: anywhere; } }` : "";
   const katexCss = `https://cdn.jsdelivr.net/npm/katex@${katexVersion}/dist/katex.min.css`;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -134,7 +137,7 @@ export function buildStandaloneHtml(title: string, bodyHtml: string): string {
 <meta name="generator" content="MDViewer (mdviewer.in)">
 <title>${escapeHtml(title)}</title>
 <link rel="stylesheet" href="${katexCss}" crossorigin="anonymous">
-<style>${EXPORT_CSS}</style>
+<style>${EXPORT_CSS}${printCss}</style>
 </head>
 <body>
 <article>
@@ -164,6 +167,12 @@ export function printHtml(html: string): Promise<void> {
     doc.close();
 
     const images = Array.from(doc.images);
+    const stylesReady = Promise.all(Array.from(doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).map(link =>
+      link.sheet ? Promise.resolve() : new Promise<void>(resolve => {
+        link.addEventListener("load", () => resolve(), { once: true });
+        link.addEventListener("error", () => resolve(), { once: true });
+      }),
+    ));
     const ready = Promise.all([
       ...images.map((img) =>
         img.complete
@@ -172,7 +181,7 @@ export function printHtml(html: string): Promise<void> {
               img.onload = img.onerror = () => r();
             }),
       ),
-      doc.fonts?.ready ?? Promise.resolve(),
+      stylesReady.then(() => doc.fonts?.ready ?? Promise.resolve()),
     ]);
     // Don't hold the dialog hostage to a slow image host.
     const timeout = new Promise((r) => setTimeout(r, 3000));

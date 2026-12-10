@@ -7,6 +7,8 @@ const ORIGIN = "https://www.mdviewer.in";
 const ROUTES = [
   "/",
   "/markdown-to-html",
+  "/markdown-to-pdf",
+  "/markdown-table-generator",
   "/markdown-tutorial",
   "/guides",
   "/guides/editor-features",

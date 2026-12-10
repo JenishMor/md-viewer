@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { TableBuilder } from "@/components/table-builder";
+import { ToolPage } from "@/components/tool-page";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata({ title: "Markdown Table Generator — Paste & Align", description: "Build Markdown tables from spreadsheet paste or CSV. Edit cells, set column alignment, preview the result, then copy or download Markdown. Works in your browser.", path: "/markdown-table-generator" });
+export default function MarkdownTablePage() {
+  return <ToolPage title="Markdown Table Generator" path="/markdown-table-generator" introduction="Build a table visually, paste spreadsheet cells or import CSV, then copy Markdown with column alignment and escaped pipes." instructions={<>
+    <h2 className="text-2xl font-bold">Build a Markdown table from a spreadsheet</h2><ol className="list-decimal space-y-2 pl-5 text-muted-foreground"><li>Copy a rectangular range from Excel, Google Sheets or another spreadsheet. Paste it into Heading 1 to start at the top left, or another cell to fill from that position.</li><li>The first row is always the header. Add or remove rows and columns, then choose left, center or right alignment for each column.</li><li>For a CSV file, copy its text into the import panel and select Replace table with imported data. Quoted commas, escaped quotes and quoted line breaks are supported.</li><li>Check the preview. Copy or download the Markdown, or open it as a new document in MDViewer to add surrounding text.</li></ol>
+    <h2 className="text-2xl font-bold">Which Markdown syntax does it generate?</h2><p className="text-muted-foreground">The output uses GitHub Flavored Markdown pipe tables: a heading row, an alignment separator, and one or more data rows. A colon on the left means left alignment, colons on both sides mean centered text, and a colon on the right means right alignment. Your destination must support GFM tables; basic CommonMark alone does not.</p>
+    <h2 className="text-2xl font-bold">Can cells contain formatting or merged rows?</h2><p className="text-muted-foreground">This builder treats cell contents as plain text, escaping punctuation so pasted pipes, brackets and asterisks remain literal. It replaces line breaks with spaces. Merged cells, formulas and spreadsheet styling are not carried over. To add deliberate Markdown formatting after generation, open the result in the editor. Read the <Link href="/guides/markdown-tables-guide" className="text-primary underline">Markdown tables guide</Link> for syntax and troubleshooting, or <Link href="/markdown-to-pdf" className="text-primary underline">print your table to PDF</Link>.</p>
+  </>}><TableBuilder /></ToolPage>;
+}

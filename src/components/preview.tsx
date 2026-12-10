@@ -313,6 +313,7 @@ export function Preview({
         aria-label="Markdown preview"
       >
         <article
+          data-preview-ready={deferredContent === content && !needsMath ? "true" : "false"}
           ref={(el) => {
             previewRef.current = el;
             onArticleRef?.(el);

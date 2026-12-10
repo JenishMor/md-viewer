@@ -1,10 +1,12 @@
-{"title":"Export Markdown to PDF and Standalone HTML","description":"Choose the right MDViewer export, check diagrams and static chart images, handle remote assets, and troubleshoot page breaks before sharing a document.","category":"Privacy and portability","published":"2026-12-05","updated":"2026-12-05"}
+{"title":"Export Markdown to PDF and Standalone HTML","description":"Choose the right MDViewer export, check diagrams and static chart images, handle remote assets, and troubleshoot page breaks before sharing a document.","category":"Privacy and portability","published":"2026-12-05","updated":"2026-12-10"}
 ---
 An export is a snapshot for a particular reader and environment. Markdown is usually the best editable source, HTML is useful for browser reading, and PDF preserves a checked page layout. Choosing among them starts with what the recipient needs to do. Someone reviewing source changes needs a different artifact from someone printing a meeting handout.
 
 MDViewer offers a main-editor export workflow and a separate Markdown to HTML converter. They share a source format but produce different results. This guide explains those differences, shows a small export test document, and gives you a practical way to catch missing assets, clipped tables, and incomplete specialized blocks before distributing the output.
 
 ## Choose the output based on the handoff
+
+For a focused print workflow, open [Markdown to PDF](/markdown-to-pdf). Paste a document or open a file, choose A4 or Letter, set orientation and margins, and select **Print / Save as PDF**. The tool waits for supported diagrams and charts and asks you to fix preview errors before printing. Check the browser's final page preview, especially equations, remote images and wide tables. Text on that tool page is not autosaved; **Open in editor** transfers it as a new local document if you want to keep working.
 
 Download Markdown when the recipient needs to edit, version, or render the document elsewhere. It preserves the source syntax, including Mermaid and chart definitions, but it does not guarantee that another application supports those extensions. Include a note about required rendering features when they are essential to understanding the document.
 

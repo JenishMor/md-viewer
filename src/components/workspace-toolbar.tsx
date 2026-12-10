@@ -13,6 +13,7 @@ import {
   FileCode2,
   FileText,
   Files,
+  History,
   Keyboard,
   Loader2,
   PenLine,
@@ -288,6 +289,7 @@ export function WorkspaceToolbar({
   viewMode,
   onViewModeChange,
   onOpenDocuments,
+  onHistory,
   onImport,
   onExport,
   onPublish,
@@ -301,6 +303,7 @@ export function WorkspaceToolbar({
   viewMode: ViewMode;
   onViewModeChange: (m: ViewMode) => void;
   onOpenDocuments: () => void;
+  onHistory: () => void;
   onImport: () => void;
   onExport: (action: ExportAction) => void;
   onPublish: () => void;
@@ -328,6 +331,7 @@ export function WorkspaceToolbar({
         <Upload className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">Open file</span>
       </button>
       <SaveIndicator status={status} />
+      <button type="button" className={toolBtn} onClick={onHistory} aria-label="Version history" title="Version history"><History className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">History</span></button>
 
       <div className="ml-auto flex flex-wrap items-center gap-2">
         <Segmented

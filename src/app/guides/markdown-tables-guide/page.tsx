@@ -37,7 +37,7 @@ export default function MarkdownTablesGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-10",
         mainEntityOfPage: "https://www.mdviewer.in/guides/markdown-tables-guide",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -73,7 +73,7 @@ export default function MarkdownTablesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle relatedSlugs={["chartjs-data-visualizations-markdown", "troubleshooting-markdown-rendering-differences", "export-markdown-to-pdf-and-html"]} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle updated="2026-12-10" relatedSlugs={["chartjs-data-visualizations-markdown", "troubleshooting-markdown-rendering-differences", "export-markdown-to-pdf-and-html"]} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -110,6 +110,7 @@ export default function MarkdownTablesGuide() {
           </p>
         </header>
         <div className="rounded-xl border p-5 space-y-3">
+          <p>Want to build a table visually? Use the <Link href="/markdown-table-generator" className="text-primary underline">Markdown table generator</Link> to paste spreadsheet cells or CSV, choose alignment and copy the resulting Markdown.</p>
           <ExampleLink example="table-alignment">Open the table example in MDViewer</ExampleLink>
           <p className="text-muted-foreground">Open a new local document with left-aligned labels, centered status and right-aligned counts. Your existing documents stay unchanged. Compare the source with the preview and check styling in your destination renderer.</p>
           <p className="text-sm text-muted-foreground">Need HTML source? Use the <Link href="/markdown-to-html" className="text-primary underline">Markdown to HTML converter</Link>. Use the main editor&apos;s export for a styled reading copy.</p>
