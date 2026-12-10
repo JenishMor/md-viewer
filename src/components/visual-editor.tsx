@@ -482,7 +482,6 @@ export function VisualEditor({ markdown, onChange, onPasteWarnings, onSelectionT
     lastMarkdown.current = markdown;
     editor.commands.setContent(next.html, { emitUpdate: false });
     // Syncing an external editor instance from props is what effects are for.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPreserved(next.preserved);
   }, [editor, markdown]);
 

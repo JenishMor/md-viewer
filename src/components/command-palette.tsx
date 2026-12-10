@@ -22,6 +22,15 @@ export function CommandPalette({
   onClose,
   actions,
 }: CommandPaletteProps) {
+  // Mount a fresh session on each open so query and selection reset together.
+  if (!isOpen) return null;
+  return <OpenCommandPalette onClose={onClose} actions={actions} />;
+}
+
+function OpenCommandPalette({
+  onClose,
+  actions,
+}: Omit<CommandPaletteProps, "isOpen">) {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,16 +63,9 @@ export function CommandPalette({
   }, [filtered]);
 
   useEffect(() => {
-    if (isOpen) {
-      setQuery("");
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 0);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
+    const timer = setTimeout(() => inputRef.current?.focus(), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Scroll selected item into view
   useEffect(() => {
@@ -94,8 +96,6 @@ export function CommandPalette({
     }
   };
 
-  if (!isOpen) return null;
-
   let flatIndex = -1;
 
   return (
@@ -116,7 +116,10 @@ export function CommandPalette({
             type="text"
             placeholder="Type a command..."
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedIndex(0);
+            }}
             className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
           <kbd className="hidden sm:inline text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded border border-border">

@@ -568,6 +568,8 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         name: f.name,
         shortcut: f.shortcut,
         section: "Format",
+        // Only invoked by a command event; refs are not read while building this list.
+        // eslint-disable-next-line react-hooks/refs
         handler: () => runSourceFormat(id),
       })),
       // Edit
