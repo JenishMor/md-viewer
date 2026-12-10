@@ -265,6 +265,30 @@ test.describe("Markdown editor shortcuts", () => {
   });
 });
 
+test("command palette resets selection when filtering and starts fresh on reopen", async ({ page }) => {
+  await setMarkdown(page, "");
+  await page.keyboard.press("ControlOrMeta+p");
+  const search = page.getByPlaceholder("Type a command...");
+  await expect(search).toBeFocused();
+  await search.press("ArrowDown");
+  await expect(page.locator('button[data-selected="true"]')).toContainText("Italic");
+
+  await search.fill("no-matching-command");
+  await expect(page.getByText("No matching commands")).toBeVisible();
+  await search.fill("Inline Code");
+  await expect(page.locator('button[data-selected="true"]')).toContainText("Inline Code");
+  await search.press("Enter");
+  await expect(search).toBeHidden();
+  await expect(page.locator("textarea").first()).toHaveValue("`code`");
+
+  await page.keyboard.press("ControlOrMeta+p");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("");
+  await expect(page.locator('button[data-selected="true"]')).toContainText("Bold");
+  await search.press("Escape");
+  await expect(search).toBeHidden();
+});
+
 test.describe("Large documents", () => {
   test("a large mixed document stays editable", async ({ page }) => {
     test.setTimeout(90_000);
