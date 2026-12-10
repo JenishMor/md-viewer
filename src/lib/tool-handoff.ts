@@ -1,6 +1,10 @@
 const KEY = "md-viewer-tool-handoff";
 type Tool = "table" | "pdf";
 
+export function clearToolHandoff() {
+  try { sessionStorage.removeItem(KEY); } catch { /* Storage may be blocked. */ }
+}
+
 /** One-time, same-tab transfer. Document text never goes in a URL. */
 export function handoffToEditor(tool: Tool, name: string, content: string) {
   try {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { boundHistories, checkpoint, parseRevisions, MAX_REVISION_CHARS, type DocumentRevision } from "@/lib/revisions";
+import { clearToolHandoff } from "@/lib/tool-handoff";
 import {
   describeStorageFailure,
   isStorageAvailable,
@@ -303,6 +304,7 @@ export function useDocuments(defaultContent: string) {
     for (const key of [DOCS_KEY, ACTIVE_KEY, TRASH_KEY, OLD_STORAGE_KEY]) {
       safeRemove(key);
     }
+    clearToolHandoff();
     const doc: MdDocument = {
       id: generateId(),
       name: "Untitled",
