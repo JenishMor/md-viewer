@@ -133,6 +133,7 @@ test.describe("Multiple local documents", () => {
   });
 
   test("clearing all local data removes everything after confirmation", async ({ page }) => {
+    await page.evaluate(() => sessionStorage.setItem("md-viewer-tool-handoff", "temporary tool draft"));
     await setMarkdown(page, "secret notes");
     await waitForSaved(page, "secret notes");
     await page.getByRole("button", { name: /^Documents/ }).click();
@@ -142,6 +143,7 @@ test.describe("Multiple local documents", () => {
     await page.waitForTimeout(600);
     const stored = await page.evaluate(() => JSON.stringify(localStorage));
     expect(stored).not.toContain("secret notes");
+    expect(await page.evaluate(() => sessionStorage.getItem("md-viewer-tool-handoff"))).toBeNull();
   });
 });
 

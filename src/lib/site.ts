@@ -25,10 +25,11 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly"
   { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-03-22" },
 ];
 
-export const ROUTES = STATIC_ROUTES.map(route => ({
+export const ROUTES = [...STATIC_ROUTES.map(route => ({
   ...route,
-  lastModified: route.path === "/markdown-tutorial" ? route.lastModified : CONTENT_UPDATED,
-}));
+  lastModified: ["/", "/guides", "/guides/editor-features", "/guides/markdown-tables-guide", "/privacy-policy"].includes(route.path)
+    ? "2026-12-10" : route.path === "/markdown-tutorial" ? route.lastModified : CONTENT_UPDATED,
+})), ...["/markdown-to-pdf", "/markdown-table-generator"].map(path => ({ path, priority: 0.9, changeFrequency: "monthly" as const, lastModified: "2026-12-10" }))];
 
 interface PageMetadataInput {
   /** Page title without the brand; the root layout appends " | MDViewer". */

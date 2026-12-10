@@ -55,6 +55,9 @@ import { AI_ACTIONS, AI_ENABLED, type AiActionId } from "@/lib/ai/actions";
 import { sourceTarget, type AiTarget } from "@/lib/ai/target";
 import LZString from "lz-string";
 import { getMarkdownExample } from "@/lib/examples";
+import { consumeToolHandoff } from "@/lib/tool-handoff";
+
+const HistoryDialog = dynamic(() => import("@/components/history-dialog").then(mod => mod.HistoryDialog), { ssr: false });
 
 const PREFS_KEY = "md-viewer-prefs";
 const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
@@ -158,6 +161,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [documentsOpen, setDocumentsOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [publishOpen, setPublishOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [editorMode, setEditorMode] = useState<EditorMode>("markdown");
@@ -258,6 +262,18 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
     if (!isInitialized) return;
     const openSharedLink = () => {
       const hash = window.location.hash;
+      if (hash.startsWith("#tool=")) {
+        const draft = consumeToolHandoff(hash.slice(6));
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        if (draft) {
+          createDocument(draft.name, draft.content);
+          resetHistory();
+          setEditorMode("markdown");
+          setViewMode("split");
+          toast("Opened as a new local document.", { kind: "info" });
+        } else toast("This tool draft is unavailable. Return to the tool and try again.", { kind: "error" });
+        return;
+      }
       if (hash.startsWith("#example=")) {
         const example = getMarkdownExample(hash.slice("#example=".length));
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -740,6 +756,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         />
 
         <WorkspaceToolbar
+          onHistory={() => setHistoryOpen(true)}
           status={docs.status}
           documentCount={documents.length}
           editorMode={editorMode}
@@ -755,6 +772,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         />
 
         {/* Document Tabs */}
+        {docs.historyNotice && <p role="status" className="mb-3 text-sm text-muted-foreground">{docs.historyNotice}</p>}
         <DocumentTabs
           tabs={tabs}
           activeId={activeDocId}
@@ -920,6 +938,11 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
       />
 
       <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      {historyOpen && activeDoc && <HistoryDialog key={activeDoc.id} document={activeDoc} notice={docs.historyNotice} onClose={() => setHistoryOpen(false)} onSave={() => docs.saveRevision(activeDoc.id)} onRestore={id => {
+        const restored = docs.restoreRevision(activeDoc.id, id);
+        if (restored) resetHistory();
+        return restored;
+      }} onOpen={content => { createDocument(`${activeDoc.name} (version)`, content); resetHistory(); setHistoryOpen(false); }} />}
 
       {ai && (
         <AiDialog

@@ -47,6 +47,8 @@ for (const [route, label, id] of [
         await expect(preview.locator("th").nth(index)).toHaveCSS("text-align", alignment);
       }
     } else {
+      // Math plugin loading remounts Markdown blocks; wait before scrolling a diagram.
+      await expect(preview).toHaveAttribute("data-preview-ready", "true");
       // The source updates before the deferred preview; do not grab the default
       // document's Mermaid block while the example is still rendering.
       await expect(preview.getByRole("heading", { name: "Request flow", exact: true })).toBeVisible();

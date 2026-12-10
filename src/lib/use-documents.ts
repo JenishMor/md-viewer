@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { boundHistories, checkpoint, parseRevisions, MAX_REVISION_CHARS, type DocumentRevision } from "@/lib/revisions";
+import { clearToolHandoff } from "@/lib/tool-handoff";
 import {
   describeStorageFailure,
   isStorageAvailable,
@@ -12,6 +14,7 @@ export interface MdDocument {
   name: string;
   content: string;
   updatedAt: number;
+  revisions?: DocumentRevision[];
 }
 
 export interface TrashedDocument extends MdDocument {
@@ -52,6 +55,8 @@ function parseDocs(raw: string | null): MdDocument[] | null {
         name: typeof d.name === "string" && d.name ? d.name : "Untitled",
         content: d.content,
         updatedAt: typeof d.updatedAt === "number" ? d.updatedAt : Date.now(),
+        revisions: parseRevisions(d.revisions),
+        ...(Number.isFinite(d.deletedAt) ? { deletedAt: d.deletedAt } : {}),
       }));
   } catch {
     return null;
@@ -59,10 +64,10 @@ function parseDocs(raw: string | null): MdDocument[] | null {
 }
 
 function parseTrash(raw: string | null): TrashedDocument[] {
-  const docs = parseDocs(raw) as TrashedDocument[] | null;
+  const docs = parseDocs(raw);
   if (!docs) return [];
   const cutoff = Date.now() - TRASH_TTL_MS;
-  return docs.filter((d) => (d.deletedAt ?? 0) > cutoff);
+  return docs.filter((d): d is TrashedDocument => "deletedAt" in d && typeof d.deletedAt === "number" && d.deletedAt > cutoff);
 }
 
 export function useDocuments(defaultContent: string) {
@@ -71,6 +76,7 @@ export function useDocuments(defaultContent: string) {
   const [trash, setTrash] = useState<TrashedDocument[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
   const [status, setStatus] = useState<SaveStatus>({ state: "idle" });
+  const [historyNotice, setHistoryNotice] = useState("");
 
   const latest = useRef({ documents, activeId, trash });
   useEffect(() => {
@@ -86,13 +92,31 @@ export function useDocuments(defaultContent: string) {
     }
     if (!dirty.current) return true;
     const { documents, activeId, trash } = latest.current;
-    const result = safeSet(DOCS_KEY, JSON.stringify(documents));
+    const bounded = boundHistories<MdDocument>([...documents, ...trash]);
+    let docsToSave = bounded.slice(0, documents.length);
+    let trashToSave = bounded.slice(documents.length) as TrashedDocument[];
+    const persist = () => {
+      const current = safeSet(DOCS_KEY, JSON.stringify(docsToSave));
+      if (!current.ok) return current;
+      const deleted = safeSet(TRASH_KEY, JSON.stringify(trashToSave));
+      return deleted.ok ? safeSet(ACTIVE_KEY, activeId) : deleted;
+    };
+    let result = persist();
+    if (!result.ok && result.reason === "quota" && bounded.some(d => d.revisions?.length)) {
+      docsToSave = docsToSave.map(d => ({ ...d, revisions: undefined }));
+      trashToSave = trashToSave.map(d => ({ ...d, revisions: undefined }));
+      // Free history in the existing trash before retrying the current-document write.
+      safeSet(TRASH_KEY, JSON.stringify(trashToSave));
+      result = persist();
+      if (result.ok) setHistoryNotice("Browser space was low. Earlier versions were removed so your current documents could be saved.");
+    }
     if (!result.ok) {
       setStatus({ state: "error", message: describeStorageFailure(result.reason) });
       return false;
     }
-    safeSet(ACTIVE_KEY, activeId);
-    safeSet(TRASH_KEY, JSON.stringify(trash));
+    if (docsToSave.some((d, i) => d !== documents[i])) setDocuments(docsToSave);
+    if (trashToSave.some((d, i) => d !== trash[i])) setTrash(trashToSave);
+    latest.current = { documents: docsToSave, activeId, trash: trashToSave };
     dirty.current = false;
     setStatus({ state: "saved", at: Date.now() });
     return true;
@@ -109,7 +133,7 @@ export function useDocuments(defaultContent: string) {
     setTrash(parseTrash(safeGet(TRASH_KEY)));
 
     if (savedDocs && savedDocs.length > 0) {
-      setDocuments(savedDocs);
+      setDocuments(boundHistories(savedDocs));
       setActiveId(
         savedActive && savedDocs.some((d) => d.id === savedActive)
           ? savedActive
@@ -158,6 +182,8 @@ export function useDocuments(defaultContent: string) {
     window.addEventListener("beforeunload", onBeforeUnload);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      // Next.js client navigation does not dispatch pagehide.
+      flush();
       window.removeEventListener("pagehide", onHide);
       window.removeEventListener("beforeunload", onBeforeUnload);
       document.removeEventListener("visibilitychange", onVisibility);
@@ -166,12 +192,31 @@ export function useDocuments(defaultContent: string) {
 
   const setContent = useCallback((id: string, content: string) => {
     setDocuments((prev) =>
-      prev.map((d) =>
+      boundHistories(prev.map((d) =>
         d.id === id && d.content !== content
-          ? { ...d, content, updatedAt: Date.now() }
+          ? { ...checkpoint(d, "automatic", generateId(), Date.now()), content, updatedAt: Date.now() }
           : d,
-      ),
+      )),
     );
+  }, []);
+
+  const saveRevision = useCallback((id: string) => {
+    const doc = latest.current.documents.find(d => d.id === id);
+    if (!doc) return "Document unavailable.";
+    if (doc.content.length > MAX_REVISION_CHARS) return "This draft is too large for version history. Download a Markdown backup instead.";
+    if (doc.revisions?.at(-1)?.content === doc.content) return "This version is already in history.";
+    setDocuments(prev => boundHistories(prev.map(d => d.id === id ? checkpoint(d, "manual", generateId(), Date.now()) : d)));
+    return "Version added to local autosave.";
+  }, []);
+
+  const restoreRevision = useCallback((id: string, revisionId: string) => {
+    const doc = latest.current.documents.find(d => d.id === id);
+    const revision = doc?.revisions?.find(r => r.id === revisionId);
+    if (!doc || !revision || doc.content.length > MAX_REVISION_CHARS) return false;
+    setDocuments(prev => boundHistories(prev.map(d => d.id === id
+      ? { ...checkpoint(d, "manual", generateId(), Date.now()), content: revision.content, updatedAt: Date.now() }
+      : d)));
+    return true;
   }, []);
 
   const createDocument = useCallback(
@@ -205,6 +250,7 @@ export function useDocuments(defaultContent: string) {
       id: generateId(),
       name: `${source.name} (copy)`,
       updatedAt: Date.now(),
+      revisions: undefined,
     };
     setDocuments((prev) => {
       const index = prev.findIndex((d) => d.id === id);
@@ -258,6 +304,7 @@ export function useDocuments(defaultContent: string) {
     for (const key of [DOCS_KEY, ACTIVE_KEY, TRASH_KEY, OLD_STORAGE_KEY]) {
       safeRemove(key);
     }
+    clearToolHandoff();
     const doc: MdDocument = {
       id: generateId(),
       name: "Untitled",
@@ -265,6 +312,7 @@ export function useDocuments(defaultContent: string) {
       updatedAt: Date.now(),
     };
     setTrash([]);
+    setHistoryNotice("");
     setDocuments([doc]);
     setActiveId(doc.id);
   }, []);
@@ -276,6 +324,9 @@ export function useDocuments(defaultContent: string) {
     trash,
     isInitialized,
     status,
+    historyNotice,
+    saveRevision,
+    restoreRevision,
     flush,
     setContent,
     createDocument,

@@ -1,10 +1,12 @@
-{"title":"Local Storage and Markdown Document Privacy","description":"Understand where MDViewer stores documents, what optional AI and sharing transmit, why local storage is not a backup, and how to handle sensitive notes.","category":"Privacy and portability","published":"2026-12-05","updated":"2026-12-05"}
+{"title":"Local Storage and Markdown Document Privacy","description":"Understand where MDViewer stores documents, what optional AI and sharing transmit, why local storage is not a backup, and how to handle sensitive notes.","category":"Privacy and portability","published":"2026-12-05","updated":"2026-12-10"}
 ---
 “Stored locally” answers one question: where does the application keep the working copy? It does not answer every question about privacy, security, backup, or network access. MDViewer saves ordinary editor documents in browser local storage instead of maintaining a cloud document account. That avoids a routine document upload, but the surrounding browser environment and optional features still matter.
 
 This guide explains those boundaries so you can make an informed choice about your notes. It covers ordinary editing, exported backups, share links, remote images, and optional AI assistance. It does not promise that a browser editor is appropriate for every confidential document. Use your organization's handling requirements and the actual device environment when deciding where sensitive material belongs.
 
 ## Understand what browser local storage means
+
+The editor also keeps bounded local version history. Open **History** to compare an earlier version with the current draft or another saved version. Restoring first checkpoints the current draft; opening a version as a new document keeps both copies. Limits are 20 versions per document, 200,000 characters per version, and a shared 500,000-character budget. Older versions can be removed as limits are reached, and history can be discarded if browser space is needed to save current documents. These versions are convenience recovery, not an independent backup.
 
 Local storage belongs to a browser profile and an origin, which includes the scheme, hostname, and port. A document saved under one origin is not automatically available under another. MDViewer's production canonical host is `www.mdviewer.in`; a different host or a local development server has separate storage. Redirects and hostname changes therefore deserve care when a product stores user work locally.
 

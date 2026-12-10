@@ -32,7 +32,7 @@ export default function EditorFeaturesGuide() {
         "@type": "TechArticle",
         headline: "MDViewer Editor Guide: Mermaid Diagrams, Charts, Math, Visual Editing & Export",
         publisher: { "@type": "Organization", name: "MDViewer", url: "https://www.mdviewer.in" },
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-10",
         mainEntityOfPage: "https://www.mdviewer.in/guides/editor-features",
       },
       {
@@ -52,7 +52,7 @@ export default function EditorFeaturesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle updated="2026-12-10" className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         <nav className="flex items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
           <span>/</span>
@@ -270,6 +270,7 @@ $$`}</Code>
 
         <section id="documents" className="space-y-4 scroll-mt-20">
           <h2 className={h2}>Local documents and autosave</h2>
+          <p className={p}>Open <strong>History</strong> in the toolbar to save a version, compare drafts line by line, download an earlier version, or restore it. Restoring first adds the current draft to history. Automatic checkpoints retain earlier drafts at most once a minute while editing. Up to 20 versions per document are kept, limited to 200,000 characters each and a shared 500,000-character history budget. When space is low, history may be removed to save current documents. Versions stay in this browser and are not a backup.</p>
           <ul className={list}>
             <li>
               Documents save automatically in your browser&apos;s local storage
