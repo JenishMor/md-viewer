@@ -1,0 +1,14 @@
+<h1>Export review</h1>
+<p>A small, invented release report for checking document handoffs.</p>
+<table><thead><tr><th align="left">Check</th><th align="right">Result</th></tr></thead><tbody><tr><td align="left">Draft documents</td><td align="right">2</td></tr><tr><td align="left">Reviewed documents</td><td align="right">3</td></tr></tbody></table>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Save editable source</li>
+<li class="task-list-item"><input type="checkbox" disabled> Inspect the reading copy</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+  source[Markdown source] --> preview[Browser preview]
+  preview --> html[HTML export]
+</code></pre>
+<p>For $n$ documents of size $s$, total size is $S = n \times s$.</p>
+<pre><code class="language-chartjs">{"type":"bar","data":{"labels":["Draft","Reviewed"],"datasets":[{"label":"Example documents","data":[2,3]}]}}
+</code></pre>

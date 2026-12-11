@@ -1,8 +1,26 @@
-{"title":"Troubleshoot Markdown Rendering Differences","description":"Diagnose broken Markdown across MDViewer, GitHub, GitLab, and site generators by separating syntax, extensions, sanitization, styling, and export behavior.","category":"Syntax and troubleshooting","published":"2026-12-05","updated":"2026-12-05"}
+{"title":"Troubleshoot Markdown Rendering Differences","description":"Compare a recorded MDViewer preview, visual-editor round trip and HTML conversion using downloadable source and outputs, then diagnose destination differences.","category":"Syntax and troubleshooting","published":"2026-12-05","updated":"2026-12-11"}
 ---
 When a Markdown document looks right in one application and wrong in another, the source is not necessarily corrupt. The applications may implement different syntax extensions, HTML policies, identifier rules, or styles. A productive investigation separates those layers instead of repeatedly changing punctuation until one preview happens to look acceptable.
 
 MDViewer supports CommonMark-style parsing with GFM features and additional rendering for Mermaid, KaTeX, and validated Chart.js blocks. GitHub, GitLab, and static-site generators have their own configurations and extensions. This guide gives you a repeatable troubleshooting method that starts with a minimal sample and ends with a documented compatibility decision.
+
+## Compare one source across MDViewer workflows
+
+Start with the [downloadable rendering fixture](/guide-examples/2026-12-11/rendering-review.md). It contains a GFM table, checked and unchecked tasks, strikethrough, a Mermaid flowchart and inline math. We ran this exact document through the public MDViewer editor and converter on 11 December 2026, using Chromium 143.0.7499.4, light theme and a 1440 × 1000 viewport. These are observations from that environment, not a test of GitHub, GitLab or any CMS.
+
+| Workflow | What we observed | Evidence |
+| --- | --- | --- |
+| Main preview, then HTML export | Mermaid became SVG; the equation was typeset; the GFM table remained a table | [Actual editor HTML](/guide-examples/2026-12-11/rendering-review.html) |
+| Switch Markdown → Visual → Markdown without editing | The returned Markdown was byte-for-byte identical for this fixture, including the diagram fence and math source | [Returned Markdown](/guide-examples/2026-12-11/rendering-review-visual-roundtrip.md) |
+| Raw Markdown to HTML converter, default settings | GFM table became HTML; Mermaid remained fenced code; math was not typeset | [Actual converter HTML fragment](/guide-examples/2026-12-11/rendering-review-converter.html) |
+
+![The rendering fixture's flowchart, showing Source connected to Destination in the main preview](/guide-examples/2026-12-11/rendering-review-diagram-1.png)
+
+Repeat the comparison with the example button above. First inspect the diagram and equation in the main preview. Switch to **Visual**, inspect the document, then return to **Markdown** and compare the source. Finally paste the original fixture into the [raw HTML converter](/markdown-to-html) and inspect its HTML output. The [captured visual-editor view](/guide-examples/2026-12-11/rendering-review-visual.png) uses a taller 1440 × 1600 viewport to include the document. Mermaid is presented there as an editable code block; it is rendered in the main preview. This recorded state is not a promise that visual editing implements every preview extension.
+
+The unchanged round trip is deliberately a narrow claim: we switched modes without making edits. It does not prove lossless editing of arbitrary raw HTML, nested structures or every extension. Keep the original source before experimenting with richer documents. The [recorded checks and hashes](/guide-examples/2026-12-11/results.json) identify the fixture and returned file so this comparison can be repeated rather than relying on an impression that two previews look similar.
+
+This example distinguishes a missing rendering layer from damaged source. A visible `language-mermaid` code block in converter HTML is expected: that converter does not execute Mermaid. Dollar-delimited math remaining ordinary text is also expected there. Use the main-editor export when you need those rendered results. If you are comparing a third-party destination, record its parser configuration and inspect its own output; our MDViewer comparison does not establish that destination's behavior.
 
 ## Identify which layer is different
 

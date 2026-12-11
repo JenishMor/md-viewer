@@ -1,8 +1,26 @@
-{"title":"Export Markdown to PDF and Standalone HTML","description":"Choose the right MDViewer export, check diagrams and static chart images, handle remote assets, and troubleshoot page breaks before sharing a document.","category":"Privacy and portability","published":"2026-12-05","updated":"2026-12-05"}
+{"title":"Export Markdown to PDF and Standalone HTML","description":"Reproduce a tested MDViewer export with downloadable Markdown, actual HTML and PDF outputs, chart screenshots, and documented portability limits.","category":"Privacy and portability","published":"2026-12-05","updated":"2026-12-11"}
 ---
 An export is a snapshot for a particular reader and environment. Markdown is usually the best editable source, HTML is useful for browser reading, and PDF preserves a checked page layout. Choosing among them starts with what the recipient needs to do. Someone reviewing source changes needs a different artifact from someone printing a meeting handout.
 
 MDViewer offers a main-editor export workflow and a separate Markdown to HTML converter. They share a source format but produce different results. This guide explains those differences, shows a small export test document, and gives you a practical way to catch missing assets, clipped tables, and incomplete specialized blocks before distributing the output.
+
+## Reproduce our export check
+
+On 11 December 2026, we checked the public MDViewer editor with a small release report containing a table, task list, Mermaid flowchart, equation and bar chart. The numbers are invented sample data. Download the [exact Markdown source](/guide-examples/2026-12-11/export-review.md), [actual editor HTML export](/guide-examples/2026-12-11/export-review.html), and [reference PDF](/guide-examples/2026-12-11/export-review.pdf). These are outputs of a recorded run, rather than mockups of what an export should look like.
+
+The desktop run used Chromium 143.0.7499.4, a 1440 × 1000 viewport and the light theme. A separate Playwright Pixel 5 emulation checked mobile chart rendering and page overflow; it was not a physical-phone test. The [capture results](/guide-examples/2026-12-11/results.json) record the time, tested URL, browser, checks and SHA-256 hashes. The [capture script](https://github.com/JenishMor/md-viewer/blob/main/scripts/capture-guide-examples.mjs) documents how to repeat the run after a renderer change.
+
+| Output we checked | Observed result | Handoff implication |
+| --- | --- | --- |
+| Main-editor HTML export | Table and task state retained; diagram exported as inline SVG; math typeset; chart converted to PNG | Suitable for a reading copy; chart interaction is absent |
+| Raw converter HTML | Table rendered; Mermaid and chart definitions remain code; math is not typeset | Use when the destination supplies its own rendering and styles |
+| Reference PDF | Generated from the exported HTML using Chromium automation, A4 portrait, 15 mm margins, backgrounds enabled | A reproducible print reference, not verification of every browser's interactive print dialog |
+
+![Bar chart captured from the tested editor, showing two draft and three reviewed example documents](/guide-examples/2026-12-11/export-review-chart.png)
+
+To repeat the check, open the example above, wait for its diagram and chart to finish, then choose **Export → Download HTML**. Open that file separately and compare the table, checkboxes, diagram, equation and chart with the [captured reading copy](/guide-examples/2026-12-11/export-review-reading-copy.png). For PDF, choose **Export → Print / Save as PDF**, select the same paper and margins, and inspect your own print preview. The supplied PDF was made with Playwright's `page.pdf()` from the exported HTML; it does not demonstrate operation of your operating system's print dialog.
+
+An important limitation survived this successful test: the HTML still references an external KaTeX stylesheet and fonts. It is not a completely offline package. The [converter output](/guide-examples/2026-12-11/export-review-converter.html) also deliberately differs from the editor export. Do not remove a diagram fence because it appears as code in that converter; choose the rendered export when the recipient needs the diagram. This run did not test Safari, Firefox, GitHub, GitLab or a CMS.
 
 ## Choose the output based on the handoff
 

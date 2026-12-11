@@ -131,6 +131,27 @@ corrects those disclosures, including Cloudflare's active measurement service.
 After deploying it, recheck the live site and the account's issue details before
 the owner requests another review. These changes cannot guarantee AdSense approval.
 
+### Reproducible guide examples
+
+The export, Mermaid and rendering-troubleshooting guides link to original source,
+actual outputs and screenshots under `public/guide-examples/2026-12-11/`.
+`src/content/guide-examples.json` supplies both the editor's bundled examples and
+the capture script, avoiding divergent teaching and test inputs.
+
+Run `GUIDE_EXAMPLE_BASE_URL=https://www.mdviewer.in node scripts/capture-guide-examples.mjs`
+to capture an explicitly chosen deployment in an isolated Chromium session.
+On PowerShell, set `$env:GUIDE_EXAMPLE_BASE_URL='https://www.mdviewer.in'` first.
+The script defaults to `http://localhost:3100` and requires an installed Playwright
+Chromium browser. It writes a dated directory with a result manifest and artifact
+hashes. Review outputs and update the guides' links and recorded conditions before
+publishing a new run. Capture is intentionally separate from builds; builds do
+not depend on live network access or rewrite historical evidence.
+
+The PDF reference is Chromium automation applied to an actual HTML export, not
+a test of the native print dialog. The visual-editor comparison switches modes
+without editing; its successful round trip is not a universal fidelity claim.
+The published evidence contains synthetic documents only, with no account data.
+
 ## Tech Stack
 
 - [Next.js](https://nextjs.org/) - The React Framework for the Web
