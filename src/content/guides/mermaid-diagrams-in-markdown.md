@@ -1,8 +1,31 @@
-{"title":"Mermaid Architecture and Sequence Diagrams","description":"Build architecture and sequence diagrams in MDViewer, diagnose Mermaid syntax errors, and export diagrams with readable labels and useful context.","category":"Diagrams and data","published":"2026-12-05","updated":"2026-12-05"}
+{"title":"Mermaid Architecture and Sequence Diagrams","description":"Reproduce MDViewer architecture and sequence diagrams with downloadable source, actual rendered outputs, and a demonstrated Mermaid syntax failure and fix.","category":"Diagrams and data","published":"2026-12-05","updated":"2026-12-11"}
 ---
 An architecture diagram answers a question that paragraphs alone make difficult: which component owns a responsibility, or where does a request go next? Mermaid lets you keep that answer beside the explanation in a Markdown file. In MDViewer, a fenced block labelled `mermaid` becomes a diagram in the preview. The source remains ordinary text that you can review in Git and export with the rest of your document.
 
 This walkthrough models a small document processing service. The service is an example, not a description of MDViewer's infrastructure: ordinary MDViewer editing happens in your browser. We will draw the system boundary, trace a request, introduce a failure branch, and prepare a version that still makes sense outside this editor. You need only a new document and a few minutes to compare source with preview.
+
+## Inspect a recorded architecture review
+
+Download the [complete architecture review source](/guide-examples/2026-12-11/architecture-review.md) and its [actual HTML export](/guide-examples/2026-12-11/architecture-review.html), or open it with the example button above. The fixture combines the responsibility diagram and queue-failure sequence used in this walkthrough. It describes an invented document service; MDViewer does not upload ordinary editor documents to that service.
+
+We rendered both diagrams in the public MDViewer editor on 11 December 2026 using Chromium 143.0.7499.4, light theme and a 1440 × 1000 viewport. Both produced SVG diagrams, and the exported HTML retained their SVG markup. The [run results and artifact hashes](/guide-examples/2026-12-11/results.json) make the source and captured outputs identifiable. They establish behavior in that recorded environment, not every Mermaid renderer or browser.
+
+![Rendered responsibility diagram connecting Browser, Upload API, Work queue, Document worker, Object storage and Job status](/guide-examples/2026-12-11/architecture-review-diagram-1.png)
+
+Read the first image as a responsibility map: the API writes job status, while the worker writes output and status. It does not show which machines host those components. The [captured sequence diagram](/guide-examples/2026-12-11/architecture-review-diagram-2.png) adds the queue-unavailable branch. Neither picture answers whether retrying creates a duplicate job. That question remains in the source as an explicit design decision; the diagram should expose the gap rather than imply it has been solved.
+
+## Reproduce a syntax failure and fix
+
+In the same run, we replaced the source with this intentionally incomplete statement. It is shown as plain text because it is not a working Mermaid example:
+
+```text
+flowchart LR
+  browser -->
+```
+
+MDViewer displayed a block-level error instead of a finished diagram. Here is the [captured error state](/guide-examples/2026-12-11/architecture-review-error.png). The arrow is missing its destination. Replace the statement with `browser --> api` and define the visible labels, as the complete fixture does. The repaired fixture rendered successfully. A useful issue report includes both source versions; a screenshot of the error alone omits the failing token.
+
+This check covers a syntax failure, not every possible rendering failure. A blocked script, unavailable library or unusually large diagram can have a different cause. If the small fixed example still fails in your environment, record the browser, exact source and error message before simplifying the rest of the document. For cross-workflow differences, use the [recorded rendering comparison](/guides/troubleshooting-markdown-rendering-differences).
 
 ## Start with one question and one boundary
 

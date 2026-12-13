@@ -1,5 +1,8 @@
+import guideExamples from "@/content/guide-examples.json";
+
 /** Public, bundled examples. Links carry only an ID, never a user's document. */
 export const MARKDOWN_EXAMPLES = {
+  ...guideExamples,
   "release-checklist": {
     name: "Release checklist",
     markdown: "## Release checklist\n\n- [x] Review the README\n- [ ] Check exported HTML\n\n[Read the guide](/guides)",

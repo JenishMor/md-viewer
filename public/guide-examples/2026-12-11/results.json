@@ -1,0 +1,84 @@
+{
+  "capturedAt": "2026-12-11T15:16:02.568Z",
+  "baseUrl": "https://www.mdviewer.in",
+  "browser": "Chromium 143.0.7499.4",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "colorScheme": "light",
+  "scope": "MDViewer only; no GitHub, GitLab, CMS, Safari, Firefox, or native print-dialog comparison.",
+  "fixtures": {
+    "export-review": {
+      "sourceSha256": "19c976478718e73ba8254f7d18ee5326c2f9ab446671205973dac4ba994de834",
+      "diagrams": 1,
+      "exportedSvg": true,
+      "runtimeErrors": [],
+      "converter": {
+        "mermaidRemainsCode": true,
+        "noRenderedSvg": true,
+        "noTypesetMath": true,
+        "gfmTable": true
+      }
+    },
+    "architecture-review": {
+      "sourceSha256": "3aa74b8bad2a0992b5e315e1fc0dd8de0b3c3120008145d33d8c17851a379005",
+      "diagrams": 2,
+      "exportedSvg": true,
+      "runtimeErrors": [],
+      "invalidArrowProducesError": true
+    },
+    "rendering-review": {
+      "sourceSha256": "76d6168784a09331688bf1d13074ca8e0f836e5c874daa9592be3e6f55f84354",
+      "diagrams": 1,
+      "exportedSvg": true,
+      "runtimeErrors": [],
+      "visualRoundTrip": {
+        "identicalSource": true,
+        "mermaidFencePreserved": true,
+        "mathSourcePreserved": true
+      },
+      "visualScreenshotViewport": {
+        "width": 1440,
+        "height": 1600
+      },
+      "converter": {
+        "mermaidRemainsCode": true,
+        "noRenderedSvg": true,
+        "noTypesetMath": true,
+        "gfmTable": true
+      }
+    }
+  },
+  "artifacts": {
+    "architecture-review-diagram-1.png": "c415406fe6c5998d73c350b80e5a6bb3a318352eb0d2bea265106e4360e5382b",
+    "architecture-review-diagram-2.png": "6a9af95bdb1a7d7b1b109d8a8f93c26bb8d331f121179d237076dd35d7629d80",
+    "architecture-review-error.png": "a9d77a3ccbd225a5d907789b253b861127bb10b74315cc9187127c0ada860271",
+    "architecture-review.html": "2a6179031e95d90570ff08f96533cd99d3e9c4e3b0cc4f7e6ca0f9452951c224",
+    "architecture-review.md": "3aa74b8bad2a0992b5e315e1fc0dd8de0b3c3120008145d33d8c17851a379005",
+    "export-review-chart.png": "22522ce4f21b16b561bfdd0a170225dcc18fdd599880d52b81fe1b03f1bfbfc8",
+    "export-review-converter.html": "0181901c92d60c0dbf870c0b23f9341c40baf48149f452548a99d887356c4e28",
+    "export-review-diagram-1.png": "efc609d5232939e94b846a57cdd81992da913b6a04650a0f02c71a56f4426bf2",
+    "export-review-mobile-chart.png": "e9d3d78b0c41a0407e61cfe1a876f1a6d30e17598a7e6f70ab92cb748088ba31",
+    "export-review-reading-copy.png": "07e52d1cb7caabf27f319bda91ecf7a81ae3618e60c2fbb1138c96db8011a129",
+    "export-review.html": "08ec00acfbcea000c2fb57fcbc59dcb1cc428bf0edf4a6bca8c7b5ccc29ae63e",
+    "export-review.md": "19c976478718e73ba8254f7d18ee5326c2f9ab446671205973dac4ba994de834",
+    "export-review.pdf": "3f2c201bffa8511a8bca67ca96ed7f669150403e2161bfb9ce0bd5ff5faa2a1f",
+    "rendering-review-converter.html": "22496c8a0626ea275f59a889be133d790a3627479367695afba6cd030bacbf83",
+    "rendering-review-diagram-1.png": "39956b8508389e57cf8364fb374a5910ff3135bf8f7b15e260bdcac1e7f344f2",
+    "rendering-review-visual-roundtrip.md": "76d6168784a09331688bf1d13074ca8e0f836e5c874daa9592be3e6f55f84354",
+    "rendering-review-visual.png": "02f94a1eb87b4b4fcf21415fab47db16eb83abeb97f4112afb4e811ec3a85087",
+    "rendering-review.html": "071661d643f23aa26b5d9566241b5910b1912f796fcf2648cf1c397d84f30540",
+    "rendering-review.md": "76d6168784a09331688bf1d13074ca8e0f836e5c874daa9592be3e6f55f84354"
+  },
+  "pdf": {
+    "method": "Playwright page.pdf() from actual exported HTML; not the interactive print dialog",
+    "paper": "A4 portrait",
+    "margins": "15mm",
+    "backgrounds": true
+  },
+  "mobile": {
+    "emulation": "Playwright Pixel 5; not a physical phone",
+    "pageOverflow": false
+  }
+}
