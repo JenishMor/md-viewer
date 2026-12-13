@@ -1,0 +1,14 @@
+{
+  "export-review": {
+    "name": "Export review fixture",
+    "markdown": "# Export review\n\nA small, invented release report for checking document handoffs.\n\n| Check | Result |\n| :--- | ---: |\n| Draft documents | 2 |\n| Reviewed documents | 3 |\n\n- [x] Save editable source\n- [ ] Inspect the reading copy\n\n```mermaid\nflowchart LR\n  source[Markdown source] --> preview[Browser preview]\n  preview --> html[HTML export]\n```\n\nFor $n$ documents of size $s$, total size is $S = n \\times s$.\n\n```chartjs\n{\"type\":\"bar\",\"data\":{\"labels\":[\"Draft\",\"Reviewed\"],\"datasets\":[{\"label\":\"Example documents\",\"data\":[2,3]}]}}\n```\n"
+  },
+  "architecture-review": {
+    "name": "Architecture review fixture",
+    "markdown": "# Document service: responsibility boundary\n\nThis is an invented service, not MDViewer infrastructure. Arrows mean sends work or writes data.\n\n```mermaid\nflowchart LR\n  browser[Browser] --> api[Upload API]\n  api --> queue[Work queue]\n  queue --> worker[Document worker]\n  worker --> store[(Object storage)]\n  api --> status[(Job status)]\n  worker --> status\n```\n\nThe API accepts work; the worker processes it. This drawing does not specify deployment topology or timing guarantees.\n\n```mermaid\nsequenceDiagram\n  participant Browser\n  participant API\n  participant Queue\n  Browser->>API: Submit document\n  alt Queue accepts job\n    API->>Queue: Enqueue\n    API-->>Browser: Accepted with job ID\n  else Queue unavailable\n    API-->>Browser: Retry later\n  end\n```\n\nOpen design question: how does a retry avoid creating duplicate work?\n"
+  },
+  "rendering-review": {
+    "name": "Rendering comparison fixture",
+    "markdown": "# Rendering comparison\n\n## Review status\n\n| Name | Status |\n| --- | --- |\n| Parser | Ready |\n\n- [x] Save the source\n- [ ] Review the destination\n\nUse ~~the old instructions~~ **the reviewed steps**.\n\n```mermaid\nflowchart LR\n  source[Source] --> destination[Destination]\n```\n\nInline math: $a^2 + b^2 = c^2$.\n\nThese examples test MDViewer's workflows only. They do not establish compatibility with GitHub, GitLab, or a CMS.\n"
+  }
+}

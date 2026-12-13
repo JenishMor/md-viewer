@@ -39,8 +39,16 @@ export default async function GuidePage({ params }: Props) {
     <header className="space-y-4"><p className="text-primary">{guide.category}</p><h1 className="text-3xl md:text-4xl font-bold">{guide.title}</h1><p className="text-lg text-muted-foreground">{guide.description}</p></header>
     <AuthorByline text={guide.body} published={guide.published} updated={guide.updated} />
     {slug === "mermaid-diagrams-in-markdown" && <div className="rounded-xl border p-5 space-y-3">
-      <ExampleLink example="mermaid-math">Open a Mermaid example in MDViewer</ExampleLink>
-      <p className="text-muted-foreground">Start with a Browser → API → Worker flowchart in a new local document. Existing work stays in its own tab. The main viewer renders the diagram; the raw HTML converter keeps its source as code.</p>
+      <ExampleLink example="architecture-review">Open the architecture review example in MDViewer</ExampleLink>
+      <p className="text-muted-foreground">Open the downloadable example below as a new local document. It models an invented document service, not MDViewer infrastructure. Existing work stays in its own tab.</p>
+    </div>}
+    {slug === "export-markdown-to-pdf-and-html" && <div className="rounded-xl border p-5 space-y-3">
+      <ExampleLink example="export-review">Open the export review example in MDViewer</ExampleLink>
+      <p className="text-muted-foreground">Use the same source as the recorded HTML and PDF examples below. The chart contains invented sample data.</p>
+    </div>}
+    {slug === "troubleshooting-markdown-rendering-differences" && <div className="rounded-xl border p-5 space-y-3">
+      <ExampleLink example="rendering-review">Open the rendering comparison in MDViewer</ExampleLink>
+      <p className="text-muted-foreground">Compare the same source in the main preview, visual editor and raw HTML converter. This is a comparison of MDViewer workflows.</p>
     </div>}
     <nav aria-label="Table of contents" className="rounded-xl border p-5"><h2 className="font-semibold mb-3">In this guide</h2><ol className="list-decimal pl-5 space-y-2">{headings.map(h => <li key={h.id}><a className="text-primary hover:underline" href={`#${h.id}`}>{h.title}</a></li>)}</ol></nav>
     <div className="prose dark:prose-invert max-w-none prose-pre:overflow-x-auto prose-headings:scroll-mt-24 prose-a:text-primary">

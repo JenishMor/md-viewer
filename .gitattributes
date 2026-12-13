@@ -1,0 +1,6 @@
+# Recorded artifact hashes must survive Windows checkouts unchanged.
+public/guide-examples/**/*.md text eol=lf
+public/guide-examples/**/*.html text eol=lf
+public/guide-examples/**/*.json text eol=lf
+public/guide-examples/**/*.png binary
+public/guide-examples/**/*.pdf binary
