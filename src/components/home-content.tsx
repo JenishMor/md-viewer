@@ -15,11 +15,11 @@ import {
 
 const steps = [
   {
-    title: "Open or paste your Markdown",
+    title: "Open a .md file or paste Markdown",
     body: "Choose Open file, drag a .md file onto the editor, or paste text. Opening and ordinary editing happen locally in your browser.",
   },
   {
-    title: "Edit with a live preview",
+    title: "Edit with a live Markdown preview",
     body: "The preview updates as you type. Switch to Visual mode to format without writing syntax.",
   },
   {
@@ -74,6 +74,7 @@ const features = [
 ];
 
 const resources = [
+  { icon: BookOpen, title: "Markdown cheat sheet", body: "Search syntax, compare rendered examples and copy a snippet into your document.", href: "/markdown-cheat-sheet" },
   { icon: FileDown, title: "Markdown to PDF", body: "Preview a document, choose paper settings, and save using your browser’s print dialog.", href: "/markdown-to-pdf" },
   { icon: Code2, title: "Markdown table generator", body: "Paste spreadsheet cells, set alignment, and copy a ready-to-use Markdown table.", href: "/markdown-table-generator" },
   {

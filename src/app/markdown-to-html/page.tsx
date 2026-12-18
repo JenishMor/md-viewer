@@ -51,7 +51,7 @@ export default function MarkdownToHtmlPage() {
       <section className="mx-auto mb-8 max-w-3xl text-center">
         <h1 className="mb-3 text-3xl font-extrabold tracking-tight md:text-4xl">Markdown to HTML Converter</h1>
         <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-          Paste Markdown and get clean, sanitized HTML to copy or download.
+          Open a Markdown file or paste text to get clean, sanitized HTML to copy or download.
           Conversion happens in your browser — your text is never uploaded.
         </p>
       </section>
@@ -61,6 +61,7 @@ export default function MarkdownToHtmlPage() {
       <div className="mx-auto mt-16 max-w-3xl space-y-12 border-t border-border pt-12">
         <section className="space-y-4">
           <h2 className="text-2xl font-bold">How the conversion works</h2>
+    <p>Download the <a download className="underline" href="/guide-examples/2026-12-11/export-review.md">sample release report (.md)</a> and open it above. Compare the table markup with the Mermaid block. The converter keeps diagram source in a code block. For a rendered diagram, use the editor?s HTML export.</p>
           <p className="leading-relaxed text-muted-foreground">
             The converter parses CommonMark plus GitHub Flavored Markdown with the{" "}
             <a className="text-primary hover:underline" href="https://unifiedjs.com/" target="_blank" rel="noopener noreferrer">
@@ -143,6 +144,7 @@ export default function MarkdownToHtmlPage() {
         <ToolWalkthrough converter />
         <p className="text-muted-foreground">
           New to the syntax? Start with the{" "}
+          <Link href="/markdown-cheat-sheet" className="underline">Markdown cheat sheet</Link> or{" "}
           <Link href="/markdown-tutorial" className="text-primary hover:underline">Markdown tutorial</Link>{" "}
           or browse the <Link href="/guides" className="text-primary hover:underline">guides</Link>.
         </p>

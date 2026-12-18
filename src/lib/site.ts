@@ -27,9 +27,9 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly"
 
 export const ROUTES = [...STATIC_ROUTES.map(route => ({
   ...route,
-  lastModified: ["/", "/guides", "/guides/editor-features", "/guides/markdown-tables-guide", "/privacy-policy"].includes(route.path)
+  lastModified: ["/", "/markdown-to-html"].includes(route.path) ? "2026-12-18" : ["/guides", "/guides/editor-features", "/guides/markdown-tables-guide", "/privacy-policy"].includes(route.path)
     ? "2026-12-10" : route.path === "/markdown-tutorial" ? route.lastModified : CONTENT_UPDATED,
-})), ...["/markdown-to-pdf", "/markdown-table-generator"].map(path => ({ path, priority: 0.9, changeFrequency: "monthly" as const, lastModified: "2026-12-10" }))];
+})), ...["/markdown-cheat-sheet", "/markdown-to-pdf", "/markdown-table-generator"].map(path => ({ path, priority: 0.9, changeFrequency: "monthly" as const, lastModified: "2026-12-18" }))];
 
 interface PageMetadataInput {
   /** Page title without the brand; the root layout appends " | MDViewer". */
