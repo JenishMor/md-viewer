@@ -611,7 +611,9 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         setCommandPaletteOpen((p) => !p);
       } else if (key === "s" && !e.shiftKey) {
         e.preventDefault();
-        if (flush()) toast("Saved in this browser.", { kind: "success", durationMs: 1500 });
+        void flush().then(saved => {
+          if (saved) toast("Saved in this browser.", { kind: "success", durationMs: 1500 });
+        });
       } else if (key === "m" && e.shiftKey) {
         e.preventDefault();
         toggleEditorMode();
@@ -753,6 +755,15 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
           onShowShortcuts={() => setShortcutsOpen(true)}
           onAi={AI_ENABLED ? () => openAi() : undefined}
         />
+
+        {docs.notice && (
+          <div className="flex items-center justify-between gap-3 rounded-lg border bg-muted px-3 py-2 text-sm">
+            <span role="status">{docs.notice}</span>
+            <button type="button" className="cursor-pointer underline" onClick={docs.dismissNotice}>
+              Dismiss
+            </button>
+          </div>
+        )}
 
         {/* Document Tabs */}
         <DocumentTabs
