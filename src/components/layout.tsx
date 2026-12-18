@@ -183,6 +183,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     Markdown to HTML
                   </Link>
                 </li>
+                <li><Link href="/markdown-to-pdf" className="hover:text-foreground transition-colors">Markdown to PDF</Link></li>
+                <li><Link href="/markdown-table-generator" className="hover:text-foreground transition-colors">Markdown Table Generator</Link></li>
                 <li>
                   <Link
                     href="/about"

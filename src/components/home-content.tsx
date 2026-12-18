@@ -15,11 +15,11 @@ import {
 
 const steps = [
   {
-    title: "Open or paste your Markdown",
+    title: "Open a .md file or paste Markdown",
     body: "Choose Open file, drag a .md file onto the editor, or paste text. Opening and ordinary editing happen locally in your browser.",
   },
   {
-    title: "Edit with a live preview",
+    title: "Edit with a live Markdown preview",
     body: "The preview updates as you type. Switch to Visual mode to format without writing syntax.",
   },
   {
@@ -67,13 +67,16 @@ const features = [
   {
     icon: FolderOpen,
     title: "Multiple documents",
-    body: "Keep several documents in tabs with autosave, rename and duplicate them, and restore anything deleted in the last 30 days.",
+    body: "Keep documents in tabs with autosave and local version history. Compare drafts, restore a version, or recover recently deleted documents.",
     href: "/guides/editor-features#documents",
     link: "Local documents",
   },
 ];
 
 const resources = [
+  { icon: BookOpen, title: "Markdown cheat sheet", body: "Search syntax, compare rendered examples and copy a snippet into your document.", href: "/markdown-cheat-sheet" },
+  { icon: FileDown, title: "Markdown to PDF", body: "Preview a document, choose paper settings, and save using your browser’s print dialog.", href: "/markdown-to-pdf" },
+  { icon: Code2, title: "Markdown table generator", body: "Paste spreadsheet cells, set alignment, and copy a ready-to-use Markdown table.", href: "/markdown-table-generator" },
   {
     icon: BookOpen,
     title: "Markdown tutorial",

@@ -5,7 +5,8 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkFrontmatter from "remark-frontmatter";
 import rehypeRaw from "rehype-raw";
-import rehypeSanitize, { defaultSchema, type Options as SanitizeSchema } from "rehype-sanitize";
+import { sanitizeSchema } from "./sanitize";
+import rehypeSanitize from "rehype-sanitize";
 import rehypeHighlight from "rehype-highlight";
 import { visit } from "unist-util-visit";
 
@@ -34,26 +35,6 @@ function remarkFrontmatterBlock() {
     });
   };
 }
-
-/**
- * Raw HTML policy: HTML in Markdown is parsed and then sanitized with
- * GitHub's allow-list. Scripts, styles, iframes, forms, event handlers and
- * javascript: URLs are removed. Images may use http(s) or data: URLs.
- */
-export const sanitizeSchema: SanitizeSchema = {
-  ...defaultSchema,
-  attributes: {
-    ...defaultSchema.attributes,
-    code: [
-      ["className", /^language-./, "math-inline", "math-display"],
-      "dataFrontmatter",
-    ],
-  },
-  protocols: {
-    ...defaultSchema.protocols,
-    src: ["http", "https", "data"],
-  },
-};
 
 /**
  * remark-rehype already prefixes footnote ids with "user-content-", and the

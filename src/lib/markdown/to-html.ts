@@ -9,7 +9,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeStringify from "rehype-stringify";
 import type { Root, Element } from "hast";
 import { visit } from "unist-util-visit";
-import { sanitizeSchema } from "@/lib/markdown/pipeline";
+import { sanitizeSchema } from "./sanitize";
 
 const TABLE_PARTS = new Set(["table", "thead", "tbody", "tfoot", "tr"]);
 

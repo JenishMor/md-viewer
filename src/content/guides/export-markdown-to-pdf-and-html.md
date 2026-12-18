@@ -24,6 +24,8 @@ An important limitation survived this successful test: the HTML still references
 
 ## Choose the output based on the handoff
 
+For a focused print workflow, open [Markdown to PDF](/markdown-to-pdf). Paste a document or open a file, choose A4 or Letter, set orientation and margins, and select **Print / Save as PDF**. The tool waits for supported diagrams and charts and asks you to fix preview errors before printing. Check the browser's final page preview, especially equations, remote images and wide tables. Text on that tool page is not autosaved; **Open in editor** transfers it as a new local document if you want to keep working.
+
 Download Markdown when the recipient needs to edit, version, or render the document elsewhere. It preserves the source syntax, including Mermaid and chart definitions, but it does not guarantee that another application supports those extensions. Include a note about required rendering features when they are essential to understanding the document.
 
 Use the main editor's HTML export when the recipient needs a styled reading copy with the current rendered content. Diagrams are included from the preview, and chart canvases are converted to static images. The document includes styling, but external images and KaTeX styling resources can still require network access. “Standalone HTML” describes the page wrapper, not a guarantee that every asset is embedded.

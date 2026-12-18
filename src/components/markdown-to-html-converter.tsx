@@ -27,6 +27,25 @@ const btn =
 
 export function MarkdownToHtmlConverter() {
   const [markdown, setMarkdown] = useState(SAMPLE);
+  const [reading, setReading] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  async function openFile(file: File) {
+    if (!/\.(md|markdown|txt)$/i.test(file.name) || file.size > 2_000_000) {
+      setNotice("Choose a .md, .markdown or .txt file up to 2 MB.");
+      return;
+    }
+    if (markdown && markdown !== SAMPLE && !window.confirm("Replace the current Markdown with this file?")) return;
+    setReading(true);
+    try {
+      setMarkdown(await file.text());
+      setNotice("Opened " + file.name);
+    } catch {
+      setNotice("Could not read the file. Your text is unchanged.");
+    } finally {
+      setReading(false);
+    }
+  }
   const [highlight, setHighlight] = useState(false);
   const [fullDocument, setFullDocument] = useState(false);
   const [view, setView] = useState<"html" | "preview">("html");
@@ -39,6 +58,7 @@ export function MarkdownToHtmlConverter() {
     import("@/lib/markdown/to-html").then(setConverter);
   }, []);
 
+  const pending = !converter || reading || deferred !== markdown;
   const fragment = converter ? converter.markdownToHtml(deferred, { highlight }) : "";
   const output = converter && fullDocument ? converter.wrapHtmlDocument(fragment) : fragment;
 
@@ -73,12 +93,23 @@ export function MarkdownToHtmlConverter() {
           <label htmlFor="md-input" className="text-sm font-medium text-muted-foreground">
             Markdown
           </label>
-          <button type="button" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer" onClick={() => setMarkdown("")}>
+          <label className={btn + " focus-within:ring-2"}>
+            Open file
+            <input className="sr-only" type="file" accept=".md,.markdown,.txt" disabled={reading}
+              onChange={event => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void openFile(file);
+              }} />
+          </label>
+          <button type="button" disabled={reading} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer" onClick={() => { setMarkdown(""); setNotice(""); }}>
             <Eraser className="h-3.5 w-3.5" aria-hidden /> Clear
           </button>
         </div>
+        <p role="status" className="px-4 pt-2 text-xs text-muted-foreground break-all">{notice || ".md, .markdown or .txt up to 2 MB"}</p>
         <textarea
           id="md-input"
+          readOnly={reading}
           value={markdown}
           onChange={(e) => setMarkdown(e.target.value)}
           spellCheck={false}
@@ -94,14 +125,14 @@ export function MarkdownToHtmlConverter() {
             {tab("preview", "Preview")}
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" className={btn} onClick={copy} disabled={!converter}>
+            <button type="button" className={btn} onClick={copy} disabled={pending}>
               {copied === "copied" ? <Check className="h-4 w-4 text-green-600" aria-hidden /> : <ClipboardCopy className="h-4 w-4" aria-hidden />}
               {copied === "copied" ? "Copied" : copied === "failed" ? "Copy failed" : "Copy HTML"}
             </button>
             <button
               type="button"
               className={btn}
-              disabled={!converter}
+              disabled={pending}
               onClick={() => downloadBlob(output, "document.html", "text/html;charset=utf-8")}
             >
               <Download className="h-4 w-4" aria-hidden /> Download

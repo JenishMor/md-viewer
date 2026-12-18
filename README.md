@@ -19,6 +19,10 @@ A free, open-source, and online tool to view and edit Markdown files with a real
 - **Paste from Word / Google Docs**: Cleaned and converted to Markdown in the browser.
 - **Local documents**: Multiple documents with autosave, rename, duplicate, delete with 30-day recovery, and "clear all local data". Stored in `localStorage` only — not synced or backed up.
 - **Import / export**: Open `.md`/`.txt` files, download Markdown or standalone HTML, print to PDF via the browser, copy Markdown or rich HTML.
+- **Focused PDF tool** (`/markdown-to-pdf`): File/paste input, rendered preview, A4/Letter, orientation and margin presets. Opens the browser print dialog; the user chooses Save as PDF. Tool drafts are not autosaved.
+- **Table generator** (`/markdown-table-generator`): Editable cells, spreadsheet paste, quoted CSV/TSV import, alignment, escaped plain-text output, preview, copy and download. Limits: 50 data rows, 12 columns, 500 characters per cell.
+- **Local version history**: Automatic and manual checkpoints, line comparison and restore that first checkpoints the current draft. Up to 20 versions per document, 200,000 characters per version, 500,000 characters/200 versions shared across active and deleted documents. History may be discarded to save current documents when storage is full. Export important backups.
+- **Tool handoff**: Open generated content as a new editor document using a one-time session-storage transfer; document text is not placed in the tool URL.
 - **Share**: Opt-in share links that carry the document in the URL fragment, and copy-ready output for blog platforms.
 - **Try examples**: Homepage and guide examples open as new local documents, preserving existing work. Public links such as `/#example=table-alignment` select bundled samples; they do not include user document content.
 - **Sanitized HTML**: Inline HTML is rendered through GitHub's allow-list; scripts and event handlers are removed.

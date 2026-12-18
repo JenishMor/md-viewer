@@ -6,7 +6,10 @@ const ORIGIN = "https://www.mdviewer.in";
 // Every indexable route. Keep in sync with ROUTES in src/lib/site.ts.
 const ROUTES = [
   "/",
+  "/markdown-cheat-sheet",
   "/markdown-to-html",
+  "/markdown-to-pdf",
+  "/markdown-table-generator",
   "/markdown-tutorial",
   "/guides",
   "/guides/editor-features",
@@ -23,6 +26,41 @@ const ROUTES = [
   "/terms-of-service",
   ...readdirSync("src/content/guides").filter(name => name.endsWith(".md")).map(name => `/guides/${name.slice(0, -3)}`),
 ];
+
+test("cheat sheet renders before hydration, filters and downloads the whole reference", async ({ page }) => {
+  const response = await page.goto("/markdown-cheat-sheet");
+  expect(await response!.text()).toContain('<td align="left">A | B</td>');
+  const search = page.getByRole("searchbox", { name: "Search Markdown syntax" });
+  await search.fill("alignment");
+  await expect(page.locator("article").filter({ hasText: "Tables and alignment" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Blockquotes" })).toBeHidden();
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download all examples" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("markdown-cheat-sheet.md");
+  const fs = await import("node:fs/promises");
+  expect(await fs.readFile(await file.path(), "utf8")).toContain("## Blockquotes");
+  await search.fill("zzzunknown");
+  await expect(page.getByText(/No matches/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("HTML file import preserves edits on invalid input and cancellation", async ({ page }) => {
+  await page.goto("/markdown-to-html");
+  const input = page.locator("#md-input");
+  const file = page.locator('input[type="file"][accept=".md,.markdown,.txt"]');
+  await expect(page.getByLabel("HTML output")).toHaveValue(/Release notes/);
+  await input.fill("My draft");
+  const sample = { name: "report.md", mimeType: "text/plain", buffer: Buffer.from("## Report") };
+  await file.setInputFiles({ ...sample, name: "report.exe" });
+  await expect(page.getByText(/Choose a .md/)).toBeVisible();
+  page.once("dialog", dialog => dialog.dismiss());
+  await file.setInputFiles(sample);
+  await expect(input).toHaveValue("My draft");
+  page.once("dialog", dialog => dialog.accept());
+  await file.setInputFiles(sample);
+  await expect(page.getByLabel("HTML output")).toHaveValue("<h2>Report</h2>");
+});
 
 // Metadata is static HTML, so fetch it rather than driving a browser per page.
 test.describe("SEO metadata", () => {

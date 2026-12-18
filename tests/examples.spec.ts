@@ -51,10 +51,15 @@ for (const [route, label, id] of [
         await expect(preview.locator("th").nth(index)).toHaveCSS("text-align", alignment);
       }
     } else {
+      // Math plugin loading remounts Markdown blocks; wait before scrolling a diagram.
+      await expect(preview).toHaveAttribute("data-preview-ready", "true");
       // The source updates before the deferred preview; do not grab the default
       // document's Mermaid block while the example is still rendering.
       const title = MARKDOWN_EXAMPLES[id].markdown.split("\n")[0].slice(2);
       await expect(preview.getByRole("heading", { name: title, exact: true })).toBeVisible();
+      // Math-plugin loading rebuilds the diagram subtree. Wait for readiness
+      // before scrolling a diagram so the target is not replaced mid-action.
+      await expect(preview).toHaveAttribute("data-preview-ready", "true");
       const count = id === "architecture-review" ? 2 : 1;
       await expect(preview.locator("[data-mermaid-block]")).toHaveCount(count);
       for (let i = 0; i < count; i++) {
