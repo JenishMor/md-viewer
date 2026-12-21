@@ -75,7 +75,7 @@ export default function EditorFeaturesGuide() {
           <p className="text-xl text-muted-foreground leading-relaxed">
             Everything the MDViewer editor can do beyond standard Markdown —
             how each feature works, the exact syntax, and what it can&apos;t do yet.
-            The features described here run in your browser. Optional AI assistance sends the text you choose to a remote service.
+            The features described here run in your browser. AI sends your selection to Google Gemini. If nothing is selected, it sends the whole document.
           </p>
         </header>
 

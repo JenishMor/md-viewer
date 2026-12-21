@@ -60,7 +60,7 @@ const features = [
   {
     icon: Lock,
     title: "Private by design",
-    body: "No account. Ordinary documents are saved locally. Optional AI sends chosen text for processing; share links disclose their included content.",
+    body: "No account. Ordinary documents are saved locally. AI sends your selection to Google Gemini. If nothing is selected, it sends the whole document. Share links disclose their included content.",
     href: "/privacy-policy",
     link: "Privacy policy",
   },
@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     q: "Where are my documents stored?",
-    a: "Ordinary documents are saved in this browser profile, without cloud backup or device sync. Optional AI sends chosen text for processing. Export important work before using Documents → Clear all local data.",
+    a: "Ordinary documents are saved in this browser profile, without cloud backup or device sync. AI sends your selection to Google Gemini. If nothing is selected, it sends the whole document. Export important work before using Documents → Clear all local data.",
   },
   {
     q: "Does it render Markdown the same way as GitHub?",

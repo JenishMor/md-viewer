@@ -26,8 +26,7 @@ function countWords(text: string) {
 function Disclosure() {
   return (
     <p className="text-xs text-muted-foreground">
-      Text is sent to Google Gemini only when you choose an action, and MDViewer doesn&apos;t
-      store it. On Gemini&apos;s free tier Google may use it to improve its products, so
+      MDViewer does not store your AI request text on its servers. On Gemini&apos;s free tier Google may use it to improve its products, so
       don&apos;t include sensitive information.{" "}
       <a href="/privacy-policy#ai-features" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">
         Privacy details
@@ -57,7 +56,7 @@ export function AiDialog({
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [notice, setNotice] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
-  const autoRan = useRef(false);
+  const choices = initialAction ? AI_ACTIONS.filter(a => a.id === initialAction) : AI_ACTIONS;
 
   const text = target?.text ?? "";
   const tooLarge = text.length > AI_MAX_INPUT_CHARS;
@@ -95,18 +94,6 @@ export function AiDialog({
     [target, tooLarge],
   );
 
-  // Command-palette entries open the dialog with an action already chosen.
-  useEffect(() => {
-    if (!open || !consented || autoRan.current || !initialAction) return;
-    const next = AI_ACTIONS.find((a) => a.id === initialAction);
-    if (!next) return;
-    const timer = setTimeout(() => {
-      autoRan.current = true;
-      void run(next);
-    });
-    return () => clearTimeout(timer);
-  }, [open, consented, initialAction, run]);
-
   useEffect(() => () => controller.current?.abort(), []);
 
   const stop = () => {
@@ -143,8 +130,8 @@ export function AiDialog({
         <ul className="list-disc space-y-1 pl-5">
           <li>Nothing is sent until you click an action.</li>
           <li>
-            Only the {target?.scope === "selection" ? "text you selected" : "current document"} is
-            sent, through MDViewer&apos;s server, to Google Gemini.
+            MDViewer sends selected text through its server to Google Gemini.
+            If nothing is selected, it sends the whole document.
           </li>
           <li>MDViewer doesn&apos;t store or log your text. Your documents still live in this browser.</li>
           <li>
@@ -177,9 +164,9 @@ export function AiDialog({
     body = (
       <div className="space-y-4">
         <p className="text-muted-foreground">
-          Working on {target.scope === "selection" ? "the selected text" : "the whole document"} (
-          {words.toLocaleString()} {words === 1 ? "word" : "words"}).
-          {target.scope === "document" && " Select text first to work on part of it."}
+          Choosing an action sends {target.scope === "selection" ? "the selected text" : "the whole document"} (
+          {words.toLocaleString()} {words === 1 ? "word" : "words"}) to Google Gemini.
+          {target.scope === "document" && " Close this dialog and select text to send only part of it."}
         </p>
         {tooLarge ? (
           <p className="flex items-start gap-2 rounded-md bg-amber-50 px-3 py-2 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100" role="alert">
@@ -189,14 +176,14 @@ export function AiDialog({
           </p>
         ) : (
           <div className="grid gap-2 sm:grid-cols-2">
-            {AI_ACTIONS.map((a) => (
+            {choices.map((a) => (
               <button
                 key={a.id}
                 type="button"
                 className="flex flex-col items-start rounded-lg border border-border px-3 py-2 text-left hover:bg-accent cursor-pointer"
                 onClick={() => run(a)}
               >
-                <span className="font-medium">{a.label}</span>
+                <span className="font-medium">{initialAction && "Send and run · "}{a.label}</span>
                 <span className="text-xs text-muted-foreground">{a.description}</span>
               </button>
             ))}
