@@ -236,7 +236,7 @@ function AiButton({ onClick }: { onClick: () => void }) {
         }}
         aria-label="AI assist"
         aria-describedby={tipOpen ? "ai-tip-body" : undefined}
-        title="AI assist: improve, fix, shorten, explain or format the selection"
+        title="AI assist uses Google Gemini with your selection or the whole document. Review before sending."
       >
         <Sparkles className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">AI</span>
       </button>
@@ -261,9 +261,8 @@ function AiButton({ onClick }: { onClick: () => void }) {
             </span>
           </p>
           <p id="ai-tip-body" className="mt-2 text-sm text-muted-foreground">
-            Select text, or use the whole document, then click AI to improve the writing, fix
-            grammar, shorten it, explain it or turn rough notes into Markdown. Nothing is sent
-            until you choose an action.
+            AI sends your selection to Google Gemini. With no selection, it sends the whole
+            document. Nothing is sent until you choose an action in the AI dialog.
           </p>
           <div className="mt-3 flex justify-end">
             <button

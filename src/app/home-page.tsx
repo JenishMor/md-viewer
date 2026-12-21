@@ -710,7 +710,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
           Open, edit and preview Markdown files instantly — with GitHub
           Flavored Markdown, diagrams and math. Free, no sign-up, with local
-          editing and autosave. Optional AI assist sends text to Google Gemini;
+          editing and autosave. AI sends your selection or, if none, the whole document to Google Gemini;
           share links contain your document.
         </p>
         <a href="#try-markdown-examples" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">

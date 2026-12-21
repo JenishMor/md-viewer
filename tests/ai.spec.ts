@@ -40,6 +40,7 @@ test.describe("AI assist", () => {
     const consent = page.getByRole("dialog", { name: "Before you use AI" });
     await expect(consent).toContainText("Nothing is sent until you click an action");
     await expect(consent).toContainText("free tier");
+    await expect(consent).toContainText("If nothing is selected, it sends the whole document");
     await page.getByRole("button", { name: "Not now" }).click();
     await expect(consent).toBeHidden();
 
@@ -148,7 +149,7 @@ test.describe("AI assist", () => {
     await expect(page.locator("textarea").first()).toHaveValue("Changed text");
   });
 
-  test("runs from the command palette", async ({ page }) => {
+  test("command palette waits for explicit confirmation even with saved consent", async ({ page }) => {
     await setMarkdown(page, "Make me shorter please, thank you very much.");
     const requests = await mockAi(page, () => ok("Shorter, please."));
     await page.getByRole("button", { name: "AI assist" }).click();
@@ -158,7 +159,15 @@ test.describe("AI assist", () => {
     await page.keyboard.press("ControlOrMeta+p");
     await page.getByPlaceholder(/command/i).fill("AI: Make shorter");
     await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "AI assist" });
+    await expect(dialog).toContainText("the whole document");
+    await expect(dialog).toContainText("to Google Gemini");
+    const send = dialog.getByRole("button", { name: /Send and run .*Make shorter/ });
+    await expect(send).toBeVisible();
+    expect(requests).toHaveLength(0);
+    await send.click();
     await expect(page.getByTestId("ai-result")).toHaveText("Shorter, please.");
+    expect(requests).toHaveLength(1);
     expect(requests[0].action).toBe("shorten");
   });
 

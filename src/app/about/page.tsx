@@ -113,7 +113,7 @@ export default function About() {
               <h3 className="text-xl font-bold">Privacy First</h3>
               <p className="text-muted-foreground leading-relaxed">
                 Ordinary editing and document storage happen in your browser.
-                Optional AI sends chosen text to Google Gemini, share links
+                AI sends your selection to Google Gemini. If nothing is selected, it sends the whole document. Share links
                 contain document content, and remote images can make network
                 requests. Export backups of important work.
               </p>
