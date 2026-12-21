@@ -713,7 +713,9 @@ Distributed under the MIT License. See \`LICENSE\` for more information.
 
 ## Contact
 
-Your Name - [@twitter](https://twitter.com/username) - email@example.com
+Your Name - [GitHub profile](https://github.com/username)
+
+[Report a bug](https://github.com/username/project-name/issues/new)
 
 Project Link: [https://github.com/username/project-name](https://github.com/username/project-name)`}
             </pre>
