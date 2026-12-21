@@ -43,3 +43,21 @@ test.describe("Server-rendered editorial content", () => {
     for (const slug of [...legacySlugs, ...newSlugs]) await expect(page.locator(`main a[href="/guides/${slug}"]`).first()).toBeVisible();
   });
 });
+
+for (const [slug, sample] of [
+  ["github-flavored-markdown", "reader@example.com"],
+  ["readme-best-practices", "[Report a bug](https://github.com/username/project-name/issues/new)"],
+]) {
+  test(`${slug} keeps examples intact through hydration`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    const response = await page.goto(`/guides/${slug}`);
+    expect(response?.status()).toBe(200);
+    // Check the HTML served before hydration, including Cloudflare's rewrite markers.
+    const html = (await response!.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    expect(html).not.toMatch(/__cf_email__|cdn-cgi\/l\/email-protection|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("main article").first()).toContainText(sample);
+    expect(errors.filter(message => /hydration|hydrating|React error #418/i.test(message))).toEqual([]);
+  });
+}

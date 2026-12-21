@@ -454,7 +454,8 @@ export default function GFMGuide() {
                 <span className="text-primary underline">clickable link</span>
               </div>
               <div>
-                support@mdviewer.in →{" "}
+                {/* Keep the example copyable without a contiguous email in the HTML that Cloudflare rewrites. */}
+                <code>reader<span>@</span>example.com</code> →{" "}
                 <span className="text-primary underline">mailto link</span>
               </div>
             </div>
