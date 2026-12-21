@@ -1,8 +1,11 @@
+import { editorialDate } from "@/lib/editorial";
 import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
+
+const updated = editorialDate("/guides/technical-documentation");
 
 export const metadata: Metadata = pageMetadata({
   title: "Writing Technical Documentation in Markdown",
@@ -36,7 +39,7 @@ export default function TechnicalDocumentationGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        dateModified: "2026-12-05",
+        dateModified: updated,
         mainEntityOfPage: "https://www.mdviewer.in/guides/technical-documentation",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -72,7 +75,7 @@ export default function TechnicalDocumentationGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle updated={updated} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -108,6 +111,17 @@ export default function TechnicalDocumentationGuide() {
             approach used by GitHub, Microsoft, and leading tech companies.
           </p>
         </header>
+
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Document a reproducible MDViewer export</h2>
+          <p className="leading-relaxed text-muted-foreground">Imagine a teammate needs a release note that can go into the company website. “Export the document” leaves two plausible choices. The editor can produce a styled reading copy, while the converter can supply a fragment for an existing page. Write the acceptance check first. The CMS must receive one level-two heading and a working link without a second page shell.</p>
+          <p className="leading-relaxed text-muted-foreground">Open the Markdown to HTML converter, leave Full HTML document off and replace the sample with this fixture.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"## Version 2.1\n\n[Read the tutorial](https://www.mdviewer.in/markdown-tutorial)"}</code></pre>
+          <p className="leading-relaxed text-muted-foreground">Copy HTML and inspect the result in a text editor. Whitespace can vary. Compare the element names, link text and destination with this expected fragment.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"<h2>Version 2.1</h2>\n<p><a href=\"https://www.mdviewer.in/markdown-tutorial\">Read the tutorial</a></p>"}</code></pre>
+          <p className="leading-relaxed text-muted-foreground">Now enable Full HTML document and compare the output. A page wrapper tells the next maintainer exactly which setting to check if a second document appears inside a CMS block. If the fragment looks correct before pasting but the link disappears after saving, compare the saved block with the original fragment before investigating the converter.</p>
+          <Link className="inline-block text-primary underline" href="/markdown-to-html">Run the export check</Link>
+        </section>
 
         {/* Why Docs Matter */}
         <section className="space-y-6">

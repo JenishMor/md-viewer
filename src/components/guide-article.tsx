@@ -13,7 +13,7 @@ function textOf(node: ReactNode): string {
 }
 
 /** Adds server-rendered navigation to the existing hand-authored guides. */
-export function GuideArticle({ children, relatedSlugs = ["export-markdown-to-pdf-and-html", "troubleshooting-markdown-rendering-differences", "technical-rfcs-engineering-docs-markdown"], ...props }: HTMLAttributes<HTMLElement> & { relatedSlugs?: string[] }) {
+export function GuideArticle({ children, updated = CONTENT_UPDATED, relatedSlugs = ["export-markdown-to-pdf-and-html", "troubleshooting-markdown-rendering-differences", "technical-rfcs-engineering-docs-markdown"], ...props }: HTMLAttributes<HTMLElement> & { relatedSlugs?: string[]; updated?: string }) {
   const headings: { id: string; title: string }[] = [];
   function annotate(nodes: ReactNode): ReactNode {
     return Children.map(nodes, node => {
@@ -30,7 +30,7 @@ export function GuideArticle({ children, relatedSlugs = ["export-markdown-to-pdf
   }
   const content = annotate(children);
   const navigation = <div key="guide-navigation" className="space-y-6">
-    <AuthorByline text={textOf(children)} updated={CONTENT_UPDATED} />
+    <AuthorByline text={textOf(children)} updated={updated} />
     <nav aria-label="Table of contents" className="rounded-xl border p-5"><p className="font-semibold mb-3">In this guide</p><ol className="list-decimal pl-5 space-y-2">{headings.map(h => <li key={h.id}><a className="text-primary hover:underline" href={`#${h.id}`}>{h.title}</a></li>)}</ol></nav>
   </div>;
   return <article {...props}>

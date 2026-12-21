@@ -1,8 +1,11 @@
+import { editorialDate } from "@/lib/editorial";
 import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
+
+const updated = editorialDate("/guides/readme-best-practices");
 
 export const metadata: Metadata = pageMetadata({
   title: "How to Write a Good README (With Examples)",
@@ -37,7 +40,7 @@ export default function ReadmeBestPracticesGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        dateModified: "2026-12-05",
+        dateModified: updated,
         mainEntityOfPage: "https://www.mdviewer.in/guides/readme-best-practices",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -73,7 +76,7 @@ export default function ReadmeBestPracticesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle updated={updated} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -112,6 +115,15 @@ export default function ReadmeBestPracticesGuide() {
 
         {/* Table of Contents */}
 
+
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">A first-run README for MDViewer</h2>
+          <p className="leading-relaxed text-muted-foreground">The MDViewer repository gives a useful test for a README. A contributor should be able to clone the project and verify the editor without first creating an AI account. Put the first successful preview ahead of optional integrations.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"## Run MDViewer locally\n\nInstall Node.js and npm, then run these commands.\n\n```sh\ngit clone https://github.com/JenishMor/md-viewer.git\ncd md-viewer\nnpm ci\nnpm run dev\n```\n\nOpen the local URL printed by Next.js. In Markdown mode,\ntype `## First preview` and check for a level-two heading.\nAI assistance is optional for this check."}</code></pre>
+          <p className="leading-relaxed text-muted-foreground">The terminal URL matters because another app may already occupy port 3000. The heading check exercises both the input and the renderer. A screenshot of a running server would verify only that a process started.</p>
+          <p className="leading-relaxed text-muted-foreground">For a documentation pull request, ask a reviewer to follow the block from a clean clone. Record the Node version and first failing command in the review. If installation fails before the server starts, troubleshoot the runtime and lockfile before changing editor settings.</p>
+          <Link className="inline-block text-primary underline" href="https://github.com/JenishMor/md-viewer">Compare the example with the MDViewer repository</Link>
+        </section>
 
         {/* Why README Matters */}
         <section id="why-readme-matters" className="space-y-6 scroll-mt-20">

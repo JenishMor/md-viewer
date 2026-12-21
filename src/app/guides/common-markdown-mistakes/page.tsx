@@ -1,8 +1,11 @@
+import { editorialDate } from "@/lib/editorial";
 import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
+
+const updated = editorialDate("/guides/common-markdown-mistakes");
 
 export const metadata: Metadata = pageMetadata({
   title: "Common Markdown Mistakes and How to Fix Them",
@@ -36,7 +39,7 @@ export default function CommonMarkdownMistakesGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        dateModified: "2026-12-05",
+        dateModified: updated,
         mainEntityOfPage: "https://www.mdviewer.in/guides/common-markdown-mistakes",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -72,7 +75,7 @@ export default function CommonMarkdownMistakesGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle updated={updated} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -107,6 +110,27 @@ export default function CommonMarkdownMistakesGuide() {
             the most common formatting issues.
           </p>
         </header>
+
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">See how one missing space changes a heading</h2>
+          <p className="leading-relaxed text-muted-foreground">Paste these two lines into the editor. They look almost identical in a source review. Inspect the preview and compare the two elements.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"##Release notes\n\n## Release notes"}</code></pre>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border p-4">
+              <strong>Before · paragraph</strong>
+              <p className="mt-2">##Release notes</p>
+              <code>{"<p>##Release notes</p>"}</code>
+            </div>
+            <div className="rounded-xl border p-4">
+              <strong>After · heading</strong>
+              <p className="mt-2 text-xl font-bold">Release notes</p>
+              <code>{"<h2>Release notes</h2>"}</code>
+            </div>
+          </div>
+          <p className="leading-relaxed text-muted-foreground">The first line begins with two literal hash marks because the opening sequence needs a space or tab before the heading text. The second creates a level-two heading. Making the first line bold would change its appearance while leaving it out of a heading-based table of contents.</p>
+          <p className="leading-relaxed text-muted-foreground">If neither line becomes a heading, look above them for an opening code fence. Close the fence on its own line and check again. Inside a code block both strings are supposed to stay literal.</p>
+          <Link className="inline-block text-primary underline" href="/markdown-to-html">Check the paragraph and heading tags</Link>
+        </section>
 
         {/* Mistakes List */}
         <section className="space-y-10">
