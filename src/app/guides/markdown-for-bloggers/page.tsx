@@ -1,8 +1,11 @@
+import { editorialDate } from "@/lib/editorial";
 import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
+
+const updated = editorialDate("/guides/markdown-for-bloggers");
 
 export const metadata: Metadata = pageMetadata({
   title: "Markdown for Bloggers: Draft to Published Post",
@@ -36,7 +39,7 @@ export default function MarkdownForBloggersGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        dateModified: "2026-12-05",
+        dateModified: updated,
         mainEntityOfPage: "https://www.mdviewer.in/guides/markdown-for-bloggers",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -72,7 +75,7 @@ export default function MarkdownForBloggersGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle updated={updated} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -108,6 +111,17 @@ export default function MarkdownForBloggersGuide() {
             faster and publish smarter.
           </p>
         </header>
+
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Publish a field note without breaking its links</h2>
+          <p className="leading-relaxed text-muted-foreground">Suppose your draft lives at /drafts/july/ and will move to /blog/coffee/ on publication. You want readers to download a recipe stored at /recipes/cold-brew.pdf. The following short draft uses illustrative paths.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"## Cold brew for two\n\nMix 60 g of coarse coffee with 600 ml of cold water.\n\n[Download the recipe](recipe.pdf)"}</code></pre>
+          <p className="leading-relaxed text-muted-foreground">In the draft preview the link points to /drafts/july/recipe.pdf. After publication the same source points to /blog/coffee/recipe.pdf. Both links miss the file. Change the source before converting it.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"[Download the recipe](/recipes/cold-brew.pdf)"}</code></pre>
+          <p className="leading-relaxed text-muted-foreground">This works when the PDF and article share a host. For an email edition, use the complete HTTPS address on your publishing domain. A newsletter reader has no reliable base URL for a relative link.</p>
+          <p className="leading-relaxed text-muted-foreground">Let the CMS supply the article title. Paste the converted fragment into an HTML block and reopen the saved draft. Check the heading level, then open the recipe in a signed-out browser. A login prompt means the asset permissions still need work even if your own preview succeeded.</p>
+          <Link className="inline-block text-primary underline" href="/markdown-to-html">Convert the sample draft</Link>
+        </section>
 
         {/* Why Bloggers Love Markdown */}
         <section className="space-y-6">

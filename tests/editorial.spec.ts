@@ -30,7 +30,11 @@ test.describe("Server-rendered editorial content", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Try a Markdown file with a real review checklist" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Does optional AI assistance stay on my device?" })).toBeVisible();
+    await expect(page.getByText("Open the table example", { exact: true })).toBeVisible();
+    await expect(page.getByText("Move release notes into a CMS")).toHaveCount(0);
     await page.goto("/markdown-to-html");
+    await expect(page.getByText("Move release notes into a CMS")).toBeVisible();
+    await expect(page.getByText("Open the table example", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Convert a release checklist and inspect its HTML" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Which export should I use for diagrams and equations?" })).toBeVisible();
   });

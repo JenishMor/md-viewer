@@ -1,9 +1,12 @@
+import { editorialDate } from "@/lib/editorial";
 import { GuideArticle } from "@/components/guide-article";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
 import { ExampleLink } from "@/components/example-link";
+
+const updated = editorialDate("/guides/github-flavored-markdown");
 
 export const metadata: Metadata = pageMetadata({
   title: "GitHub Flavored Markdown (GFM): Complete Guide",
@@ -37,7 +40,7 @@ export default function GFMGuide() {
             url: "https://www.mdviewer.in/md-logo.png",
           },
         },
-        dateModified: "2026-12-05",
+        dateModified: updated,
         mainEntityOfPage: "https://www.mdviewer.in/guides/github-flavored-markdown",
         image: "https://www.mdviewer.in/md-logo.png",
       },
@@ -73,7 +76,7 @@ export default function GFMGuide() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideArticle relatedSlugs={["markdown-footnotes-task-lists-callouts", "troubleshooting-markdown-rendering-differences", "export-markdown-to-pdf-and-html"]} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
+      <GuideArticle updated={updated} relatedSlugs={["markdown-footnotes-task-lists-callouts", "troubleshooting-markdown-rendering-differences", "export-markdown-to-pdf-and-html"]} className="max-w-4xl mx-auto py-12 px-4 space-y-12 w-full min-w-0 break-words">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -117,6 +120,25 @@ export default function GFMGuide() {
 
         {/* Table of Contents */}
 
+
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Compare the same source across renderers</h2>
+          <p className="leading-relaxed text-muted-foreground">Use a project checklist as a portability test. Preview it in MDViewer, convert it to HTML, then preview a draft README on GitHub. Compare what readers can understand even when the styling changes.</p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"- [x] Build the package\n- [ ] Review issue #42\n\n~~Friday~~ Monday"}</code></pre>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <caption className="pb-2 text-left">Expected behavior for the sample checklist</caption>
+              <thead><tr><th scope="col">Source</th><th scope="col">GitHub README</th><th scope="col">MDViewer preview</th><th scope="col">HTML fragment</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" className="p-2">[x]</th><td>Checked task</td><td>Checked task</td><td>Checked input</td></tr>
+                <tr><th scope="row" className="p-2">#42</th><td>Use a full link in a README</td><td>Plain text</td><td>Plain text</td></tr>
+                <tr><th scope="row" className="p-2">~~Friday~~</th><td>Struck through</td><td>Struck through</td><td><code>{"<del>Friday</del>"}</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="leading-relaxed text-muted-foreground">If the issue is essential, replace #42 with a Markdown link to the full issue URL. Keep a short explanation beside the link so a reader of a downloaded copy can still understand what blocks the release.</p>
+          <Link className="inline-block text-primary underline" href="/markdown-to-html">Inspect the generated markup</Link>
+        </section>
 
         {/* What is GFM */}
         <section id="what-is-gfm" className="space-y-6 scroll-mt-20">

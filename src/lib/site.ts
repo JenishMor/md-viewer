@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTENT_UPDATED } from "@/lib/editorial";
+import { editorialDate } from "@/lib/editorial";
 
 /** Canonical origin. The apex domain redirects here, so every absolute URL must use it. */
 export const SITE_URL = "https://www.mdviewer.in";
@@ -27,7 +27,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly"
 
 export const ROUTES = STATIC_ROUTES.map(route => ({
   ...route,
-  lastModified: route.path === "/markdown-tutorial" ? route.lastModified : CONTENT_UPDATED,
+  lastModified: route.path === "/markdown-tutorial" ? route.lastModified : editorialDate(route.path),
 }));
 
 interface PageMetadataInput {
