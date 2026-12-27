@@ -7,10 +7,13 @@ import Link from "next/link";
 
 const updated = editorialDate("/guides/readme-best-practices");
 
+const title = "How to Write a README for GitHub with Examples";
+const description =
+  "Create a README.md file with a short example and a GitHub README template. Learn what to include, how to test setup steps and when to use README.txt.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "How to Write a Good README (With Examples)",
-  description:
-    "Write README files people actually read: recommended structure, essential sections, badges, screenshots and copy-ready Markdown examples for GitHub projects.",
+  title,
+  description,
   path: "/guides/readme-best-practices",
   type: "article",
 });
@@ -21,10 +24,8 @@ export default function ReadmeBestPracticesGuide() {
     "@graph": [
       {
         "@type": "Article",
-        headline:
-          "How to Write Perfect README Files: A Developer's Complete Guide",
-        description:
-          "Master the art of README writing for GitHub. Learn structure, essential sections, badges, screenshots, and real examples that make your projects stand out and attract contributors.",
+        headline: title,
+        description,
         author: {
           "@type": "Person",
           name: "Jenish Mor",
@@ -103,18 +104,32 @@ export default function ReadmeBestPracticesGuide() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-            How to Write Perfect README Files: A Developer's Complete Guide
+            {title}
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Your README is often the first thing people see when they discover
-            your project. Learn how to write a README that clearly communicates
-            your project's value, helps users get started quickly, and attracts
-            contributors.
+            A README is the first guide to your project. Tell readers what
+            they can do with it, show the shortest path to a working result,
+            and explain how to check that it worked.
           </p>
         </header>
 
-        {/* Table of Contents */}
-
+        <section id="readme-example" className="space-y-4 scroll-mt-20">
+          <h2 className="text-2xl font-bold">A short README.md example</h2>
+          <p>
+            This example documents a folder of static web pages. It gives a
+            reader one command, the expected result and a way to stop the
+            preview. For a larger project, jump to the{" "}
+            <a href="#complete-template" className="text-primary underline">GitHub README template</a>.
+          </p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"# Local Docs\n\nPreview a folder of HTML files in a browser before publishing them.\n\n## Getting started\n\nInstall Python 3. From a folder containing a public index.html file, run:\n\n```sh\npython3 -m http.server 8000 --bind 127.0.0.1\n```\n\nOpen [the local preview](http://127.0.0.1:8000/).\nYou should see the contents of index.html. Press Ctrl+C to stop the server."}</code></pre>
+          <p>
+            Try it in an empty folder with a single <code>index.html</code>{" "}
+            containing <code>{"<h1>Preview works</h1>"}</code>. On Windows,
+            use <code>py -3</code> in place of <code>python3</code> if you use
+            the Python launcher. A directory listing means the server is
+            running but cannot find the index file in that folder.
+          </p>
+        </section>
 
         <section className="space-y-5">
           <h2 className="text-2xl font-bold">A first-run README for MDViewer</h2>
@@ -625,20 +640,15 @@ export default function ReadmeBestPracticesGuide() {
         <section id="complete-template" className="space-y-6 scroll-mt-20">
           <h2 className="text-3xl font-bold">Complete README Template</h2>
           <p className="text-lg text-muted-foreground">
-            Here's a complete, copy-paste-ready README template that
-            incorporates all the best practices we've discussed:
+            Adapt this template to your repository. Replace the sample commands,
+            links and contact details. Remove sections that do not apply.
+            Only add a build badge if it reports the actual build status.
           </p>
           <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-6 border font-mono text-sm overflow-x-auto max-h-[600px] overflow-y-auto">
             <pre className="whitespace-pre-wrap text-xs">
               {`# Project Name
 
-> One-line description of what your project does and why it's awesome.
-
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Version](https://img.shields.io/badge/version-1.0.0-orange)
-
-![Demo Screenshot](./docs/demo.png)
+Describe who uses this project and what they can accomplish in one sentence.
 
 ## Table of Contents
 
@@ -709,7 +719,7 @@ Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTIN
 
 ## License
 
-Distributed under the MIT License. See \`LICENSE\` for more information.
+Name the actual project license and link to its file, if available.
 
 ## Contact
 
@@ -720,6 +730,32 @@ Your Name - [GitHub profile](https://github.com/username)
 Project Link: [https://github.com/username/project-name](https://github.com/username/project-name)`}
             </pre>
           </div>
+        </section>
+
+        <section id="readme-faq" className="space-y-4 scroll-mt-20">
+          <h2 className="text-2xl font-bold">README file FAQ</h2>
+          <h3 className="text-xl font-semibold">How do I create a README file on GitHub?</h3>
+          <p>
+            At the repository root, choose Add file → Create new file.
+            Name it <code>README.md</code>, write a heading and a short
+            example, then select Preview. Commit the file to a branch and
+            open a pull request. If a README already exists, edit that file.
+          </p>
+          <h3 className="text-xl font-semibold">Should I use README.md or README.txt?</h3>
+          <p>
+            Choose <code>README.md</code> for GitHub to render headings,
+            links and code blocks. Use <code>README.txt</code> for plain
+            text instructions bundled with a download. For example, write
+            out a support URL in full so it works in a basic text editor.
+          </p>
+          <h3 className="text-xl font-semibold">How do I check my README before publishing?</h3>
+          <p>
+            Follow the setup steps in a fresh checkout. Compare the result
+            with the example, then open each relative link on the same
+            branch. If a command appears as a paragraph, check the code
+            fences in the{" "}
+            <Link className="text-primary underline" href="/guides/common-markdown-mistakes">Markdown troubleshooting guide</Link>.
+          </p>
         </section>
 
         {/* CTA Section */}
