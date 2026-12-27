@@ -97,11 +97,11 @@ const resources = [
 const faqs = [
   {
     q: "What is a Markdown viewer?",
-    a: "A Markdown viewer renders a .md file as formatted text — headings, lists, links, tables and code — instead of showing the raw syntax. MDViewer is a viewer and an editor: you can read a file and change it with a side-by-side preview.",
+    a: "A Markdown viewer (also called an MD viewer) shows how a .md file looks when formatted. For example, type “## Installation” on a new line and the preview shows “Installation” as a second-level heading.",
   },
   {
     q: "How do I open a .md file online?",
-    a: "Click Open file above the editor or drag the file onto it. The file is read by your browser and opens as a new document, so your existing work isn't replaced.",
+    a: "Choose Open file or drag a .md, .markdown or .txt file onto the editor. Your browser opens it in a new document without replacing your current work. You can read the formatted preview without installing an app.",
   },
   {
     q: "Is MDViewer free?",
@@ -117,7 +117,8 @@ const faqs = [
   },
   {
     q: "Can I convert Markdown to PDF or HTML?",
-    a: "Yes. Use Export to download a standalone HTML file or open your browser's print dialog and choose Save as PDF. The Markdown to HTML converter gives you the raw HTML source.",
+    href: "/markdown-to-html",
+    a: "Yes. Use Export to download a standalone HTML file or open your browser's print dialog and choose Save as PDF.",
   },
 ];
 
@@ -200,10 +201,15 @@ export function HomeContent() {
           Frequently asked questions
         </h2>
         <div className="divide-y divide-border rounded-xl border border-border bg-card">
-          {faqs.map(({ q, a }) => (
+          {faqs.map(({ q, a, href }) => (
             <div key={q} className="space-y-2 p-6">
               <h3 className="text-lg font-semibold">{q}</h3>
               <p className="text-muted-foreground leading-relaxed">{a}</p>
+              {href && (
+                <Link href={href} className="inline-block text-primary underline underline-offset-4">
+                  Copy HTML source with the Markdown to HTML converter
+                </Link>
+              )}
             </div>
           ))}
         </div>
