@@ -705,12 +705,12 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
       {/* Hero / Crawlable Intro */}
       <section className="text-center max-w-3xl mx-auto mb-6">
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
-          Online Markdown Viewer &amp; Editor
+          Free Online Markdown Viewer &amp; Editor
         </h1>
         <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-          Open, edit and preview Markdown files instantly — with GitHub
-          Flavored Markdown, diagrams and math. Free, no sign-up, with local
-          editing and autosave. AI sends your selection or, if none, the whole document to Google Gemini;
+          Open a .md file or paste Markdown to preview tables, task lists,
+          diagrams and math as you edit. No account required. Your browser
+          saves edits locally. AI sends your selection or, if none, the whole document to Google Gemini;
           share links contain your document.
         </p>
         <a href="#try-markdown-examples" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">
