@@ -735,7 +735,7 @@ Project Link: [https://github.com/username/project-name](https://github.com/user
               href="/"
               className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 text-base font-medium text-primary-foreground shadow-lg transition-all hover:bg-primary/90 hover:shadow-xl"
             >
-              Open Editor
+              Preview your README
             </Link>
             <Link
               href="/guides"
