@@ -10,6 +10,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  // Keep the editor's first load focused on the document. Other routes use Next's default.
+  const prefetchNav = pathname === "/" ? false : undefined;
 
   const closeMobileMenu = useCallback(() => {
     setMobileMenuOpen(false);
@@ -44,24 +46,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               <Link
                 href="/guides"
+                prefetch={prefetchNav}
                 className={`text-sm font-medium transition-colors ${pathname === "/guides" || pathname.startsWith("/guides/") ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 Guides
               </Link>
               <Link
                 href="/markdown-tutorial"
+                prefetch={prefetchNav}
                 className={`text-sm font-medium transition-colors ${pathname === "/markdown-tutorial" ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 Tutorial
               </Link>
               <Link
                 href="/about"
+                prefetch={prefetchNav}
                 className={`text-sm font-medium transition-colors ${pathname === "/about" ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 About
               </Link>
               <Link
                 href="/contact"
+                prefetch={prefetchNav}
                 className={`text-sm font-medium transition-colors ${pathname === "/contact" ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 Contact

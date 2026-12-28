@@ -25,6 +25,8 @@ test("home navigation loads secondary routes on demand", async ({ page, isMobile
   });
   console.log("Cold home", info.project.name, JSON.stringify(stats), [...early]);
 
+  expect([...early]).toEqual([]);
+
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
   const nav = page.getByRole("navigation", { name: isMobile ? "Mobile navigation" : "Main navigation" });
   await nav.getByRole("link", { name: "Guides", exact: true }).click();
