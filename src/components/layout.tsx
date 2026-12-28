@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import logo from "../../public/md-logo.png";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -30,7 +31,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               {/* md-logo.png is 494×161; render it at its display size so only a small file is fetched. */}
               <Image
-                src="/md-logo.png"
+                src={logo}
                 alt="MDViewer"
                 width={123}
                 height={40}
@@ -145,7 +146,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
             <div className="sm:col-span-2 space-y-4">
               <Image
-                src="/md-logo.png"
+                src={logo}
                 alt="MDViewer"
                 width={110}
                 height={36}
