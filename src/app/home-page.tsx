@@ -17,7 +17,6 @@ import { DocumentTabs } from "@/components/document-tabs";
 import { useUndoRedo } from "@/lib/use-undo-redo";
 import { useDocuments } from "@/lib/use-documents";
 import { ZenMode } from "@/components/zen-mode";
-import { TemplateBuilder } from "@/components/template-builder";
 import {
   CommandPalette,
   type PaletteAction,
@@ -112,6 +111,11 @@ const Editor = dynamic(
 const Preview = dynamic(
   () => import("@/components/preview").then((mod) => mod.Preview),
   { ssr: false, loading: () => paneSkeleton },
+);
+
+const TemplateBuilder = dynamic(
+  () => import("@/components/template-builder").then((mod) => mod.TemplateBuilder),
+  { ssr: false },
 );
 
 const VisualEditor = dynamic(
