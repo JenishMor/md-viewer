@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
 
-const title = "Markdown vs Rich Text and Plain Text (.md, .rtf, .txt)";
+const title = "Markdown vs Rich Text vs Plain Text (MD, RTF, TXT)";
 const description =
   "Compare Markdown, rich text and plain text with one formatting example. Learn when to use MD, RTF or TXT and what changes when you convert a document.";
 
