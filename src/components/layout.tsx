@@ -28,6 +28,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Link
               href="/"
               className="flex items-center space-x-2"
+              prefetch={prefetchNav}
               aria-label="MDViewer Home"
             >
               {/* md-logo.png is 494×161; render it at its display size so only a small file is fetched. */}
