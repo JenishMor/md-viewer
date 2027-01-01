@@ -662,15 +662,15 @@ export default function GFMGuide() {
         <section className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 rounded-3xl p-8 md:p-12 border border-green-200 dark:border-green-800 text-center space-y-6">
           <h2 className="text-3xl font-bold">Practice GFM in Our Editor</h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            MDViewer fully supports GitHub Flavored Markdown. Try out tables,
-            task lists, and syntax highlighting with instant preview.
+            Preview tables, task lists and code blocks in MDViewer. Check the
+            final layout on GitHub before publishing.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               href="/"
               className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 text-base font-medium text-primary-foreground shadow-lg transition-all hover:bg-primary/90 hover:shadow-xl"
             >
-              Open Editor
+              Preview Markdown online
             </Link>
             <Link
               href="/guides"
