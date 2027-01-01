@@ -8,10 +8,13 @@ import { ExampleLink } from "@/components/example-link";
 
 const updated = editorialDate("/guides/github-flavored-markdown");
 
+const title = "GitHub Flavored Markdown (GFM) Syntax and Examples";
+const description =
+  "Compare GFM with CommonMark using a README example. Learn GitHub Markdown tables, task lists and strikethrough, and see how alerts render in other tools.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "GitHub Flavored Markdown (GFM): Complete Guide",
-  description:
-    "Learn GitHub Flavored Markdown tables, task lists, strikethrough and autolinks, plus GitHub-specific rendering features and portability limits.",
+  title,
+  description,
   path: "/guides/github-flavored-markdown",
   type: "article",
 });
@@ -22,9 +25,8 @@ export default function GFMGuide() {
     "@graph": [
       {
         "@type": "Article",
-        headline: "The Complete Guide to GitHub Flavored Markdown (GFM)",
-        description:
-          "Learn GFM tables, task lists, autolinks and strikethrough, alongside GitHub rendering features and portability limits.",
+        headline: title,
+        description,
         author: {
           "@type": "Person",
           name: "Jenish Mor",
@@ -103,13 +105,13 @@ export default function GFMGuide() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-            The Complete Guide to GitHub Flavored Markdown (GFM)
+            {title}
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            GitHub Flavored Markdown (GFM) extends standard Markdown with
-            features like tables, task lists and strikethrough. This guide
-            separates those extensions from additional GitHub rendering features
-            and explains what to check when moving between Markdown tools.
+            GitHub Flavored Markdown (GFM) extends CommonMark with tables,
+            task lists, strikethrough, extended autolinks and a filter for
+            certain HTML tags. Try the examples below to see what changes
+            when you open a GitHub README in another viewer.
           </p>
         </header>
         <div className="rounded-xl border p-5 space-y-3">
@@ -118,8 +120,25 @@ export default function GFMGuide() {
           <p className="text-sm text-muted-foreground">The <a href="https://github.github.com/gfm/" className="text-primary underline">formal GFM specification</a> defines its extensions. Features such as footnotes and math depend on the destination renderer and are not all part of that specification.</p>
         </div>
 
-        {/* Table of Contents */}
-
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold">CommonMark vs GFM in a README</h2>
+          <p>
+            Paste this release note into a Markdown preview. The heading works
+            in both formats. The checklist and table reveal which extensions
+            the preview supports.
+          </p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"## Release checks\n\n- [x] Run tests\n- [ ] Publish ~~beta~~ stable\n\n| Platform | Tests passed |\n| --- | ---: |\n| Linux | 24 |\n| Windows | 18 |"}</code></pre>
+          <p>
+            A plain CommonMark parser shows the brackets and tildes as text
+            and leaves the table as a paragraph. A GFM parser renders two
+            checkboxes, strikes out “beta” and right-aligns the test counts.
+            The colon at the right of <code>---:</code> sets that alignment.
+          </p>
+          <p>
+            For a longer example, see{" "}
+            <Link href="/guides/readme-best-practices" className="text-primary underline">how to structure a project README</Link>.
+          </p>
+        </section>
 
         <section className="space-y-5">
           <h2 className="text-2xl font-bold">Compare the same source across renderers</h2>
@@ -154,10 +173,9 @@ export default function GFMGuide() {
               pull requests, and README files on GitHub.
             </p>
             <p>
-              When you write Markdown on GitHub—whether in README files, issues,
-              comments, or wikis—you're using GFM. The same applies to GitLab,
-              which has adopted most GFM extensions, and many other platforms
-              like Discord, Notion, and Slack that support subsets of GFM.
+              GitHub also processes the rendered document. Features such as
+              issue links and mentions depend on repository context. A local
+              preview can show the same words without creating those links.
             </p>
           </div>
           <div className="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-6">
@@ -179,7 +197,7 @@ export default function GFMGuide() {
             </p>
           </div>
           <div className="space-y-4">
-            <h3 className="text-xl font-semibold">GFM Extensions Overview</h3>
+            <h3 className="text-xl font-semibold">GFM extensions and GitHub features</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="p-4 bg-card rounded-xl border">
                 <span className="font-medium">📊 Tables</span>
@@ -190,7 +208,7 @@ export default function GFMGuide() {
               <div className="p-4 bg-card rounded-xl border">
                 <span className="font-medium">☑️ Task Lists</span>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Interactive checkboxes for to-do items
+                  Checkboxes for to-do items
                 </p>
               </div>
               <div className="p-4 bg-card rounded-xl border">
@@ -328,7 +346,7 @@ export default function GFMGuide() {
           <h2 className="text-3xl font-bold">Task Lists (Checkboxes)</h2>
           <div className="prose prose-lg dark:prose-invert max-w-none space-y-4">
             <p>
-              Task lists are interactive checklists that use a simple syntax.
+              Task lists use a list marker followed by a checkbox marker.
               They're commonly used in issues, pull requests, and project
               documentation to track progress.
             </p>
@@ -656,6 +674,36 @@ export default function GFMGuide() {
               </ul>
             </div>
           </div>
+        </section>
+
+        <section id="gfm-faq" className="space-y-4 scroll-mt-20">
+          <h2 className="text-2xl font-bold">GitHub Markdown FAQ</h2>
+          <h3 className="text-xl font-semibold">Are GitHub alerts part of the GFM specification?</h3>
+          <p>
+            GitHub adds alert styling to a blockquote that starts with a marker
+            such as <code>[!NOTE]</code>. Put the marker on its own line and
+            start the next line with another <code>&gt;</code>.
+          </p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"> [!NOTE]\n> Save a copy of your configuration before upgrading."}</code></pre>
+          <p>
+            Alerts are a GitHub feature outside the formal GFM specification.
+            Other renderers may show the marker as ordinary quoted text.
+            Write the instruction so it makes sense without the icon or color.
+          </p>
+          <h3 className="text-xl font-semibold">Why does my GFM table appear as text?</h3>
+          <p>
+            Leave a blank line before the table and put the delimiter row
+            directly below the header. Both rows need the same number of
+            cells. See the{" "}
+            <a href="https://github.github.com/gfm/#tables-extension-" className="text-primary underline">GFM table rules</a>{" "}
+            for examples of how missing cells affect parsing.
+          </p>
+          <h3 className="text-xl font-semibold">Can I click a checkbox in a README?</h3>
+          <p>
+            Edit the README source and change <code>- [ ]</code> to{" "}
+            <code>- [x]</code> to record completion. A viewer can render a
+            checkbox without letting readers update the underlying file.
+          </p>
         </section>
 
         {/* CTA Section */}
