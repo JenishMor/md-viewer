@@ -7,10 +7,13 @@ import Link from "next/link";
 
 const updated = editorialDate("/guides/markdown-for-bloggers");
 
+const title = "Markdown for Bloggers: Choosing a Blog Platform";
+const description =
+  "Compare Markdown publishing on DEV, Medium, WordPress and static sites. Test a sample blog post and check headings, links and downloads before publishing.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "Markdown for Bloggers: Draft to Published Post",
-  description:
-    "How bloggers use Markdown to draft faster and publish to Dev.to, Medium, WordPress, Ghost and static site generators without reformatting.",
+  title,
+  description,
   path: "/guides/markdown-for-bloggers",
   type: "article",
 });
@@ -21,9 +24,8 @@ export default function MarkdownForBloggersGuide() {
     "@graph": [
       {
         "@type": "Article",
-        headline: "Markdown for Bloggers: From Draft to Published Post",
-        description:
-          "Learn how content creators use Markdown to write faster, format consistently, and publish to platforms like Dev.to, Medium, and WordPress.",
+        headline: title,
+        description,
         author: {
           "@type": "Person",
           name: "Jenish Mor",
@@ -102,13 +104,14 @@ export default function MarkdownForBloggersGuide() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-            Markdown for Bloggers: From Draft to Published Post
+            {title}
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Whether you write on Dev.to, Medium, your own WordPress site, or a
-            static site generator, Markdown can transform your blogging
-            workflow. Learn how top content creators use Markdown to write
-            faster and publish smarter.
+            Choose a Markdown blog platform by deciding where you want to edit
+            your next revision. For a hosted Markdown editor, try DEV. To keep
+            posts in Git, use a static site generator such as Hugo. If your
+            audience already reads on Medium or WordPress, test how the editor
+            handles a short draft before moving a whole post.
           </p>
         </header>
 
@@ -169,7 +172,7 @@ export default function MarkdownForBloggersGuide() {
 
         {/* Platform Guide */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-bold">Markdown on Popular Platforms</h2>
+          <h2 className="text-3xl font-bold">How to publish a Markdown blog post on each platform</h2>
 
           <div className="space-y-6">
             <div className="p-6 bg-card rounded-2xl border">
@@ -202,17 +205,17 @@ export default function MarkdownForBloggersGuide() {
                 <h3 className="text-xl font-bold">Medium</h3>
               </div>
               <p className="text-muted-foreground mb-4">
-                Medium doesn't support raw Markdown, but you can import Markdown
-                files. Use tools like <strong>markdown-to-medium</strong> or
-                import via their story editor.
+                Open the <Link href="/" className="text-primary underline">Markdown preview</Link>,
+                select the rendered article and paste it into a new Medium story.
+                Keep the original .md file for future edits.
               </p>
               <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3 text-sm">
                 <strong className="text-amber-800 dark:text-amber-200">
                   💡 Tip:
                 </strong>{" "}
                 <span className="text-amber-700 dark:text-amber-300">
-                  Draft in Markdown, then paste into Medium's editor. Most basic
-                  formatting converts automatically.
+                  Check the first subheading and follow a link in preview.
+                  If the heading became a paragraph, reapply the heading style in Medium.
                 </span>
               </div>
             </div>
@@ -225,9 +228,10 @@ export default function MarkdownForBloggersGuide() {
                 <h3 className="text-xl font-bold">WordPress</h3>
               </div>
               <p className="text-muted-foreground mb-4">
-                WordPress supports Markdown in Gutenberg blocks. Add a "Code" or
-                "Markdown" block, or use plugins like{" "}
-                <strong>WP-Markdown</strong> for full support.
+                Use a Markdown block if your installation provides one.
+                A Code block displays the source literally. If you only have
+                a Custom HTML block, convert the draft to HTML first and
+                paste the article fragment there. Preview the saved post.
               </p>
             </div>
 
@@ -321,7 +325,7 @@ draft: false
               <div>
                 <h3 className="font-semibold">Publish to Platform</h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Copy to Dev.to, import to Medium, or push to your static site.
+                  Copy to Dev.to, paste rendered text into Medium, or push to your static site.
                   Your Markdown is ready.
                 </p>
               </div>
@@ -378,6 +382,23 @@ draft: false
               </p>
             </div>
           </div>
+        </section>
+
+        <section className="space-y-5">
+          <h2 className="text-3xl font-bold">Markdown blogging FAQ</h2>
+          <h3 className="text-xl font-bold">Should my draft include the blog title?</h3>
+          <p>
+            If the theme renders the title as an H1, enter it in the title field
+            and start sections with ##. For a standalone page without a title
+            field, add a single # heading above the introduction.
+          </p>
+          <h3 className="text-xl font-bold">Why does my published post show YAML at the top?</h3>
+          <p>
+            Some editors treat front matter as ordinary text. Move the title,
+            date and tags into the publishing form, then paste only the body
+            below the closing <code>---</code> line. Keep the metadata in your
+            source file if your static site uses it.
+          </p>
         </section>
 
         {/* CTA Section */}
