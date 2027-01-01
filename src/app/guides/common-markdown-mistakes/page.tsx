@@ -7,10 +7,13 @@ import Link from "next/link";
 
 const updated = editorialDate("/guides/common-markdown-mistakes");
 
+const title = "Common Markdown Mistakes and Fixes with Examples";
+const description =
+  "Fix Markdown headings, list indentation, broken links and special characters with before-and-after examples. Learn why code gets cut off in PDF exports.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "Common Markdown Mistakes and How to Fix Them",
-  description:
-    "The Markdown formatting mistakes that break lists, headings, code blocks, links and tables, and the exact syntax that fixes each one.",
+  title,
+  description,
   path: "/guides/common-markdown-mistakes",
   type: "article",
 });
@@ -21,9 +24,8 @@ export default function CommonMarkdownMistakesGuide() {
     "@graph": [
       {
         "@type": "Article",
-        headline: "Common Markdown Mistakes and How to Avoid Them",
-        description:
-          "Avoid frustrating formatting issues with this guide to the most common Markdown mistakes developers make. Learn proper syntax, spacing, and escape techniques.",
+        headline: title,
+        description,
         author: {
           "@type": "Person",
           name: "Jenish Mor",
@@ -102,12 +104,12 @@ export default function CommonMarkdownMistakesGuide() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-            Common Markdown Mistakes and How to Avoid Them
+            {title}
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Markdown is simple, but there are subtle gotchas that trip up
-            beginners and experienced users alike. Learn to recognize and fix
-            the most common formatting issues.
+            If your Markdown looks wrong, compare the source, the preview and
+            the exported file. Start with the first place where they differ.
+            Test one change at a time in a copy of your document.
           </p>
         </header>
 
@@ -141,11 +143,10 @@ export default function CommonMarkdownMistakesGuide() {
                 1
               </div>
               <div className="space-y-3 flex-1">
-                <h2 className="text-2xl font-bold">Forgetting Blank Lines</h2>
+                <h2 className="text-2xl font-bold">When two paragraphs run together</h2>
                 <p className="text-muted-foreground">
-                  Markdown often requires blank lines between different
-                  elements. Without them, content can render incorrectly or
-                  merge together unexpectedly.
+                  A single newline usually leaves both lines in one paragraph.
+                  To make two paragraphs, separate them with an empty line.
                 </p>
                 <div className="grid lg:grid-cols-2 gap-4">
                   <div className="bg-red-50 dark:bg-red-950/30 rounded-xl p-4 border border-red-200 dark:border-red-800">
@@ -153,10 +154,7 @@ export default function CommonMarkdownMistakesGuide() {
                       ❌ INCORRECT
                     </div>
                     <div className="font-mono text-sm">
-                      <div># Heading</div>
-                      <div>Some paragraph text</div>
-                      <div>- List item 1</div>
-                      <div>- List item 2</div>
+                      <pre className="whitespace-pre-wrap">{"Install the app.\nRun the tests."}</pre>
                     </div>
                   </div>
                   <div className="bg-green-50 dark:bg-green-950/30 rounded-xl p-4 border border-green-200 dark:border-green-800">
@@ -164,12 +162,7 @@ export default function CommonMarkdownMistakesGuide() {
                       ✅ CORRECT
                     </div>
                     <div className="font-mono text-sm">
-                      <div># Heading</div>
-                      <div className="text-muted-foreground">(blank line)</div>
-                      <div>Some paragraph text</div>
-                      <div className="text-muted-foreground">(blank line)</div>
-                      <div>- List item 1</div>
-                      <div>- List item 2</div>
+                      <pre className="whitespace-pre-wrap">{"Install the app.\n\nRun the tests."}</pre>
                     </div>
                   </div>
                 </div>
@@ -239,9 +232,10 @@ export default function CommonMarkdownMistakesGuide() {
                   Inconsistent List Indentation
                 </h2>
                 <p className="text-muted-foreground">
-                  Nested lists require consistent indentation (usually 2 or 4
-                  spaces). Mixing tabs and spaces or using inconsistent
-                  indentation breaks the hierarchy.
+                  Align the child marker with the first letter of the parent
+                  text. For <code>- Item</code> use two spaces. For{" "}
+                  <code>10. Item</code> use four. Use spaces so you can see
+                  where each level starts.
                 </p>
                 <div className="grid lg:grid-cols-2 gap-4">
                   <div className="bg-red-50 dark:bg-red-950/30 rounded-xl p-4 border border-red-200 dark:border-red-800">
@@ -289,7 +283,7 @@ export default function CommonMarkdownMistakesGuide() {
                     </div>
                     <div className="font-mono text-sm space-y-1">
                       <div>(Click here)[https://example.com]</div>
-                      <div>[Click here](example.com)</div>
+                      <div>[Click here] (https://example.com)</div>
                     </div>
                   </div>
                   <div className="bg-green-50 dark:bg-green-950/30 rounded-xl p-4 border border-green-200 dark:border-green-800">
@@ -325,14 +319,15 @@ export default function CommonMarkdownMistakesGuide() {
                   Not Escaping Special Characters
                 </h2>
                 <p className="text-muted-foreground">
-                  Characters like *, _, #, and ` have special meaning in
-                  Markdown. To display them literally, you need to escape them
-                  with a backslash.
+                  If asterisks turn text italic, put a backslash before each
+                  asterisk to show it literally. For a whole expression, wrap
+                  it in backticks instead. Inside inline code, backslashes
+                  remain visible.
                 </p>
                 <div className="grid lg:grid-cols-2 gap-4">
                   <div className="bg-red-50 dark:bg-red-950/30 rounded-xl p-4 border border-red-200 dark:border-red-800">
                     <div className="text-xs font-medium text-red-800 dark:text-red-200 mb-2">
-                      ❌ INCORRECT
+                      ITALIC TEXT
                     </div>
                     <div className="font-mono text-sm">
                       Use *asterisks* for emphasis
@@ -343,7 +338,7 @@ export default function CommonMarkdownMistakesGuide() {
                   </div>
                   <div className="bg-green-50 dark:bg-green-950/30 rounded-xl p-4 border border-green-200 dark:border-green-800">
                     <div className="text-xs font-medium text-green-800 dark:text-green-200 mb-2">
-                      ✅ CORRECT
+                      LITERAL ASTERISKS
                     </div>
                     <div className="font-mono text-sm">
                       Use \*asterisks\* for emphasis
@@ -365,7 +360,7 @@ export default function CommonMarkdownMistakesGuide() {
               </div>
               <div className="space-y-3 flex-1">
                 <h2 className="text-2xl font-bold">
-                  Code Blocks Without Language Specifier
+                  Why code blocks lack syntax highlighting
                 </h2>
                 <p className="text-muted-foreground">
                   While code blocks work without a language, adding the language
@@ -418,8 +413,7 @@ export default function CommonMarkdownMistakesGuide() {
                   </div>
                   <ul className="text-sm text-amber-700 dark:text-amber-300 space-y-1">
                     <li>
-                      • <strong>GitHub Flavored Markdown:</strong> Newlines
-                      create line breaks
+                      • <strong>GitHub:</strong> Comments can preserve single newlines that a README treats as soft breaks
                     </li>
                     <li>
                       • <strong>Standard Markdown:</strong> Need two trailing
@@ -434,6 +428,46 @@ export default function CommonMarkdownMistakesGuide() {
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="space-y-5">
+          <h2 className="text-2xl font-bold">Why does my Markdown look different after editing or exporting?</h2>
+          <h3 className="text-xl font-semibold">Why is the preview not updating?</h3>
+          <p>
+            In a new document, type <code>## Test</code> on its own line in the{" "}
+            <Link href="/" className="text-primary underline">Markdown editor</Link>.
+            If that heading renders, copy the affected paragraph into the test
+            document. If it works there, check the original for an unclosed
+            code fence or extra indentation above the paragraph. Download a
+            .md backup before reloading if edits appear to be missing.
+          </p>
+          <h3 className="text-xl font-semibold">Why does my table appear as plain text?</h3>
+          <p>
+            Leave a blank line above the table. Give the header and separator
+            the same number of cells. In this example the backslash keeps
+            the pipe inside the first cell.
+          </p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm"><code>{"| Choice | Meaning |\n| --- | --- |\n| A \\| B | Either option |"}</code></pre>
+          <p>
+            If the pipes still appear, check whether your destination supports{" "}
+            <Link href="/guides/markdown-tables-guide" className="text-primary underline">GitHub-style Markdown tables</Link>.
+          </p>
+          <h3 className="text-xl font-semibold">Why does the PDF cut off code blocks?</h3>
+          <p>
+            Compare the longest line in the browser with the print preview.
+            A scrollable code block can extend past the printable area.
+            Try landscape orientation or reduce the print scale. Check the
+            right edge of each page before saving. Avoid inserting line
+            breaks into commands that readers need to copy.
+          </p>
+          <h3 className="text-xl font-semibold">Why are special characters missing from the PDF?</h3>
+          <p>
+            If a symbol such as Ω appears in the preview but becomes a box
+            in the PDF, test a one-line document containing that symbol.
+            Try a print font with the required glyph if your exporter allows
+            it. If the source already shows the replacement character (U+FFFD), reopen the original with the
+            correct text encoding before exporting again.
+          </p>
         </section>
 
         {/* Quick Reference */}
@@ -451,7 +485,7 @@ export default function CommonMarkdownMistakesGuide() {
                 <tr className="border-b">
                   <td className="p-4">Heading not rendering</td>
                   <td className="p-4">
-                    Add space after # and blank line before/after
+                    Add a space after # and check for an open code fence
                   </td>
                 </tr>
                 <tr className="border-b">
@@ -463,17 +497,17 @@ export default function CommonMarkdownMistakesGuide() {
                 <tr className="border-b">
                   <td className="p-4">Link not clickable</td>
                   <td className="p-4">
-                    Check [text](url) order, include https://
+                    Use [text](url) with no gap. Use https:// for external sites
                   </td>
                 </tr>
                 <tr className="border-b">
                   <td className="p-4">Code block not formatted</td>
                   <td className="p-4">
-                    Use three backticks, add language specifier
+                    Close the opening fence. A language label is optional
                   </td>
                 </tr>
                 <tr className="border-b">
-                  <td className="p-4">Special character appearing</td>
+                  <td className="p-4">Punctuation triggers formatting</td>
                   <td className="p-4">Escape with backslash: \* \_ \#</td>
                 </tr>
                 <tr>
