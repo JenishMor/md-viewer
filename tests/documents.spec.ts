@@ -63,6 +63,74 @@ test.describe("Autosave", () => {
   });
 });
 
+test.describe("Multi-tab autosave", () => {
+  test("keeps both drafts and continues editing the conflict copy", async ({ page, context }) => {
+    await setMarkdown(page, "baseline");
+    await waitForSaved(page, "baseline");
+    const other = await context.newPage();
+    await other.goto("/");
+    await expect(other.locator("textarea")).toHaveValue("baseline");
+    await setMarkdown(page, "first tab");
+    await waitForSaved(page, "first tab");
+    await expect(other.getByText(/Another tab changed your documents/)).toBeVisible();
+    await setMarkdown(other, "second tab");
+    await expect(other.getByText(/competing edits are in a conflict copy/)).toBeVisible();
+    await setMarkdown(other, "second tab continued");
+    await waitForSaved(other, "second tab continued");
+    await other.reload();
+    await expect(other.locator("textarea")).toHaveValue("second tab continued");
+    await expect(other.locator("[data-tab-name]")).toHaveCount(2);
+    await other.locator('[data-tab-name="Untitled"]').click();
+    await expect(other.locator("textarea")).toHaveValue("first tab");
+  });
+
+  test("a stale pagehide preserves edits to different documents", async ({ page, context }) => {
+    await setMarkdown(page, "one initial");
+    await waitForSaved(page, "one initial");
+    const other = await context.newPage();
+    await other.goto("/");
+    await expect(other.locator("textarea")).toHaveValue("one initial");
+    await page.getByRole("button", { name: "New document" }).click();
+    await setMarkdown(page, "new document body");
+    await waitForSaved(page, "new document body");
+    await setMarkdown(other, "one updated");
+    await other.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    const contents = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("md-viewer-docs")!).map((d: { content: string }) => d.content));
+    expect(contents).toEqual(["one updated", "new document body"]);
+  });
+
+  test("simultaneous autosaves preserve both edits", async ({ page, context }) => {
+    await setMarkdown(page, "original");
+    await waitForSaved(page, "original");
+    const other = await context.newPage();
+    await other.goto("/");
+    await expect(other.locator("textarea")).toHaveValue("original");
+    await Promise.all([setMarkdown(page, "draft A"), setMarkdown(other, "draft B")]);
+    await expect.poll(() => page.evaluate(() =>
+      JSON.parse(localStorage.getItem("md-viewer-docs")!).map((d: { content: string }) => d.content).sort()
+    )).toEqual(["draft A", "draft B"]);
+  });
+
+  test("editing a deleted document creates a copy and preserves trash across reload", async ({ page, context }) => {
+    await setMarkdown(page, "before delete");
+    await waitForSaved(page, "before delete");
+    const other = await context.newPage();
+    await other.goto("/");
+    await expect(other.locator("textarea")).toHaveValue("before delete");
+    await page.getByRole("button", { name: "New document" }).click();
+    await page.getByRole("button", { name: "Delete Untitled", exact: true }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+    await page.waitForFunction(() => localStorage.getItem("md-viewer-trash")?.includes("before delete"));
+    await setMarkdown(other, "recovered edit");
+    await waitForSaved(other, "recovered edit");
+    await other.reload();
+    await expect(other.locator("textarea")).toHaveValue("recovered edit");
+    await other.getByRole("button", { name: /^Documents/ }).click();
+    await expect(other.locator('[data-trash-row="Untitled"]')).toBeVisible();
+  });
+});
+
 test.describe("Multiple local documents", () => {
   test("create, rename, duplicate, delete with confirmation, and restore", async ({ page }) => {
     await setMarkdown(page, "first document body");

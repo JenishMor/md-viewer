@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { mergeDocuments } from "./merge-documents";
 import {
   describeStorageFailure,
   isStorageAvailable,
@@ -52,6 +53,7 @@ function parseDocs(raw: string | null): MdDocument[] | null {
         name: typeof d.name === "string" && d.name ? d.name : "Untitled",
         content: d.content,
         updatedAt: typeof d.updatedAt === "number" ? d.updatedAt : Date.now(),
+        ...(typeof d.deletedAt === "number" ? { deletedAt: d.deletedAt } : {}),
       }));
   } catch {
     return null;
@@ -71,8 +73,11 @@ export function useDocuments(defaultContent: string) {
   const [trash, setTrash] = useState<TrashedDocument[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
   const [status, setStatus] = useState<SaveStatus>({ state: "idle" });
+  const [notice, setNotice] = useState("");
 
   const latest = useRef({ documents, activeId, trash });
+  const baseline = useRef({ documents, activeId, trash });
+  const stored = useRef<{ docs: string | null; trash: string | null }>({ docs: null, trash: null });
   useEffect(() => {
     latest.current = { documents, activeId, trash };
   });
@@ -85,18 +90,68 @@ export function useDocuments(defaultContent: string) {
       timer.current = null;
     }
     if (!dirty.current) return true;
-    const { documents, activeId, trash } = latest.current;
-    const result = safeSet(DOCS_KEY, JSON.stringify(documents));
+    const raw = safeGet(DOCS_KEY);
+    const rawTrash = safeGet(TRASH_KEY);
+    const stale = raw !== stored.current.docs || rawTrash !== stored.current.trash;
+    let next = latest.current;
+    let message = "";
+    if (stale) {
+      const saved = parseDocs(raw);
+      if (!saved?.length) {
+        setStatus({ state: "error", message: "Local documents were cleared or cannot be read. Download your edits before reloading." });
+        return false;
+      }
+      const merged = mergeDocuments(baseline.current, next, {
+        documents: saved, trash: parseTrash(rawTrash),
+      }, generateId);
+      message = merged.conflicts
+        ? "Another tab changed this workspace. Your competing edits are in a conflict copy in Documents."
+        : "Changes from another tab were included. Check Documents for the latest versions.";
+      if (merged.skippedDelete) message += " A newer document was kept instead of deleting it.";
+      next = {
+        documents: merged.documents,
+        activeId: merged.activeId,
+        trash: merged.trash.slice(0, TRASH_LIMIT),
+      };
+    }
+    const docsJson = JSON.stringify(next.documents);
+    const trashJson = JSON.stringify(next.trash);
+    const result = safeSet(DOCS_KEY, docsJson);
     if (!result.ok) {
       setStatus({ state: "error", message: describeStorageFailure(result.reason) });
       return false;
     }
-    safeSet(ACTIVE_KEY, activeId);
-    safeSet(TRASH_KEY, JSON.stringify(trash));
+    safeSet(ACTIVE_KEY, next.activeId);
+    const trashResult = safeSet(TRASH_KEY, trashJson);
+    stored.current = { docs: docsJson, trash: trashResult.ok ? trashJson : rawTrash };
+    if (stale) {
+      latest.current = next;
+      setDocuments(next.documents);
+      setActiveId(next.activeId);
+      setTrash(next.trash);
+      setNotice(message);
+    }
+    if (!trashResult.ok) {
+      setStatus({ state: "error", message: describeStorageFailure(trashResult.reason) });
+      return false;
+    }
+    baseline.current = next;
     dirty.current = false;
     setStatus({ state: "saved", at: Date.now() });
     return true;
   }, []);
+
+  // Serialize ordinary saves across tabs. Unload handlers must still finish
+  // synchronously, so flush always re-reads storage even without Web Locks.
+  const save = useCallback(async () => {
+    try {
+      if (navigator.locks) return await navigator.locks.request(DOCS_KEY, flush);
+    } catch (error) {
+      // Some restricted browser contexts expose the API but deny lock access.
+      if (!(error instanceof DOMException && error.name === "SecurityError")) throw error;
+    }
+    return flush();
+  }, [flush]);
 
   // Load once on mount. Reading storage during render would break hydration.
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -104,17 +159,20 @@ export function useDocuments(defaultContent: string) {
     if (!isStorageAvailable()) {
       setStatus({ state: "error", message: describeStorageFailure("unavailable") });
     }
-    const savedDocs = parseDocs(safeGet(DOCS_KEY));
+    const raw = safeGet(DOCS_KEY);
+    const rawTrash = safeGet(TRASH_KEY);
+    stored.current = { docs: raw, trash: rawTrash };
+    const savedDocs = parseDocs(raw);
     const savedActive = safeGet(ACTIVE_KEY);
-    setTrash(parseTrash(safeGet(TRASH_KEY)));
+    const savedTrash = parseTrash(rawTrash);
+    setTrash(savedTrash);
 
     if (savedDocs && savedDocs.length > 0) {
       setDocuments(savedDocs);
-      setActiveId(
-        savedActive && savedDocs.some((d) => d.id === savedActive)
-          ? savedActive
-          : savedDocs[0].id,
-      );
+      const id = savedActive && savedDocs.some(d => d.id === savedActive) ? savedActive : savedDocs[0].id;
+      setActiveId(id);
+      baseline.current = { documents: savedDocs, activeId: id, trash: savedTrash };
+      setStatus({ state: "saved", at: Date.now() });
     } else {
       // Migrate from old single-doc storage
       const oldContent = safeGet(OLD_STORAGE_KEY);
@@ -134,12 +192,23 @@ export function useDocuments(defaultContent: string) {
   // Debounced persistence on any change.
   useEffect(() => {
     if (!isInitialized) return;
+    const base = baseline.current;
+    if (base.documents === documents && base.activeId === activeId && base.trash === trash) return;
     dirty.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reflects the pending write
     setStatus((s) => (s.state === "error" ? s : { state: "saving" }));
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(flush, SAVE_DELAY_MS);
-  }, [documents, activeId, trash, isInitialized, flush]);
+    timer.current = setTimeout(() => void save(), SAVE_DELAY_MS);
+  }, [documents, activeId, trash, isInitialized, save]);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== DOCS_KEY && event.key !== TRASH_KEY) return;
+      if (safeGet(DOCS_KEY) === stored.current.docs && safeGet(TRASH_KEY) === stored.current.trash) return;
+      setNotice("Another tab changed your documents. Reload to see saved changes, or keep editing here. Competing edits will be saved separately.");
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   // Never lose the last keystrokes when the tab is hidden or closed.
   useEffect(() => {
@@ -255,6 +324,9 @@ export function useDocuments(defaultContent: string) {
   const clearAllLocalData = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     dirty.current = false;
+    stored.current = { docs: null, trash: null };
+    baseline.current = { documents: [], activeId: "", trash: [] };
+    setNotice("");
     for (const key of [DOCS_KEY, ACTIVE_KEY, TRASH_KEY, OLD_STORAGE_KEY]) {
       safeRemove(key);
     }
@@ -276,7 +348,9 @@ export function useDocuments(defaultContent: string) {
     trash,
     isInitialized,
     status,
-    flush,
+    flush: save,
+    notice,
+    dismissNotice: () => setNotice(""),
     setContent,
     createDocument,
     renameDocument,
