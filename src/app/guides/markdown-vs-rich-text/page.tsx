@@ -4,10 +4,13 @@ import { pageMetadata } from "@/lib/site";
 import { Layout } from "@/components/layout";
 import Link from "next/link";
 
+const title = "Markdown vs Rich Text vs Plain Text (MD, RTF, TXT)";
+const description =
+  "Compare Markdown, rich text and plain text with one formatting example. Learn when to use MD, RTF or TXT and what changes when you convert a document.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "Markdown vs. Rich Text: When to Use Each",
-  description:
-    "How Markdown differs from rich text editors like Word and Google Docs, where each one works best, and how to move content between them.",
+  title,
+  description,
   path: "/guides/markdown-vs-rich-text",
   type: "article",
 });
@@ -18,9 +21,8 @@ export default function MarkdownVsRichTextGuide() {
     "@graph": [
       {
         "@type": "Article",
-        headline: "Markdown vs. Rich Text: When to Use What",
-        description:
-          "Understand the key differences between Markdown and rich text editors like Word and Google Docs. Learn when to use each format and how to choose the right tool for your writing.",
+        headline: title,
+        description,
         author: {
           "@type": "Person",
           name: "Jenish Mor",
@@ -99,38 +101,34 @@ export default function MarkdownVsRichTextGuide() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-            Markdown vs. Rich Text: When to Use What
+            {title}
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Should you write in Markdown or use traditional word processors like
-            Microsoft Word? This guide breaks down the key differences,
-            advantages, and use cases for each approach to help you make the
-            right choice.
+            Markdown uses plain text markers for structure. Rich text stores
+            formatting alongside the words. Choose Markdown for a README,
+            plain text for a simple log, or a rich text document when the
+            reader needs to edit fonts and page layout.
           </p>
         </header>
 
         {/* Introduction */}
         <section className="space-y-6">
           <h2 className="text-3xl font-bold">
-            The Two Worlds of Text Formatting
+            What is the difference between Markdown, TXT and RTF?
           </h2>
-          <div className="prose prose-lg dark:prose-invert max-w-none space-y-4">
-            <p>
-              When it comes to writing and formatting text, you generally have
-              two approaches: <strong>rich text editors</strong> (like Microsoft
-              Word, Google Docs, or Apple Pages) where formatting is applied
-              visually through buttons and menus, or{" "}
-              <strong>plain text with markup</strong> (like Markdown, HTML, or
-              LaTeX) where formatting is indicated through special characters
-              and syntax.
-            </p>
-            <p>
-              Neither approach is universally "better" — each has distinct
-              advantages depending on your workflow, collaboration needs, and
-              output requirements. Understanding these differences helps you
-              choose the right tool for each project.
-            </p>
-          </div>
+          <p>Imagine sending a deadline to a teammate. Try this line in the{" "}
+            <Link href="/" className="text-primary underline">Markdown editor</Link>.
+          </p>
+          <pre className="overflow-x-auto rounded-xl bg-muted p-4"><code>Send the draft by **Friday**.</code></pre>
+          <ul className="list-disc space-y-3 pl-6">
+            <li><strong>Plain text (.txt).</strong> A basic text editor shows the four asterisks exactly as typed.</li>
+            <li><strong>Markdown (.md).</strong> The file contains the same characters. A Markdown preview shows “Send the draft by <strong>Friday</strong>.”</li>
+            <li><strong>Rich Text Format (.rtf).</strong> Type the sentence without asterisks, select Friday and apply bold. An RTF editor saves formatting instructions with the text.</li>
+          </ul>
+          <p>
+            Rich text is a broad category. RTF is one specific file format.
+            A Word document saved as <code>.docx</code> can also hold rich text.
+          </p>
         </section>
 
         {/* Comparison Table */}
@@ -151,7 +149,7 @@ export default function MarkdownVsRichTextGuide() {
                 <tr className="border-b">
                   <td className="p-4 font-medium">File Format</td>
                   <td className="p-4">Plain text (.md, .txt)</td>
-                  <td className="p-4">Binary/XML (.docx, .odt)</td>
+                  <td className="p-4">RTF, DOCX or ODT</td>
                 </tr>
                 <tr className="border-b">
                   <td className="p-4 font-medium">Portability</td>
@@ -165,10 +163,10 @@ export default function MarkdownVsRichTextGuide() {
                 <tr className="border-b">
                   <td className="p-4 font-medium">Version Control</td>
                   <td className="p-4 text-green-600 dark:text-green-400">
-                    Perfect with Git
+                    Line-by-line Git diffs
                   </td>
                   <td className="p-4 text-red-600 dark:text-red-400">
-                    Difficult — binary diffs don't work
+                    Use document comparison or revision history
                   </td>
                 </tr>
                 <tr className="border-b">
@@ -190,18 +188,18 @@ export default function MarkdownVsRichTextGuide() {
                   </td>
                 </tr>
                 <tr className="border-b">
-                  <td className="p-4 font-medium">Speed (for experts)</td>
+                  <td className="p-4 font-medium">Formatting controls</td>
                   <td className="p-4 text-green-600 dark:text-green-400">
-                    Very fast — keyboard only
+                    Typed markers or visual tools
                   </td>
                   <td className="p-4 text-amber-600 dark:text-amber-400">
-                    Slower — requires mouse
+                    Shortcuts, menus or toolbars
                   </td>
                 </tr>
                 <tr className="border-b">
-                  <td className="p-4 font-medium">Future-Proof</td>
+                  <td className="p-4 font-medium">Long-term access</td>
                   <td className="p-4 text-green-600 dark:text-green-400">
-                    100% — always readable
+                    Source readable in a text editor
                   </td>
                   <td className="p-4 text-amber-600 dark:text-amber-400">
                     Depends on software support
@@ -232,10 +230,9 @@ export default function MarkdownVsRichTextGuide() {
               <div className="space-y-2">
                 <h3 className="text-xl font-bold">Portability & Longevity</h3>
                 <p className="text-muted-foreground">
-                  Markdown files are plain text. You can open them in any text
-                  editor on any operating system, now or 50 years from now. No
-                  risk of vendor lock-in or obsolete file formats. Your writing
-                  will never be trapped in an application.
+                  A text editor can open a Markdown file even if the original
+                  writing app is gone. Keep linked images with the file so
+                  readers can still see them.
                 </p>
               </div>
             </div>
@@ -275,12 +272,11 @@ export default function MarkdownVsRichTextGuide() {
                 🌐
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold">Universal Compatibility</h3>
+                <h3 className="text-xl font-bold">Sharing across platforms</h3>
                 <p className="text-muted-foreground">
-                  Markdown is supported everywhere: GitHub, GitLab, Reddit,
-                  Discord, Stack Overflow, Notion, Obsidian, and countless other
-                  platforms. Write once, use anywhere. Your content is never
-                  locked to a single platform.
+                  GitHub and other tools support different Markdown extensions.
+                  Check tables, task lists and diagrams in the destination
+                  before publishing.
                 </p>
               </div>
             </div>
@@ -405,6 +401,24 @@ export default function MarkdownVsRichTextGuide() {
               for final formatting and layout.
             </p>
           </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-3xl font-bold">Editing and conversion FAQ</h2>
+          <h3 className="text-xl font-semibold">How does a Markdown editor differ from a text editor?</h3>
+          <p>Both can edit the same .md file. A Markdown editor typically adds
+            syntax highlighting, a formatted preview or both. A plain text
+            editor is enough to change the wording.</p>
+          <h3 className="text-xl font-semibold">Can I rename a .txt file to .md?</h3>
+          <p>Yes, if it contains plain text. Renaming leaves the contents intact.
+            Check lines starting with a hash or a dash in the preview because
+            they may turn into headings or lists.</p>
+          <h3 className="text-xl font-semibold">How do I convert RTF to Markdown?</h3>
+          <p>Open the RTF file in a compatible word processor. Copy a formatted
+            paragraph into MDViewer and check the resulting Markdown before
+            pasting the rest. Keep the original for colors, margins and other
+            styling that Markdown cannot reliably preserve. Renaming an RTF
+            file leaves its formatting codes in place.</p>
         </section>
 
         {/* CTA Section */}
